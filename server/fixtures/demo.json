@@ -1,0 +1,48 @@
+{
+  "_note": "Fictional demo data (no real people). Used when PROVIDER=demo.",
+  "now": "2026-11-26T14:18:00+04:00",
+  "events": [
+    {
+      "id": "evt-1",
+      "title": "Design review: Mobile v3",
+      "start": "2026-11-26T14:30:00+04:00",
+      "end": "2026-11-26T15:00:00+04:00",
+      "location": "Room 4B / Meet",
+      "attendees": [
+        {"name": "Lina Haddad", "email": "lina@example.com"},
+        {"name": "Omar Saleh", "email": "omar@example.com"},
+        {"name": "Priya Nair", "email": "priya@example.com"}
+      ],
+      "context": [
+        "Lina (yesterday): shared v3 mockups, wants a go/no-go on the new onboarding.",
+        "Omar (Mon): asked whether the Q1 budget covers two more contractors."
+      ]
+    }
+  ],
+  "inbox": [
+    {
+      "id": "msg-1",
+      "from": "Omar Saleh",
+      "fromEmail": "omar@example.com",
+      "subject": "Q1 budget - 2 contractors?",
+      "snippet": "Can we confirm before Friday whether the Q1 budget covers two more contractors for the mobile team?",
+      "drafts": ["Yes, approved for Q1.", "Not yet - let's discuss at 14:30.", "Need the cost estimate first."]
+    },
+    {
+      "id": "msg-2",
+      "from": "Priya Nair",
+      "fromEmail": "priya@example.com",
+      "subject": "Slides for Thursday",
+      "snippet": "I attached the draft slides for Thursday's client call. Could you review slide 4 (pricing)?",
+      "drafts": ["Will review slide 4 today.", "Looks good, ship it.", "Let's walk through it tomorrow."]
+    },
+    {
+      "id": "msg-3",
+      "from": "Calendar bot",
+      "fromEmail": "noreply@example.com",
+      "subject": "Weekly digest",
+      "snippet": "Your weekly calendar digest is ready.",
+      "drafts": []
+    }
+  ]
+}
