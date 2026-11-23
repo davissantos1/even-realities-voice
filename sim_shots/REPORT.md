@@ -1,4 +1,4 @@
-# Smoke no simulador - 2026-11-23T22:09:51.140Z
+# Smoke no simulador - 2026-11-23T22:13:52.098Z
 
 Resultado: PASSOU (telas acesas >100 px, a última muda após o duplo toque na raiz, sem erro no console)
 

@@ -2,8 +2,9 @@
 // Holds provider tokens and LLM keys server-side; the glasses app never sees them.
 // PROVIDER=demo (default) serves fictional fixtures. PROVIDER=google is the real Gmail/Calendar path (TODO, see PLANO.md).
 import http from 'node:http'
-import { readFileSync, appendFileSync, mkdirSync } from 'node:fs'
-import { dirname, join } from 'node:path'
+import crypto from 'node:crypto'
+import { readFileSync, appendFileSync, mkdirSync, writeFileSync, existsSync } from 'node:fs'
+import { dirname, join, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 
 const here = dirname(fileURLToPath(import.meta.url))
@@ -13,6 +14,11 @@ const LLM_BASE_URL = process.env.LLM_BASE_URL || ''          // e.g. http://127.
 const LLM_MODEL = process.env.LLM_MODEL || 'qwen2.5:7b'
 const LLM_API_KEY = process.env.LLM_API_KEY || ''            // never logged, never sent to the app
 const OUTBOX = join(here, '..', 'var', 'demo_outbox.jsonl')
+const TOKEN_FILE = join(here, '..', 'var', 'google_tokens.json')
+const GOOGLE_CLIENT_ID = process.env.GOOGLE_CLIENT_ID || ''
+const GOOGLE_CLIENT_SECRET = process.env.GOOGLE_CLIENT_SECRET || ''
+const REDIRECT_URI = process.env.GOOGLE_REDIRECT_URI || `http://localhost:${PORT}/oauth/callback`
+const oauthStates = new Map()
 
 const demo = JSON.parse(readFileSync(join(here, 'fixtures', 'demo.json'), 'utf8'))
 const archived = new Set()
@@ -40,7 +46,8 @@ async function llm(prompt, fallback) {
 }
 
 async function state() {
-  if (PROVIDER !== 'demo') throw new Error(`provider ${PROVIDER} not implemented yet`)
+  if (PROVIDER === 'google') return googleState()
+  if (PROVIDER !== 'demo') throw new Error(`provider ${PROVIDER} unsupported`)
   const ev = demo.events[0]
   const brief = await llm(
     `Write a 2-line pre-meeting brief (max 90 chars total) for "${ev.title}" from these notes. No greeting.\n${ev.context.join('\n')}`,
@@ -61,6 +68,54 @@ async function state() {
       .map(({ id, from, subject, snippet, drafts }) => ({ id, from, subject, gist: snippet.slice(0, 80), drafts })),
   }
 }
+
+// Keep API decoding pure so official-shaped fixtures exercise the same mapping as live responses.
+export function mapGoogleState(eventsResponse, messagesResponse, threadsById = {}) {
+  const event = (eventsResponse.items || []).find(e => e.status !== 'cancelled')
+  const next = event ? {
+    id: event.id,
+    title: event.summary || '(untitled event)',
+    inMin: Math.round((new Date(event.start?.dateTime || event.start?.date).getTime() - Date.now()) / 60000),
+    time: (event.start?.dateTime || event.start?.date || '').slice(11, 16),
+    location: event.location || '',
+    people: (event.attendees || []).map(a => (a.displayName || a.email || '').split(/[ @]/)[0]).filter(Boolean),
+    brief: 'Review the latest messages with meeting participants.',
+  } : null
+  const inbox = (messagesResponse.messages || []).slice(0, 3).map(m => {
+    const thread = threadsById[m.id] || {}
+    const headers = thread.payload?.headers || []
+    const header = name => headers.find(h => h.name?.toLowerCase() === name.toLowerCase())?.value || ''
+    return { id: m.threadId || m.id, from: header('From') || 'Unknown sender', subject: header('Subject') || '(no subject)', gist: thread.snippet || '', drafts: ['Thanks, I will take a look.', 'That works for me.', 'Could you share a little more detail?'] }
+  })
+  return { provider: 'google', next, inbox }
+}
+
+async function googleFetch(url, token) {
+  const r = await fetch(url, { headers: { Authorization: `Bearer ${token}` } })
+  if (!r.ok) throw new Error(`Google API returned ${r.status}`)
+  return r.json()
+}
+async function googleState() {
+  if (!existsSync(TOKEN_FILE)) throw new Error('Google account not paired; open /pair')
+  const saved = JSON.parse(readFileSync(TOKEN_FILE, 'utf8'))
+  let token = saved.access_token
+  if (saved.expiry_date && saved.expiry_date < Date.now() + 60000) {
+    if (!saved.refresh_token) throw new Error('Google token expired; pair again at /pair')
+    const r = await fetch('https://oauth2.googleapis.com/token', { method: 'POST', headers: { 'content-type': 'application/x-www-form-urlencoded' }, body: new URLSearchParams({ client_id: GOOGLE_CLIENT_ID, client_secret: GOOGLE_CLIENT_SECRET, refresh_token: saved.refresh_token, grant_type: 'refresh_token' }) })
+    if (!r.ok) throw new Error('Google token refresh failed')
+    const fresh = await r.json(); token = fresh.access_token
+    writeFileSync(TOKEN_FILE, JSON.stringify({ ...saved, ...fresh, refresh_token: fresh.refresh_token || saved.refresh_token, expiry_date: Date.now() + (fresh.expires_in || 3600) * 1000 }), { mode: 0o600 })
+  }
+  const [events, messages] = await Promise.all([
+    googleFetch('https://www.googleapis.com/calendar/v3/calendars/primary/events?maxResults=5&orderBy=startTime&singleEvents=true&timeMin=' + encodeURIComponent(new Date().toISOString()), token),
+    googleFetch('https://gmail.googleapis.com/gmail/v1/users/me/messages?q=is:unread&maxResults=3', token),
+  ])
+  const threads = {}
+  await Promise.all((messages.messages || []).map(async m => { threads[m.id] = await googleFetch(`https://gmail.googleapis.com/gmail/v1/users/me/threads/${encodeURIComponent(m.threadId)}?format=full`, token) }))
+  return mapGoogleState(events, messages, threads)
+}
+
+function html(res, code, body) { res.writeHead(code, { 'Content-Type': 'text/html; charset=utf-8' }); res.end(body) }
 
 function record(action) {
   mkdirSync(dirname(OUTBOX), { recursive: true })
@@ -96,6 +151,22 @@ const server = http.createServer(async (req, res) => {
   if (req.method === 'OPTIONS') { res.writeHead(204); return res.end() }
   try {
     if (req.method === 'GET' && req.url === '/api/health') return send(res, 200, { ok: true, provider: PROVIDER })
+    if (req.method === 'GET' && req.url === '/pair') return html(res, 200, `<meta name="viewport" content="width=device-width"><h1>Pair NextUp</h1>${GOOGLE_CLIENT_ID ? '<a href="/oauth/start">Connect Google Calendar and Gmail</a>' : '<p>Google OAuth is not configured. Set GOOGLE_CLIENT_ID and GOOGLE_CLIENT_SECRET in the server environment.</p>'}`)
+    if (req.method === 'GET' && req.url === '/oauth/start') {
+      if (!GOOGLE_CLIENT_ID || !GOOGLE_CLIENT_SECRET) return html(res, 503, 'Google OAuth is not configured.')
+      const state = crypto.randomUUID(); oauthStates.set(state, Date.now())
+      const params = new URLSearchParams({ client_id: GOOGLE_CLIENT_ID, redirect_uri: REDIRECT_URI, response_type: 'code', scope: 'openid email https://www.googleapis.com/auth/calendar.events.readonly https://www.googleapis.com/auth/gmail.readonly', access_type: 'offline', prompt: 'consent', state })
+      res.writeHead(302, { Location: `https://accounts.google.com/o/oauth2/v2/auth?${params}` }); return res.end()
+    }
+    if (req.method === 'GET' && req.url.startsWith('/oauth/callback')) {
+      const u = new URL(req.url, `http://localhost:${PORT}`), state = u.searchParams.get('state'), code = u.searchParams.get('code')
+      const at = oauthStates.get(state); oauthStates.delete(state)
+      if (!at || Date.now() - at > 10 * 60_000 || !code) return html(res, 400, 'Pairing expired. Return to /pair and try again.')
+      const r = await fetch('https://oauth2.googleapis.com/token', { method: 'POST', headers: { 'content-type': 'application/x-www-form-urlencoded' }, body: new URLSearchParams({ code, client_id: GOOGLE_CLIENT_ID, client_secret: GOOGLE_CLIENT_SECRET, redirect_uri: REDIRECT_URI, grant_type: 'authorization_code' }) })
+      if (!r.ok) return html(res, 502, 'Google token exchange failed.')
+      const t = await r.json(); mkdirSync(dirname(TOKEN_FILE), { recursive: true }); writeFileSync(TOKEN_FILE, JSON.stringify({ ...t, expiry_date: Date.now() + (t.expires_in || 3600) * 1000 }), { mode: 0o600 })
+      return html(res, 200, 'Google connected. You can return to NextUp.')
+    }
     if (req.method === 'GET' && req.url === '/api/state') return send(res, 200, await state())
     if (req.method === 'POST' && req.url === '/api/action') {
       let raw = ''; for await (const c of req) raw += c
@@ -106,4 +177,6 @@ const server = http.createServer(async (req, res) => {
   } catch (e) { send(res, 500, { error: String(e.message || e) }) }
 })
 function send(res, code, obj) { res.writeHead(code, { 'Content-Type': 'application/json' }); res.end(JSON.stringify(obj)) }
-server.listen(PORT, '127.0.0.1', () => console.log(`[nextup-server] listening on ${PORT} provider=${PROVIDER} llm=${LLM_BASE_URL ? 'on' : 'off'}`))
+if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
+  server.listen(PORT, '127.0.0.1', () => console.log(`[nextup-server] listening on ${PORT} provider=${PROVIDER} llm=${LLM_BASE_URL ? 'on' : 'off'}`))
+}

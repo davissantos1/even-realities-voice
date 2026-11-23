@@ -10,7 +10,7 @@
     "pack": "npm run build && evenhub pack app.json dist",
     "simulate": "evenhub-simulator http://localhost:5173",
     "server": "node ../server/index.mjs",
-    "smoke": "node ../scripts/sim_smoke.mjs"
+    "smoke": "node scripts/sim_smoke.mjs"
   },
   "dependencies": {
     "@evenrealities/even_hub_sdk": "^0.0.16"
