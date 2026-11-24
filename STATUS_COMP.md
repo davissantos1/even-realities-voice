@@ -1,4 +1,4 @@
-MELHOR_SCORE: backend 12/12 + build OK + smoke 11/11; clone limpo atualizado npm ci/build/smoke em 29,1 s; audit 0 vulnerabilidades; voz sem métrica humana
+MELHOR_SCORE: backend 12/12 + build OK + smoke PASSOU 11/11; resposta por voz visível no CONFIRM (até 65 caracteres); clone limpo 29,1 s; audit 0 vulnerabilidades
 PROXIMO_PASSO: coletar 20 comandos falados reais no simulador e medir acerto e latência para concluir D3
 
 # STATUS — NextUp (Even Realities Heads Up)
@@ -69,6 +69,13 @@ PROXIMO_PASSO: coletar 20 comandos falados reais no simulador e medir acerto e l
 - Validação: `node --test server/test/*.test.mjs` — 12/12; `cd app && npm run build` — OK; `cd app && npm run smoke` — PASSOU 11/11.
 - Isso verifica o parser com texto, não reconhecimento de fala. Precisão e latência da voz continuam sem medição válida; não há 20 amostras humanas disponíveis. Nenhuma regressão observada.
 - Próximo passo: registrar 20 comandos falados reais no simulador e medir acerto e latência.
+
+## Sessão 24/11/2026 — confirmação de resposta por voz
+
+- D3: corrigi a confirmação de reply ditado. O cartão CONFIRM agora mostra o texto exato que será enviado; o parser recusa respostas acima de 65 caracteres para que caibam sem truncamento. Strings vazias também são rejeitadas.
+- Validação: `node --test server/test/*.test.mjs` — 12/12; `cd app && npm run build` — OK; `cd app && npm run smoke` — PASSOU 11/11. Screenshots e `sim_shots/REPORT.md` atualizados.
+- Isso fecha uma lacuna concreta de segurança/UX, mas não mede reconhecimento de voz. Precisão e latência seguem sem métrica porque ainda não há amostras humanas.
+- Próximo passo concreto: coletar 20 comandos falados reais no simulador e medir taxa de intenção correta e latência p50/p95; depois repetir QA em clone limpo se houver alterações.
 
 ## Sessão 24/11/2026 — QA atualizado em clone limpo
 

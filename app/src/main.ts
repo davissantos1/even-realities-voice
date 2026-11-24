@@ -223,7 +223,7 @@ async function endVoice() {
     const intent = response.intent
     if (intent.type === 'late') confirm(`Voice heard: "${clip(response.text, 38)}"\nTell ${st.next?.people.length || 0} people you are ${intent.minutes} min late?`, intent)
     else if (intent.type === 'move') confirm(`Voice heard: "${clip(response.text, 38)}"\nMove meeting to ${intent.targetTime}?`, intent)
-    else if (intent.type === 'reply') confirm(`Voice heard: "${clip(response.text, 38)}"\nReply to ${st.inbox[mailIdx]?.from.split(' ')[0]}?`, intent)
+    else if (intent.type === 'reply') confirm(`Voice heard: "${clip(response.text, 38)}"\nReply to ${st.inbox[mailIdx]?.from.split(' ')[0]}:\n"${intent.text}"`, intent)
   } catch (e) {
     await show({ card: `VOICE FAILED\n${clip(String(e), 70)}\nTap an action instead.`, items: [{ label: 'Back', run: () => show(homeScreen()) }], back: () => show(homeScreen()) })
   }

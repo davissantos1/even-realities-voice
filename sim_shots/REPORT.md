@@ -1,4 +1,4 @@
-# Smoke no simulador - 2026-11-24T04:17:22.908Z
+# Smoke no simulador - 2026-11-24T05:25:24.877Z
 
 Resultado: PASSOU (telas acesas >100 px, a última muda após o duplo toque na raiz, sem erro no console)
 
@@ -22,13 +22,13 @@ Log do app:
 - [nextup] ready
 - [nextup] click 0 I'm 5 min late
 - [nextup] click 0 Send
-- [nextup] action queued late 8b9a2785-d67e-4832-a2ce-7b9630ebaea7
+- [nextup] action queued late 96e040f7-4ba4-4bb6-a8ef-71f966e0c3e8
 - [nextup] action completed late done Sent to 3: late 5 min
 - [nextup] click 0 OK
 - [nextup] click 2 Inbox (2)
 - [nextup] click 0 Reply: Thanks, I will take a look.
 - [nextup] click 0 Send
-- [nextup] action queued reply 95eb9d3c-e560-4171-a5d9-ed108438df42
+- [nextup] action queued reply 438df7bf-b1e3-4028-99a0-0953b3378274
 - [nextup] action completed reply done Replied to Omar
 - [nextup] click 0 OK
 - [nextup] click 4 Skip

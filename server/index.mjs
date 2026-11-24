@@ -200,8 +200,9 @@ export function parseVoiceIntent(raw, { eventId, eventTime, mailId } = {}) {
     if (deltaMin < -720) deltaMin += 1440
     return deltaMin ? { type: 'move', eventId, deltaMin, targetTime: `${String(hour).padStart(2, '0')}:${String(minute).padStart(2, '0')}` } : null
   }
-  const reply = text.match(/^\s*reply\s*:\s*(.{1,200})$/i)
-  if (reply && mailId) return { type: 'reply', id: mailId, text: reply[1].trim() }
+  // Keep spoken replies short enough to show in full on the confirmation card.
+  const reply = text.match(/^\s*reply\s*:\s*(.{1,65})$/i)
+  if (reply && mailId && reply[1].trim()) return { type: 'reply', id: mailId, text: reply[1].trim() }
   return null
 }
 
