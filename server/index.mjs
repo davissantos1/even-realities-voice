@@ -191,9 +191,11 @@ export function parseVoiceIntent(raw, { eventId, eventTime, mailId } = {}) {
   const move = text.match(/\bmove\s+(?:the\s+meeting\s+)?to\s+(\d{1,2})(?::(\d{2}))?\s*(am|pm)?\b/i)
   if (move && eventId && eventTime) {
     let hour = Number(move[1]), minute = Number(move[2] || 0)
-    if (move[3]?.toLowerCase() === 'pm' && hour < 12) hour += 12
-    if (move[3]?.toLowerCase() === 'am' && hour === 12) hour = 0
-    if (hour > 23 || minute > 59) return null
+    const meridiem = move[3]?.toLowerCase()
+    // With AM/PM, only 1–12 are valid. Without it, accept a 24-hour clock.
+    if (minute > 59 || (meridiem && (hour < 1 || hour > 12)) || (!meridiem && hour > 23)) return null
+    if (meridiem === 'pm' && hour < 12) hour += 12
+    if (meridiem === 'am' && hour === 12) hour = 0
     const [oldHour, oldMinute] = eventTime.slice(0, 5).split(':').map(Number)
     let deltaMin = hour * 60 + minute - (oldHour * 60 + oldMinute)
     if (deltaMin > 720) deltaMin -= 1440

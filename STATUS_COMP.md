@@ -1,5 +1,5 @@
-MELHOR_SCORE: smoke PASSOU 11/11 + backend 12/12 + build OK; capturas 576x288 legíveis
-PROXIMO_PASSO: obter 20 comandos falados humanos no simulador e medir acerto e latência p50/p95 para fechar D3
+MELHOR_SCORE: smoke PASSOU 11/11 + backend 12/12 + build OK; parser rejeita horários inválidos
+PROXIMO_PASSO: obter 20 comandos falados humanos e medir intenção correta e latência p50/p95 para fechar D3
 
 # STATUS — NextUp (Even Realities Heads Up)
 - D1 concluído parcialmente: provider Google com leitura Calendar/Gmail, OAuth `/pair` e código temporário de seis dígitos exibido no app e validado no navegador; status de vínculo consultável pelo app. Token segue apenas no backend em `var/` com modo 0600.
@@ -92,3 +92,11 @@ PROXIMO_PASSO: obter 20 comandos falados humanos no simulador e medir acerto e l
 - Validação repetida após as mudanças: `cd app && npm run build` — OK; `cd app && npm run smoke` — PASSOU 11/11; `node --test server/test/*.test.mjs` — 12/12; console sem erros. PNGs têm escala de cinza e resolução 576×288.
 - O smoke intermediário usando `/api/screenshot/webview` falhou: esse endpoint só mostra “NextUp is running” e não muda com as telas do display. Voltei ao endpoint documentado `/glasses` e converti sua máscara alpha corretamente. Nenhum processo do smoke ficou ativo.
 - D3 segue sem avaliação válida de STT: falta gravar 20 falas humanas e medir a taxa de intenção/latência. Próximo passo: bateria de voz real com 10 comandos late, 5 move e 5 reply.
+
+## Sessão 24/11/2026 — limites de horário no parser
+
+- D3: parser de voz agora valida horas AM/PM entre 1 e 12 e minutos até 59; relógio sem sufixo aceita 0–23. Antes, entradas como `13pm` ou `0am` podiam virar horários inválidos e gerar ação de mover reunião.
+- Cobertura: adicionados casos válidos para 12am/12pm e rejeições para 0am, 13pm, 24:00 e minuto 60.
+- Validação: `node --test server/test/*.test.mjs` — 12/12; `cd app && npm run build` — OK; `cd app && npm run smoke` — PASSOU 11/11, zero erros de console. `git diff --check` — limpo.
+- Nenhum score de reconhecimento foi inferido a partir de texto de teste. Ainda faltam 20 falas humanas para taxa de intenção e latência.
+- Próximo passo: coletar 20 falas humanas reais no simulador e medir acerto e latência p50/p95.

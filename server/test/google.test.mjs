@@ -83,12 +83,18 @@ test('voice parser maps late, move, and reply phrases into confirmable actions',
   assert.equal(parseVoiceIntent('late 99', { eventId: 'evt-1' }), null)
   assert.deepEqual(parseVoiceIntent('running 10 minutes late', { eventId: 'evt-1' }), { type: 'late', eventId: 'evt-1', minutes: 10 })
   assert.deepEqual(parseVoiceIntent('move to 3pm', { eventId: 'evt-1', eventTime: '14:30' }), { type: 'move', eventId: 'evt-1', deltaMin: 30, targetTime: '15:00' })
+  assert.deepEqual(parseVoiceIntent('move to 12am', { eventId: 'evt-1', eventTime: '14:30' }), { type: 'move', eventId: 'evt-1', deltaMin: 570, targetTime: '00:00' })
+  assert.deepEqual(parseVoiceIntent('move to 12pm', { eventId: 'evt-1', eventTime: '14:30' }), { type: 'move', eventId: 'evt-1', deltaMin: -150, targetTime: '12:00' })
   assert.deepEqual(parseVoiceIntent('move the meeting to 10:45am', { eventId: 'evt-1', eventTime: '14:30' }), { type: 'move', eventId: 'evt-1', deltaMin: -225, targetTime: '10:45' })
   assert.deepEqual(parseVoiceIntent('reply: Sounds good, see you there.', { mailId: 'thread-1' }), { type: 'reply', id: 'thread-1', text: 'Sounds good, see you there.' })
   assert.equal(parseVoiceIntent(`reply: ${'a'.repeat(66)}`, { mailId: 'thread-1' }), null)
   assert.equal(parseVoiceIntent('reply:    ', { mailId: 'thread-1' }), null)
   assert.equal(parseVoiceIntent('delete all meetings', { eventId: 'evt-1' }), null)
   assert.equal(parseVoiceIntent('move to 26pm', { eventId: 'evt-1', eventTime: '14:30' }), null)
+  assert.equal(parseVoiceIntent('move to 0am', { eventId: 'evt-1', eventTime: '14:30' }), null)
+  assert.equal(parseVoiceIntent('move to 13pm', { eventId: 'evt-1', eventTime: '14:30' }), null)
+  assert.equal(parseVoiceIntent('move to 24:00', { eventId: 'evt-1', eventTime: '14:30' }), null)
+  assert.equal(parseVoiceIntent('move to 3:60pm', { eventId: 'evt-1', eventTime: '14:30' }), null)
 })
 
 test('STT rejects malformed rate and oversized PCM before starting the local model', async () => {
