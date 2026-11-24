@@ -68,13 +68,19 @@ try {
   await sleep(1200)
   await step('01_home', null, 'next meeting card + 3 actions')
   await step('02_confirm_late', 'click', 'confirm "5 min late"')
-  await step('03_sent_late', 'click', 'toast sent to 3')
+  await input('click') // confirm Send
+  await waitLog('[nextup] action completed late done', 15000)
+  await step('03_sent_late', null, 'toast sent to 3')
   await step('04_home_again', 'click', 'home')
   await input('down'); await input('down')
   await step('05_inbox_focus', null, 'focus on Inbox')
   await step('06_mail1', 'click', 'mail 1 + drafts')
   await step('07_confirm_reply', 'click', 'confirm reply draft 1')
-  await step('08_replied', 'click', 'toast replied')
+  await input('click') // confirm Send
+  await waitLog('[nextup] action completed reply done', 15000)
+  await step('08_replied', null, 'toast replied')
+  await input('click')
+  await input('down'); await input('down'); await input('down'); await input('down')
   await step('09_mail_next', 'click', 'next mail')
   await step('10_back_home', 'double_click', 'home')
   await step('11_exit_dialog', 'double_click', 'saída do sistema (tela muda)')
@@ -95,5 +101,9 @@ try {
   process.exitCode = ok ? 0 : 1
 } catch (e) {
   console.error('SMOKE ERROR', e)
+  try {
+    const log = await consoleSince(0)
+    for (const entry of log.entries || []) console.error('[simulator]', entry.level || '', entry.message || '')
+  } catch {}
   process.exitCode = 2
 } finally { cleanup() }

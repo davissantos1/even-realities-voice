@@ -1,4 +1,5 @@
 node_modules/
+.venv/
 app/dist/
 *.ehpk
 .tmp/

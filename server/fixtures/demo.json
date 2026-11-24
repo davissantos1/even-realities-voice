@@ -8,6 +8,7 @@
       "start": "2026-11-26T14:30:00+04:00",
       "end": "2026-11-26T15:00:00+04:00",
       "location": "Room 4B / Meet",
+      "joinUrl": "https://meet.example.com/design-review",
       "attendees": [
         {"name": "Lina Haddad", "email": "lina@example.com"},
         {"name": "Omar Saleh", "email": "omar@example.com"},

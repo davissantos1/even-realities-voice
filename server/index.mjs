@@ -3,6 +3,7 @@
 // PROVIDER=demo (default) serves fictional fixtures. PROVIDER=google is the real Gmail/Calendar path (TODO, see PLANO.md).
 import http from 'node:http'
 import crypto from 'node:crypto'
+import { spawn } from 'node:child_process'
 import { readFileSync, appendFileSync, mkdirSync, writeFileSync, existsSync } from 'node:fs'
 import { dirname, join, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
@@ -21,6 +22,14 @@ const REDIRECT_URI = process.env.GOOGLE_REDIRECT_URI || `http://localhost:${PORT
 const oauthStates = new Map()
 const pairingCodes = new Map()
 const PAIRING_TTL_MS = 10 * 60_000
+const pendingActions = new Map()
+const UNDO_MS = 5000
+const STT_PYTHON = resolve(here, '..', '.venv', 'bin', 'python')
+const STT_WORKER = join(here, 'stt_worker.py')
+const STT_MODEL = process.env.STT_MODEL || 'base'
+let sttProcess, sttReady = false, sttOutput = ''
+const sttWaiters = new Map()
+let sttRequestId = 0
 
 export function createPairingCode(randomInt = crypto.randomInt) {
   return String(randomInt(0, 1_000_000)).padStart(6, '0')
@@ -56,14 +65,24 @@ async function llm(prompt, fallback) {
   } catch { return fallback }
 }
 
+const fallbackDrafts = ['Thanks, I will take a look.', 'That works for me.', 'Could you share more detail?']
+export function parseAssistantJson(raw, fallback) {
+  try {
+    const value = JSON.parse(raw)
+    if (!value || typeof value !== 'object' || typeof value.brief !== 'string' || !Array.isArray(value.drafts) || value.drafts.length !== 3 || value.drafts.some(x => typeof x !== 'string')) return fallback
+    return { brief: value.brief.trim().slice(0, 90), drafts: value.drafts.map(x => x.trim().slice(0, 40)) }
+  } catch { return fallback }
+}
+async function assistant(prompt, fallback) {
+  const raw = await llm(`${prompt}\nReturn only strict JSON: {"brief":"max 90 characters","drafts":["three replies, max 40 characters each"]}.`, JSON.stringify(fallback))
+  return parseAssistantJson(raw, fallback)
+}
+
 async function state() {
   if (PROVIDER === 'google') return googleState()
   if (PROVIDER !== 'demo') throw new Error(`provider ${PROVIDER} unsupported`)
   const ev = demo.events[0]
-  const brief = await llm(
-    `Write a 2-line pre-meeting brief (max 90 chars total) for "${ev.title}" from these notes. No greeting.\n${ev.context.join('\n')}`,
-    'Lina wants go/no-go on onboarding v3. Omar asks: budget for 2 contractors?',
-  )
+  const generated = await assistant(`Prepare a concise pre-meeting brief and three possible email replies for "${ev.title}". Notes:\n${ev.context.join('\n')}`, { brief: 'Lina wants go/no-go on onboarding v3. Omar asks: budget for 2 contractors?', drafts: fallbackDrafts })
   return {
     provider: PROVIDER,
     next: {
@@ -72,11 +91,12 @@ async function state() {
       inMin: minutesUntil(ev.start, demo.now),
       time: ev.start.slice(11, 16),
       location: ev.location,
+      joinUrl: ev.joinUrl,
       people: ev.attendees.map(a => a.name.split(' ')[0]),
-      brief,
+      brief: generated.brief,
     },
     inbox: demo.inbox.filter(m => !archived.has(m.id) && m.drafts.length > 0)
-      .map(({ id, from, subject, snippet, drafts }) => ({ id, from, subject, gist: snippet.slice(0, 80), drafts })),
+      .map(({ id, from, subject, snippet }) => ({ id, from, subject, gist: snippet.slice(0, 80), drafts: generated.drafts })),
   }
 }
 
@@ -89,6 +109,7 @@ export function mapGoogleState(eventsResponse, messagesResponse, threadsById = {
     inMin: Math.round((new Date(event.start?.dateTime || event.start?.date).getTime() - Date.now()) / 60000),
     time: (event.start?.dateTime || event.start?.date || '').slice(11, 16),
     location: event.location || '',
+    joinUrl: event.hangoutLink || event.conferenceData?.entryPoints?.find(p => p.entryPointType === 'video')?.uri || '',
     people: (event.attendees || []).map(a => (a.displayName || a.email || '').split(/[ @]/)[0]).filter(Boolean),
     brief: 'Review the latest messages with meeting participants.',
   } : null
@@ -123,7 +144,25 @@ async function googleState() {
   ])
   const threads = {}
   await Promise.all((messages.messages || []).map(async m => { threads[m.id] = await googleFetch(`https://gmail.googleapis.com/gmail/v1/users/me/threads/${encodeURIComponent(m.threadId)}?format=full`, token) }))
-  return mapGoogleState(events, messages, threads)
+  const mapped = mapGoogleState(events, messages, threads)
+  if (mapped.next) {
+    const content = await assistant(`Summarize meeting context and propose three brief email replies. Event: ${mapped.next.title}. Messages: ${mapped.inbox.map(m => `${m.subject}: ${m.gist}`).join('\n')}`, { brief: mapped.next.brief, drafts: fallbackDrafts })
+    mapped.next.brief = content.brief
+    mapped.inbox = mapped.inbox.map(m => ({ ...m, drafts: content.drafts }))
+  }
+  return mapped
+}
+
+async function currentGoogleToken() {
+  if (!existsSync(TOKEN_FILE)) throw new Error('Google account not paired; open /pair')
+  const saved = JSON.parse(readFileSync(TOKEN_FILE, 'utf8'))
+  if (!saved.expiry_date || saved.expiry_date >= Date.now() + 60000) return saved.access_token
+  if (!saved.refresh_token) throw new Error('Google token expired; pair again at /pair')
+  const r = await fetch('https://oauth2.googleapis.com/token', { method: 'POST', headers: { 'content-type': 'application/x-www-form-urlencoded' }, body: new URLSearchParams({ client_id: GOOGLE_CLIENT_ID, client_secret: GOOGLE_CLIENT_SECRET, refresh_token: saved.refresh_token, grant_type: 'refresh_token' }) })
+  if (!r.ok) throw new Error('Google token refresh failed')
+  const fresh = await r.json(); const next = { ...saved, ...fresh, refresh_token: fresh.refresh_token || saved.refresh_token, expiry_date: Date.now() + (fresh.expires_in || 3600) * 1000 }
+  writeFileSync(TOKEN_FILE, JSON.stringify(next), { mode: 0o600 })
+  return next.access_token
 }
 
 function html(res, code, body) { res.writeHead(code, { 'Content-Type': 'text/html; charset=utf-8' }); res.end(body) }
@@ -133,26 +172,129 @@ function record(action) {
   appendFileSync(OUTBOX, JSON.stringify({ at: new Date().toISOString(), ...action }) + '\n')
 }
 
-async function act(body) {
+export function gmailRaw({ to, subject, text, threadId }) {
+  const mime = [`To: ${to}`, `Subject: ${subject}`, 'MIME-Version: 1.0', 'Content-Type: text/plain; charset="UTF-8"', 'Content-Transfer-Encoding: 7bit', '', text].join('\r\n')
+  return { raw: Buffer.from(mime).toString('base64url'), ...(threadId ? { threadId } : {}) }
+}
+
+export function parseVoiceIntent(raw, { eventId, eventTime, mailId } = {}) {
+  const text = String(raw || '').trim()
+  const late = text.match(/\b(?:i'?m\s+)?(?:running\s+)?(?:about\s+)?(\d{1,2})\s*(?:minutes?|mins?)\s+late\b/i) || text.match(/\blate\s+(\d{1,2})\b/i)
+  if (late && eventId) return { type: 'late', eventId, minutes: Math.min(60, Math.max(1, Number(late[1]))) }
+  const move = text.match(/\bmove\s+(?:the\s+meeting\s+)?to\s+(\d{1,2})(?::(\d{2}))?\s*(am|pm)?\b/i)
+  if (move && eventId && eventTime) {
+    let hour = Number(move[1]), minute = Number(move[2] || 0)
+    if (move[3]?.toLowerCase() === 'pm' && hour < 12) hour += 12
+    if (move[3]?.toLowerCase() === 'am' && hour === 12) hour = 0
+    if (hour > 23 || minute > 59) return null
+    const [oldHour, oldMinute] = eventTime.slice(0, 5).split(':').map(Number)
+    let deltaMin = hour * 60 + minute - (oldHour * 60 + oldMinute)
+    if (deltaMin > 720) deltaMin -= 1440
+    if (deltaMin < -720) deltaMin += 1440
+    return deltaMin ? { type: 'move', eventId, deltaMin, targetTime: `${String(hour).padStart(2, '0')}:${String(minute).padStart(2, '0')}` } : null
+  }
+  const reply = text.match(/^\s*reply\s*:\s*(.{1,200})$/i)
+  if (reply && mailId) return { type: 'reply', id: mailId, text: reply[1].trim() }
+  return null
+}
+
+function startSttWorker() {
+  if (sttProcess) return
+  if (!existsSync(STT_PYTHON)) throw new Error('Local STT is not installed in .venv')
+  sttProcess = spawn(STT_PYTHON, [STT_WORKER], { stdio: ['pipe', 'pipe', 'pipe'], env: { ...process.env, HF_HOME: join(here, '..', '.tmp', 'hf-cache'), STT_MODEL } })
+  sttProcess.stdout.setEncoding('utf8')
+  sttProcess.stdout.on('data', chunk => {
+    sttOutput += chunk
+    let newline
+    while ((newline = sttOutput.indexOf('\n')) >= 0) {
+      const line = sttOutput.slice(0, newline); sttOutput = sttOutput.slice(newline + 1)
+      try {
+        const message = JSON.parse(line)
+        if (message.ready) { sttReady = true; continue }
+        const waiter = sttWaiters.get(message.id)
+        if (waiter) { sttWaiters.delete(message.id); message.error ? waiter.reject(new Error(message.error)) : waiter.resolve(message) }
+      } catch { /* ignore malformed worker output */ }
+    }
+  })
+  sttProcess.stderr.on('data', chunk => console.error('[nextup-stt]', String(chunk).slice(0, 400)))
+  sttProcess.on('error', error => { sttProcess = undefined; sttReady = false; for (const waiter of sttWaiters.values()) waiter.reject(error); sttWaiters.clear() })
+  sttProcess.on('exit', code => { sttProcess = undefined; sttReady = false; const error = new Error(`STT worker exited (${code})`); for (const waiter of sttWaiters.values()) waiter.reject(error); sttWaiters.clear() })
+}
+
+async function transcribePcm(pcmBase64) {
+  startSttWorker()
+  const id = ++sttRequestId
+  return new Promise((resolvePromise, rejectPromise) => {
+    const timeout = setTimeout(() => { sttWaiters.delete(id); rejectPromise(new Error('STT timed out')) }, 30000)
+    sttWaiters.set(id, { resolve: value => { clearTimeout(timeout); resolvePromise(value) }, reject: error => { clearTimeout(timeout); rejectPromise(error) } })
+    sttProcess.stdin.write(JSON.stringify({ id, pcm: pcmBase64 }) + '\n')
+  })
+}
+
+export async function executeGoogleAction(body, token, fetchImpl = fetch) {
+  const api = async (url, method = 'GET', data) => {
+    const r = await fetchImpl(url, { method, headers: { Authorization: `Bearer ${token}`, ...(data ? { 'Content-Type': 'application/json' } : {}) }, ...(data ? { body: JSON.stringify(data) } : {}) })
+    if (!r.ok) throw new Error(`Google API returned ${r.status}`)
+    return r.status === 204 ? {} : r.json()
+  }
+  if (body.type === 'reply') {
+    const thread = await api(`https://gmail.googleapis.com/gmail/v1/users/me/threads/${encodeURIComponent(body.id)}?format=full`)
+    const headers = thread.messages?.at(-1)?.payload?.headers || thread.payload?.headers || []
+    const header = name => headers.find(h => h.name?.toLowerCase() === name.toLowerCase())?.value || ''
+    const to = header('Reply-To') || header('From')
+    if (!to) throw new Error('Could not find a reply address')
+    await api('https://gmail.googleapis.com/gmail/v1/users/me/messages/send', 'POST', gmailRaw({ to, subject: `Re: ${header('Subject')}`, text: body.text, threadId: body.id }))
+    return 'Reply sent'
+  }
+  if (body.type === 'late') {
+    const event = await api(`https://www.googleapis.com/calendar/v3/calendars/primary/events/${encodeURIComponent(body.eventId)}`)
+    const to = (event.attendees || []).map(a => a.email).filter(Boolean).join(', ')
+    if (!to) throw new Error('No meeting attendees found')
+    await api('https://gmail.googleapis.com/gmail/v1/users/me/messages/send', 'POST', gmailRaw({ to, subject: `Running ${body.minutes || 5} min late: ${event.summary || 'our meeting'}`, text: `I am running ${body.minutes || 5} min late. Please start without me.` }))
+    return 'Delay message sent'
+  }
+  if (body.type === 'move') {
+    const url = `https://www.googleapis.com/calendar/v3/calendars/primary/events/${encodeURIComponent(body.eventId)}`
+    const ev = await api(url)
+    const delta = Number(body.deltaMin || 15) * 60000
+    const shiftValue = value => value ? new Date(new Date(value).getTime() + delta).toISOString() : value
+    const start = ev.start?.dateTime, end = ev.end?.dateTime
+    if (!start || !end) throw new Error('Cannot move an all-day event')
+    await api(`${url}?sendUpdates=all`, 'PATCH', { start: { ...ev.start, dateTime: shiftValue(start) }, end: { ...ev.end, dateTime: shiftValue(end) } })
+    return `Moved +${body.deltaMin || 15} min; invites updated`
+  }
+  if (body.type === 'archive') {
+    await api(`https://gmail.googleapis.com/gmail/v1/users/me/threads/${encodeURIComponent(body.id)}/modify`, 'POST', { removeLabelIds: ['INBOX'] })
+    return 'Archived'
+  }
+  throw new Error('Unknown action')
+}
+
+function performAction(body) {
+  if (PROVIDER === 'google') {
+    return currentGoogleToken().then(token => executeGoogleAction(body, token))
+  }
+  if (body.type === 'late') { const ev = demo.events.find(x => x.id === body.eventId) || demo.events[0]; record({ type: body.type, to: ev.attendees.map(a => a.email), text: `Running ${body.minutes || 5} min late - start without me.` }); return `Sent to ${ev.attendees.length}: late ${body.minutes || 5} min` }
+  if (body.type === 'move') { record({ type: body.type, eventId: body.eventId, deltaMin: body.deltaMin || 15 }); return `Moved +${body.deltaMin || 15} min, invites updated` }
+  if (body.type === 'reply') { const m = demo.inbox.find(x => x.id === body.id); if (!m) throw new Error('Message not found'); record({ type: body.type, to: m.fromEmail, text: body.text, threadId: m.id }); archived.add(m.id); return `Replied to ${m.from.split(' ')[0]}` }
+  if (body.type === 'archive') { archived.add(body.id); record({ type: body.type, id: body.id }); return 'Archived' }
+  throw new Error('Unknown action')
+}
+
+function act(body) {
   const { type } = body || {}
-  if (type === 'late') {
-    const ev = demo.events[0]
-    record({ type, to: ev.attendees.map(a => a.email), text: `Running ${body.minutes || 5} min late - start without me.` })
-    return { ok: true, toast: `Sent to ${ev.attendees.length}: late ${body.minutes || 5} min` }
-  }
-  if (type === 'move') {
-    record({ type, eventId: body.eventId, deltaMin: body.deltaMin || 15 })
-    return { ok: true, toast: `Moved +${body.deltaMin || 15} min, invites updated` }
-  }
-  if (type === 'reply') {
-    const m = demo.inbox.find(x => x.id === body.id)
-    if (!m) return { ok: false, toast: 'Message not found' }
-    record({ type, to: m.fromEmail, text: body.text })
-    archived.add(m.id)
-    return { ok: true, toast: `Replied to ${m.from.split(' ')[0]}` }
-  }
-  if (type === 'archive') { archived.add(body.id); record({ type, id: body.id }); return { ok: true, toast: 'Archived' } }
-  return { ok: false, toast: 'Unknown action' }
+  if (!['late', 'move', 'reply', 'archive'].includes(type)) throw new Error('Unknown action')
+  const id = crypto.randomUUID()
+  const pending = { status: 'pending', toast: `${type === 'move' ? 'Move' : type === 'reply' || type === 'late' ? 'Send' : 'Archive'} queued; undo available for 5 seconds` }
+  pendingActions.set(id, pending)
+  pending.timer = setTimeout(async () => {
+    try { pending.toast = await performAction(body); pending.status = 'done' }
+    catch (e) { pending.toast = `Failed: ${e.message}`; pending.status = 'failed' }
+    pending.cleanup = setTimeout(() => pendingActions.delete(id), 60000)
+    pending.cleanup.unref?.()
+  }, UNDO_MS)
+  pending.timer.unref?.()
+  return { ok: true, actionId: id, toast: pending.toast, undoMs: UNDO_MS }
 }
 
 export const server = http.createServer(async (req, res) => {
@@ -185,7 +327,7 @@ export const server = http.createServer(async (req, res) => {
       const pairing = pairingCodes.get(pairingCode)
       if (!pairing) return html(res, 400, 'Pairing code is invalid or expired. Start pairing again in NextUp.')
       const state = crypto.randomUUID(); oauthStates.set(state, { createdAt: Date.now(), expiresAt: Date.now() + PAIRING_TTL_MS, pairingCode })
-      const params = new URLSearchParams({ client_id: GOOGLE_CLIENT_ID, redirect_uri: REDIRECT_URI, response_type: 'code', scope: 'openid email https://www.googleapis.com/auth/calendar.events.readonly https://www.googleapis.com/auth/gmail.readonly', access_type: 'offline', prompt: 'consent', state })
+      const params = new URLSearchParams({ client_id: GOOGLE_CLIENT_ID, redirect_uri: REDIRECT_URI, response_type: 'code', scope: 'openid email https://www.googleapis.com/auth/calendar.events https://www.googleapis.com/auth/gmail.modify', access_type: 'offline', prompt: 'consent', state })
       res.writeHead(302, { Location: `https://accounts.google.com/o/oauth2/v2/auth?${params}` }); return res.end()
     }
     if (req.method === 'GET' && req.url.startsWith('/oauth/callback')) {
@@ -201,9 +343,32 @@ export const server = http.createServer(async (req, res) => {
       return html(res, 200, 'Google connected. You can return to NextUp.')
     }
     if (req.method === 'GET' && req.url === '/api/state') return send(res, 200, await state())
+    if (req.method === 'POST' && req.url === '/api/stt') {
+      let raw = ''; for await (const c of req) { raw += c; if (raw.length > 1000000) throw new Error('Audio payload too large') }
+      const body = JSON.parse(raw || '{}')
+      if (body.sampleRate !== 16000 || body.format !== 's16le' || typeof body.pcm !== 'string') return send(res, 400, { error: 'Expected base64 PCM s16le at 16 kHz' })
+      const pcm = Buffer.from(body.pcm, 'base64')
+      if (pcm.length < 1600 || pcm.length > 640000 || pcm.length % 2) return send(res, 400, { error: 'Audio must be 0.05 to 20 seconds of 16-bit PCM' })
+      const result = await transcribePcm(body.pcm)
+      const intent = parseVoiceIntent(result.text, { eventId: body.eventId, eventTime: body.eventTime, mailId: body.mailId })
+      return send(res, 200, { text: result.text, language: result.language, intent })
+    }
     if (req.method === 'POST' && req.url === '/api/action') {
       let raw = ''; for await (const c of req) raw += c
       return send(res, 200, await act(JSON.parse(raw || '{}')))
+    }
+    if (req.method === 'GET' && req.url.startsWith('/api/action/status?')) {
+      const id = new URL(req.url, `http://localhost:${PORT}`).searchParams.get('id')
+      const pending = pendingActions.get(id)
+      return send(res, pending ? 200 : 404, pending ? { status: pending.status, toast: pending.toast } : { error: 'action not found' })
+    }
+    if (req.method === 'POST' && req.url === '/api/action/undo') {
+      let raw = ''; for await (const c of req) raw += c
+      const { actionId } = JSON.parse(raw || '{}'), pending = pendingActions.get(actionId)
+      if (!pending || pending.status !== 'pending') return send(res, 409, { ok: false, toast: 'Undo window expired' })
+      clearTimeout(pending.timer); pending.status = 'undone'; pending.toast = 'Action undone'
+      pending.cleanup = setTimeout(() => pendingActions.delete(actionId), 60000); pending.cleanup.unref?.()
+      return send(res, 200, { ok: true, toast: pending.toast })
     }
     if (req.method === 'POST' && req.url === '/api/reset') { archived.clear(); return send(res, 200, { ok: true }) }
     send(res, 404, { error: 'not found' })

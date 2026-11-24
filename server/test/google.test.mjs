@@ -1,6 +1,6 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import { mapGoogleState, createPairingCode, server } from '../index.mjs'
+import { mapGoogleState, createPairingCode, server, executeGoogleAction, gmailRaw, parseAssistantJson, parseVoiceIntent } from '../index.mjs'
 import { after, test as nodeTest } from 'node:test'
 
 nodeTest('pairing codes are six digits, including leading zeroes', () => {
@@ -21,6 +21,94 @@ nodeTest('pair endpoints issue a temporary code and expose pending status', asyn
 })
 
 after(() => { if (server.listening) server.close() })
+
+test('reply action uses official Gmail thread send shape and same thread', async () => {
+  const calls = []
+  const mock = async (url, opts = {}) => {
+    calls.push({ url, opts })
+    if (url.includes('/threads/')) return Response.json({ messages: [{ payload: { headers: [{ name: 'From', value: 'Omar <omar@example.com>' }, { name: 'Subject', value: 'Budget' }] } }] })
+    return Response.json({ id: 'sent-1', threadId: 'thread-1' })
+  }
+  assert.equal(await executeGoogleAction({ type: 'reply', id: 'thread-1', text: 'Sounds good.' }, 'mock-token', mock), 'Reply sent')
+  const sent = JSON.parse(calls[1].opts.body)
+  assert.equal(sent.threadId, 'thread-1')
+  const decoded = Buffer.from(sent.raw, 'base64url').toString()
+  assert.match(decoded, /To: Omar <omar@example.com>/)
+  assert.match(decoded, /Subject: Re: Budget/)
+  assert.match(decoded, /Sounds good\./)
+  assert.equal(gmailRaw({ to: 'a@example.com', subject: 'Hi', text: 'Hello' }).threadId, undefined)
+})
+
+test('delay email targets event attendees; move patches times with sendUpdates=all', async () => {
+  const calls = []
+  const mock = async (url, opts = {}) => {
+    calls.push({ url, opts })
+    if (url.includes('/events/evt-1') && (opts.method || 'GET') === 'GET') return Response.json({ summary: 'Review', attendees: [{ email: 'a@example.com' }, { email: 'b@example.com' }], start: { dateTime: '2026-11-24T10:00:00.000Z' }, end: { dateTime: '2026-11-24T10:30:00.000Z' } })
+    return Response.json({})
+  }
+  await executeGoogleAction({ type: 'late', eventId: 'evt-1', minutes: 5 }, 'mock', mock)
+  const mail = JSON.parse(calls[1].opts.body)
+  assert.match(Buffer.from(mail.raw, 'base64url').toString(), /a@example.com, b@example.com/)
+  calls.length = 0
+  await executeGoogleAction({ type: 'move', eventId: 'evt-1', deltaMin: 15 }, 'mock', mock)
+  assert.match(calls[1].url, /sendUpdates=all/)
+  const patch = JSON.parse(calls[1].opts.body)
+  assert.equal(patch.start.dateTime, '2026-11-24T10:15:00.000Z')
+  assert.equal(patch.end.dateTime, '2026-11-24T10:45:00.000Z')
+})
+
+test('archive removes INBOX label from Gmail thread', async () => {
+  let request
+  await executeGoogleAction({ type: 'archive', id: 'thread-x' }, 'mock', async (url, opts) => { request = { url, opts }; return Response.json({}) })
+  assert.match(request.url, /threads\/thread-x\/modify$/)
+  assert.deepEqual(JSON.parse(request.opts.body), { removeLabelIds: ['INBOX'] })
+})
+
+test('assistant JSON is strict and fallback survives invalid output', () => {
+  const fallback = { brief: 'Fallback brief', drafts: ['One', 'Two', 'Three'] }
+  assert.deepEqual(parseAssistantJson('{"brief":"A brief","drafts":["A","B","C"]}', fallback), { brief: 'A brief', drafts: ['A', 'B', 'C'] })
+  assert.deepEqual(parseAssistantJson('not json', fallback), fallback)
+  assert.deepEqual(parseAssistantJson('{"brief":"x","drafts":["a"]}', fallback), fallback)
+  const long = parseAssistantJson(JSON.stringify({ brief: 'b'.repeat(100), drafts: ['d'.repeat(50), 'two', 'three'] }), fallback)
+  assert.equal(long.brief.length, 90)
+  assert.equal(long.drafts[0].length, 40)
+})
+
+test('voice parser maps late, move, and reply phrases into confirmable actions', () => {
+  assert.deepEqual(parseVoiceIntent("I'm 5 min late", { eventId: 'evt-1' }), { type: 'late', eventId: 'evt-1', minutes: 5 })
+  assert.deepEqual(parseVoiceIntent('running 10 minutes late', { eventId: 'evt-1' }), { type: 'late', eventId: 'evt-1', minutes: 10 })
+  assert.deepEqual(parseVoiceIntent('move to 3pm', { eventId: 'evt-1', eventTime: '14:30' }), { type: 'move', eventId: 'evt-1', deltaMin: 30, targetTime: '15:00' })
+  assert.deepEqual(parseVoiceIntent('move the meeting to 10:45am', { eventId: 'evt-1', eventTime: '14:30' }), { type: 'move', eventId: 'evt-1', deltaMin: -225, targetTime: '10:45' })
+  assert.deepEqual(parseVoiceIntent('reply: Sounds good, see you there.', { mailId: 'thread-1' }), { type: 'reply', id: 'thread-1', text: 'Sounds good, see you there.' })
+  assert.equal(parseVoiceIntent('delete all meetings', { eventId: 'evt-1' }), null)
+  assert.equal(parseVoiceIntent('move to 26pm', { eventId: 'evt-1', eventTime: '14:30' }), null)
+})
+
+test('STT rejects malformed rate and oversized PCM before starting the local model', async () => {
+  const base = `http://127.0.0.1:${server.address().port}`
+  const response = await fetch(`${base}/api/stt`, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ pcm: 'AAAA', sampleRate: 44100, format: 's16le' }) })
+  assert.equal(response.status, 400)
+})
+
+test('queued action can be undone before execution', async () => {
+  const base = `http://127.0.0.1:${server.address().port}`
+  const queued = await fetch(`${base}/api/action`, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ type: 'late', eventId: 'evt-1' }) }).then(r => r.json())
+  assert.equal(queued.undoMs, 5000)
+  const undone = await fetch(`${base}/api/action/undo`, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ actionId: queued.actionId }) }).then(r => r.json())
+  assert.deepEqual(undone, { ok: true, toast: 'Action undone' })
+  const status = await fetch(`${base}/api/action/status?id=${queued.actionId}`)
+  assert.equal(status.status, 200)
+  assert.equal((await status.json()).status, 'undone')
+})
+
+test('confirmed demo action executes after the five-second undo window', async () => {
+  const base = `http://127.0.0.1:${server.address().port}`
+  const queued = await fetch(`${base}/api/action`, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ type: 'late', eventId: 'evt-1' }) }).then(r => r.json())
+  await new Promise(resolve => setTimeout(resolve, 5200))
+  const status = await fetch(`${base}/api/action/status?id=${queued.actionId}`).then(r => r.json())
+  assert.equal(status.status, 'done')
+  assert.match(status.toast, /Sent to 3/)
+})
 
 test('maps official Calendar events.list and Gmail messages.list/thread responses', () => {
   const events = { items: [{ id: 'cancelled', status: 'cancelled', start: { dateTime: '2026-11-23T15:00:00-03:00' } }, { id: 'evt-1', summary: 'Design review', start: { dateTime: '2026-11-23T16:30:00-03:00' }, location: 'Room 4B', attendees: [{ email: 'lina@example.com', displayName: 'Lina Chen' }] }] }

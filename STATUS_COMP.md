@@ -1,5 +1,5 @@
-MELHOR_SCORE: smoke simulador PASSOU 11/11 + testes Google/pairing 4/4 + build OK (23/11/2026)
-PROXIMO_PASSO: iniciar D2 com IA estruturada, escrita Google confirmada e janela de desfazer
+MELHOR_SCORE: smoke do simulador PASSOU 11/11 + build OK (24/11/2026); sem métrica real de voz ainda
+PROXIMO_PASSO: coletar 20 comandos falados reais no simulador e medir acerto e latência para concluir D3
 
 # STATUS — NextUp (Even Realities Heads Up)
 - D1 concluído parcialmente: provider Google com leitura Calendar/Gmail, OAuth `/pair` e código temporário de seis dígitos exibido no app e validado no navegador; status de vínculo consultável pelo app. Token segue apenas no backend em `var/` com modo 0600.
@@ -8,3 +8,40 @@ PROXIMO_PASSO: iniciar D2 com IA estruturada, escrita Google confirmada e janela
 - Tentado: pareamento em duas pontas (código app→browser), expiração em 10 min e confirmação pelo app; teste não usa credencial real.
 - Limitação: `plano-forja_DoraHacks_EvenRealities.md` não existe no diretório de validação indicado; ordem técnica seguida de `PLANO.md`.
 - Próximo passo concreto: D2 — brief e três rascunhos em JSON estrito com fallback, ações Gmail/Calendar reais atrás de CONFIRM e desfazer por 5 s; cobrir com mocks.
+
+## Sessão 24/11/2026 — D2
+
+- ALT_FEITO: D1 — OAuth Google fora do app, pareamento por código e leitura Calendar/Gmail; endpoints validados com fixtures oficiais. OAuth real não exercitado por falta de credenciais.
+- ALT_FEITO: D2 — brief + três rascunhos via JSON estrito com fallback e limites; Gmail reply na thread, mensagem de atraso, patch de evento com `sendUpdates=all` e archive; toda ação do app entra em janela de desfazer de 5 s antes de executar.
+- Validação: `node --test server/test/*.test.mjs` — 10/10; mocks verificam formatos de escrita, patch +15, archive, JSON inválido/fallback, cancelamento e execução após 5 s. `cd app && npm run build` — OK. `cd app && npm run smoke` — PASSOU 11/11, console sem erros; roteiro de smoke agora aguarda a janela de ação.
+- Sem credenciais Google: OAuth, consentimento das permissões de escrita e efeitos reais em conta de teste seguem sem validação; nenhuma mensagem real foi enviada. As chamadas foram exercitadas com respostas mockadas.
+- Tentativa que falhou: primeira rodada de smoke avançou antes de acabar a janela de desfazer e falhou. Ajustado o roteiro para esperar a janela; execução seguinte passou.
+- Próximo passo concreto: D3 — ler `audioControl`/eventos de áudio no `.d.ts`, ligar long press a PCM 16 kHz, STT local e parser que sempre abre CONFIRM antes de escrever.
+
+## Sessão 24/11/2026 — D3 em progresso
+
+- D3 parcial: long press/release abre/fecha o microfone do G2, coleta PCM até 20 s e envia ao backend; faster-whisper base, CPU int8, quatro threads, roda no `.venv` Python 3.12. Parser suporta atraso, mover para horário e reply; intenção só segue para CONFIRM. Tap continua disponível.
+- Ambiente: dependência instalada no `.venv` local; modelo base baixado em `.tmp/whisper` (142 MB). Contrato `/api/stt` exercitado com silêncio: HTTP 200, transcrição vazia, `intent: null`. Isso valida plumbing, não reconhecimento.
+- Validação total atual: testes backend 12/12; build OK; smoke 11/11, console sem erros e ações late/reply registradas como concluídas. O smoke agora espera conclusão real do backend, após um primeiro ajuste que expôs que faltava confirmar o envio depois da tela CONFIRM.
+- Menu contextual Refresh/About implementado pelo SDK. Build e smoke do simulador seguem verdes com o menu no page model.
+- Limitação D3: não foi possível medir 20 frases de voz reais, precisão ≥90% ou latência de fala; não registrar silêncio como voz reconhecida.
+- Próximo passo concreto: executar 20 comandos falados reais no simulador, calcular acerto/latência e ajustar parser conforme erros.
+
+## Sessão 23/11/2026 — avanço D4 e nova validação
+
+- ALT_FEITO: D4 — hierarquia de título/corpo via `textColor`, atualização automática a cada 60 s, estados de erro e agenda vazia, destaque de reunião iniciada e link de conferência; README em inglês substitui o template e documenta instalação/configuração/segurança; cinco feature requests; pacote `.ehpk` gerado.
+- Validação repetida: `cd app && npm run build` — OK; `cd app && npm run smoke` — PASSOU 11/11 (screenshots e `REPORT.md` atualizados); `cd app && npm run pack` — gerou `app/out.ehpk` (39.085 bytes; SDK 0.0.16, app mínimo 2.2.10).
+- Uma execução do smoke falhou transitoriamente no timeout da ação reply depois de a ação ser enfileirada; a repetição completa passou, inclusive late e reply. Sem processos do smoke deixados ativos.
+- Tentativa que não avançou: bateria de voz real não pode ser medida sem falas reais; o silêncio sintético anterior não conta como acerto.
+- Gitleaks: varredura dos fontes do app/backend/README sem leaks; varredura de todo o workspace encontrou 11 falsos positivos em cache de dependências sob `.tmp/`. Clone limpo cronometrado ainda pendente. Google real segue sem OAuth/conta de teste.
+- Próximo passo concreto: medir 20 comandos falados reais (acerto e latência) e depois cronometrar setup em clone limpo.
+
+## Sessão 24/11/2026 — D5 preparado e validação
+
+- ALT_FEITO: D4 — UX, estados, refresh, README, feature requests e pacote `.ehpk` já implementados; registro formal consolidado nesta sessão.
+- ALT_FEITO: D5 — roteiro de vídeo cena a cena com referências aos screenshots do smoke e descrição de submissão com nome, tagline, problema, público, funcionamento, trilha e campos `[DAVI]`.
+- Validação desta sessão: `cd app && npm run build` — OK; `cd app && npm run smoke` — PASSOU 11/11, sem erros no console. Screenshots e `REPORT.md` atualizados em `sim_shots/`.
+- O roteiro deixa claro que a demonstração é com provider demo fictício; não afirma integração ou escrita Google real, reconhecimento de voz medido, ou teste em G2 físico.
+- Tentativa bloqueada por falta de amostra real: não há como concluir avaliação de 20 comandos de voz sem fala humana capturada; silêncio não conta como acerto. D3 segue parcial e sem score de precisão/latência.
+- Plano de validação: lido `plano-forja_EvenRealities.md` e `DoraHacks_EvenRealities.md`; o nome exato `plano-forja_DoraHacks_EvenRealities.md` não existe. Seguidas as etapas disponíveis e registradas no documento de validação.
+- Próximo passo concreto: obter 20 comandos falados reais no simulador, calcular acerto e latência; depois fazer clone limpo cronometrado.

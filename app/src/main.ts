@@ -9,9 +9,12 @@ import {
   CreateStartUpPageContainer,
   RebuildPageContainer,
   OsEventTypeList,
+  AudioInputSource,
+  MenuContainerProperty,
+  MenuItemProperty,
 } from '@evenrealities/even_hub_sdk'
 
-type Next = { id: string; title: string; inMin: number; time: string; location: string; people: string[]; brief: string }
+type Next = { id: string; title: string; inMin: number; time: string; location: string; joinUrl?: string; people: string[]; brief: string }
 type Mail = { id: string; from: string; subject: string; gist: string; drafts: string[] }
 type State = { next: Next | null; inbox: Mail[] }
 type Item = { label: string; run: () => void | Promise<void> }
@@ -25,6 +28,10 @@ let st: State = { next: null, inbox: [] }
 let screen: Screen
 let created = false
 let mailIdx = 0
+let recording = false
+let voiceChunks: Uint8Array[] = []
+let voiceBytes = 0
+let stateError = ''
 
 async function api<T>(path: string, body?: unknown): Promise<T> {
   const r = await fetch(`${API}${path}`, body === undefined ? {} : {
@@ -37,10 +44,16 @@ async function api<T>(path: string, body?: unknown): Promise<T> {
 const clip = (s: string, n: number) => (s.length <= n ? s : s.slice(0, n - 1) + '…')
 
 function layout(s: Screen) {
-  const card = new TextContainerProperty({
-    xPosition: 0, yPosition: 0, width: W, height: CARD_H,
+  const [headline, ...bodyLines] = s.card.split('\n')
+  const title = new TextContainerProperty({
+    xPosition: 0, yPosition: 0, width: W, height: 36,
     borderWidth: 0, borderColor: 5, paddingLength: 6,
-    containerID: 1, containerName: 'card', content: s.card, isEventCapture: 0,
+    containerID: 1, containerName: 'headline', content: headline, isEventCapture: 0, textColor: 4,
+  })
+  const body = new TextContainerProperty({
+    xPosition: 0, yPosition: 36, width: W, height: CARD_H - 36,
+    borderWidth: 0, borderColor: 5, paddingLength: 6,
+    containerID: 3, containerName: 'card', content: bodyLines.join('\n'), isEventCapture: 0, textColor: 2,
   })
   const list = new ListContainerProperty({
     xPosition: 0, yPosition: CARD_H, width: W, height: H - CARD_H,
@@ -51,7 +64,15 @@ function layout(s: Screen) {
       itemName: s.items.map(i => clip(i.label, 40)),
     }),
   })
-  return { containerTotalNum: 2, textObject: [card], listObject: [list] }
+  return {
+    containerTotalNum: 3,
+    textObject: [title, body],
+    listObject: [list],
+    menuObject: new MenuContainerProperty({ menuItems: [
+      new MenuItemProperty({ itemID: 1, itemName: 'Refresh' }),
+      new MenuItemProperty({ itemID: 2, itemName: 'About' }),
+    ] }),
+  }
 }
 
 async function show(s: Screen) {
@@ -68,11 +89,13 @@ async function show(s: Screen) {
 
 function homeScreen(): Screen {
   const n = st.next
-  const card = n
-    ? `NEXT  in ${n.inMin} min · ${n.time}\n${clip(n.title, 34)}\n${clip(n.people.join(', '), 34)} · ${clip(n.location, 16)}\n> ${clip(n.brief, 80)}`
-    : 'No more meetings today.'
+  const card = stateError
+    ? `CONNECTION ISSUE\n${clip(stateError, 72)}\nTap Refresh to try again.`
+    : n
+      ? `${n.inMin <= 0 ? 'MEETING STARTED' : `NEXT in ${n.inMin} min`}  ${n.time}\n${clip(n.title, 34)}\n${clip(n.people.join(', '), 34)} / ${clip(n.location, 16)}\n${n.joinUrl ? `Join: ${clip(n.joinUrl, 38)}\n` : ''}> ${clip(n.brief, 70)}\nHold to speak`
+      : 'No upcoming meetings.\nInbox is ready below.'
   const items: Item[] = []
-  if (n) {
+  if (n && !stateError) {
     items.push({ label: "I'm 5 min late", run: () => confirm(`Tell ${n.people.length} people:\n"Running 5 min late -\nstart without me."`, { type: 'late', minutes: 5 }) })
     items.push({ label: 'Move +15 min', run: () => confirm(`Move "${clip(n.title, 24)}"\nto ${shift(n.time, 15)} and update invites?`, { type: 'move', eventId: n.id, deltaMin: 15 }) })
   }
@@ -104,7 +127,7 @@ function mailScreen(): Screen {
   const m = st.inbox[mailIdx]
   if (!m) return { card: 'Inbox clear. Nice.', items: [{ label: 'Back', run: () => show(homeScreen()) }], back: () => show(homeScreen()) }
   const items: Item[] = m.drafts.map(d => ({ label: `Reply: ${d}`, run: () => confirm(`Reply to ${m.from.split(' ')[0]}:\n"${clip(d, 70)}"`, { type: 'reply', id: m.id, text: d }) }))
-  items.push({ label: 'Archive', run: () => doAct({ type: 'archive', id: m.id }) })
+  items.push({ label: 'Archive', run: () => confirm(`Archive "${clip(m.subject, 32)}"?`, { type: 'archive', id: m.id }) })
   items.push({ label: 'Skip', run: () => { mailIdx = (mailIdx + 1) % st.inbox.length; show(mailScreen()) } })
   return {
     card: `MAIL ${mailIdx + 1}/${st.inbox.length} · ${clip(m.from, 20)}\n${clip(m.subject, 34)}\n${clip(m.gist, 90)}`,
@@ -116,19 +139,41 @@ function confirm(text: string, action: Record<string, unknown>) {
   const prev = screen
   show({
     card: `CONFIRM\n${text}`,
-    items: [{ label: 'Send', run: () => doAct(action) }, { label: 'Cancel', run: () => show(prev) }],
+    items: [{ label: action.type === 'archive' ? 'Archive' : 'Send', run: () => doAct(action) }, { label: 'Cancel', run: () => show(prev) }],
     back: () => show(prev),
   })
 }
 
 async function doAct(action: Record<string, unknown>) {
-  let toast = 'Done'
-  try { toast = (await api<{ toast: string }>('/api/action', action)).toast } catch (e) { toast = `Failed: ${String(e)}` }
-  console.log('[nextup] action', action.type, toast)
-  await refresh()
   const back = action.type === 'reply' || action.type === 'archive' ? () => show(mailScreen()) : () => show(homeScreen())
   if (action.type === 'reply' || action.type === 'archive') mailIdx = Math.min(mailIdx, Math.max(0, st.inbox.length - 1))
-  show({ card: `DONE\n${toast}`, items: [{ label: 'OK', run: back }], back })
+  try {
+    const queued = await api<{ actionId: string; toast: string }>('/api/action', action)
+    console.log('[nextup] action queued', action.type, queued.actionId)
+    const update = await show({ card: `ACTION\n${queued.toast}`, items: [{ label: 'Undo', run: async () => {
+      try { const result = await api<{ toast: string }>('/api/action/undo', { actionId: queued.actionId }); await refresh(); await show({ card: `DONE\n${result.toast}`, items: [{ label: 'OK', run: back }], back }) }
+      catch (e) { await show({ card: `UNDO FAILED\n${clip(String(e), 70)}`, items: [{ label: 'OK', run: back }], back }) }
+    } }, { label: 'Wait for result', run: () => watchAction(queued.actionId, back, String(action.type)) }], back })
+    void update
+    void watchAction(queued.actionId, back, String(action.type))
+  } catch (e) {
+    await show({ card: `FAILED\n${clip(String(e), 80)}`, items: [{ label: 'OK', run: back }], back })
+  }
+}
+
+async function watchAction(actionId: string, back: () => void, actionType: string) {
+  for (let i = 0; i < 15; i++) {
+    await new Promise(resolve => setTimeout(resolve, 400))
+    try {
+      const result = await api<{ status: string; toast: string }>(`/api/action/status?id=${encodeURIComponent(actionId)}`)
+      if (result.status !== 'pending') {
+        console.log('[nextup] action completed', actionType, result.status, result.toast)
+        if (result.status === 'done') await refresh()
+        if (screen?.card.startsWith('ACTION')) await show({ card: `${result.status === 'done' ? 'DONE' : result.status.toUpperCase()}\n${result.toast}`, items: [{ label: 'OK', run: back }], back })
+        return
+      }
+    } catch { return }
+  }
 }
 
 function shift(hhmm: string, min: number) {
@@ -137,8 +182,56 @@ function shift(hhmm: string, min: number) {
   return `${String(Math.floor(t / 60) % 24).padStart(2, '0')}:${String(t % 60).padStart(2, '0')}`
 }
 
+function bytesToBase64(chunks: Uint8Array[]) {
+  let binary = ''
+  for (const chunk of chunks) for (let offset = 0; offset < chunk.length; offset += 0x8000) binary += String.fromCharCode(...chunk.subarray(offset, offset + 0x8000))
+  return btoa(binary)
+}
+
+async function beginVoice() {
+  if (recording) return
+  voiceChunks = []; voiceBytes = 0
+  try {
+    const ok = await bridge.audioControl(true, AudioInputSource.Glasses)
+    if (!ok) throw new Error('Microphone unavailable')
+    recording = true
+    await show({ ...screen, card: 'LISTENING\nSpeak a short command.\nRelease to continue.', back: screen.back })
+  } catch (e) {
+    recording = false
+    await show({ ...screen, card: `MIC UNAVAILABLE\n${clip(String(e), 70)}\nTap an action instead.`, back: screen.back })
+  }
+}
+
+async function endVoice() {
+  if (!recording) return
+  recording = false
+  try { await bridge.audioControl(false) } catch { /* keep captured audio */ }
+  const chunks = voiceChunks, size = voiceBytes
+  const mailId = screen?.card.startsWith('MAIL') ? st.inbox[mailIdx]?.id : undefined
+  voiceChunks = []; voiceBytes = 0
+  if (size < 1600) { await show({ ...screen, card: 'NO SPEECH\nHold and speak a little longer.', back: screen.back }); return }
+  await show({ ...screen, card: 'TRANSCRIBING\nProcessing audio locally…', items: [{ label: 'Cancel', run: () => show(homeScreen()) }] })
+  try {
+    const response = await api<{ text: string; intent: Record<string, unknown> | null }>('/api/stt', {
+      pcm: bytesToBase64(chunks), sampleRate: 16000, format: 's16le',
+      eventId: st.next?.id, eventTime: st.next?.time, mailId,
+    })
+    if (!response.intent) {
+      await show({ card: `HEARD\n${clip(response.text || 'No speech detected.', 70)}\nTry: "late 5" or "move to 3pm"`, items: [{ label: 'Back', run: () => show(homeScreen()) }], back: () => show(homeScreen()) })
+      return
+    }
+    const intent = response.intent
+    if (intent.type === 'late') confirm(`Voice heard: "${clip(response.text, 38)}"\nTell ${st.next?.people.length || 0} people you are ${intent.minutes} min late?`, intent)
+    else if (intent.type === 'move') confirm(`Voice heard: "${clip(response.text, 38)}"\nMove meeting to ${intent.targetTime}?`, intent)
+    else if (intent.type === 'reply') confirm(`Voice heard: "${clip(response.text, 38)}"\nReply to ${st.inbox[mailIdx]?.from.split(' ')[0]}?`, intent)
+  } catch (e) {
+    await show({ card: `VOICE FAILED\n${clip(String(e), 70)}\nTap an action instead.`, items: [{ label: 'Back', run: () => show(homeScreen()) }], back: () => show(homeScreen()) })
+  }
+}
+
 async function refresh() {
-  try { st = await api<State>('/api/state') } catch (e) { console.error('[nextup] state failed', e) }
+  try { st = await api<State>('/api/state'); stateError = '' }
+  catch (e) { stateError = 'Backend unavailable. Check connection.'; console.error('[nextup] state failed', e) }
 }
 
 function typeOf(env?: { eventType?: OsEventTypeList }): OsEventTypeList | null {
@@ -147,7 +240,23 @@ function typeOf(env?: { eventType?: OsEventTypeList }): OsEventTypeList | null {
 }
 
 bridge.onEvenHubEvent(event => {
+  const menuItem = event.menuItemClickEvent?.itemID
+  if (menuItem === 1) {
+    const previous = screen
+    void refresh().then(() => show(previous?.card.startsWith('MAIL') && !stateError ? mailScreen() : homeScreen()))
+    return
+  }
+  if (menuItem === 2) {
+    void show({ card: 'NEXTUP\nGoogle Calendar + Gmail\nAudio sent to your local backend.\nWrites need confirmation.', items: [{ label: 'Back', run: () => show(homeScreen()) }], back: () => show(homeScreen()) })
+    return
+  }
   const t = typeOf(event.listEvent) ?? typeOf(event.textEvent) ?? typeOf(event.sysEvent)
+  if (event.audioEvent && recording) {
+    const frame = event.audioEvent.audioPcm
+    if (frame?.length && voiceBytes + frame.length <= 640000) { voiceChunks.push(frame); voiceBytes += frame.length }
+  }
+  if (t === OsEventTypeList.LONG_PRESS_EVENT) { void beginVoice(); return }
+  if (t === OsEventTypeList.LONG_PRESS_RELEASE_EVENT) { void endVoice(); return }
   if (t === OsEventTypeList.DOUBLE_CLICK_EVENT) {
     if (screen?.root) bridge.shutDownPageContainer(1) // system exit dialog on root (QA rule)
     else screen?.back?.()
@@ -163,4 +272,9 @@ bridge.onEvenHubEvent(event => {
 
 await refresh()
 await show(homeScreen())
+setInterval(() => {
+  void refresh().then(() => {
+    if (screen?.root || screen?.card.startsWith('NEXT') || screen?.card.startsWith('MEETING') || screen?.card.startsWith('CONNECTION')) void show(homeScreen())
+  })
+}, 60000)
 console.log('[nextup] ready')
