@@ -1,5 +1,12 @@
-MELHOR_SCORE: smoke PASSOU 11/11; backend 16/16, build OK, pack 37.179 bytes; voz sem métrica humana
+MELHOR_SCORE: smoke PASSOU 11/11; backend 16/16, build OK, pack 37.190 bytes; voz sem métrica humana
 PROXIMO_PASSO: Davi gravar 20 comandos humanos (10 late, 5 move, 5 reply) e medir acerto e latência p50/p95
+
+## Sessão 24/11/2026 — janela de desfazer durante escrita
+
+- D2/read & write e segurança: corrigi uma corrida em que Undo ainda podia responder “desfeito” depois que os 5 s acabavam e a chamada externa já começava. O backend marca `executing` antes do pedido e rejeita Undo nesse estado com “Action already in progress”.
+- A interface agora aguarda `executing` em vez de exibir esse estado como concluído. Validação final: backend 16/16; build OK; smoke PASSOU 11/11; `npm run pack` gerou `.ehpk` de 37.190 bytes; `npm audit --audit-level=moderate` encontrou 0 vulnerabilidades; `git diff --check` limpo.
+- O smoke atualizou `sim_shots/REPORT.md`; não houve ação em conta Google real. D3 segue sem medição humana: não há taxa válida de acerto nem p50/p95.
+- Próximo passo concreto: Davi registrar 20 falas humanas (10 late, 5 move, 5 reply), comparando intenção esperada/confirmada e latência até CONFIRM.
 
 ## Sessão 24/11/2026 — preservação do fuso ao mover evento
 

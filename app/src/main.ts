@@ -170,7 +170,7 @@ async function watchAction(actionId: string, back: () => void, actionType: strin
     await new Promise(resolve => setTimeout(resolve, 400))
     try {
       const result = await api<{ status: string; toast: string }>(`/api/action/status?id=${encodeURIComponent(actionId)}`)
-      if (result.status !== 'pending') {
+      if (result.status !== 'pending' && result.status !== 'executing') {
         console.log('[nextup] action completed', actionType, result.status, result.toast)
         if (result.status === 'done') await refresh()
         if (screen?.card.startsWith('ACTION')) await show({ card: `${result.status === 'done' ? 'DONE' : result.status.toUpperCase()}\n${result.toast}`, items: [{ label: 'OK', run: back }], back })

@@ -339,6 +339,10 @@ function act(body) {
   const pending = { status: 'pending', toast: `${type === 'move' ? 'Move' : type === 'reply' || type === 'late' ? 'Send' : 'Archive'} queued; undo available for 5 seconds` }
   pendingActions.set(id, pending)
   pending.timer = setTimeout(async () => {
+    // Once the undo window closes, mark the action before starting the
+    // external request. Undo must never claim success after a write begins.
+    pending.status = 'executing'
+    pending.toast = 'Action in progress'
     try { pending.toast = await performAction(body); pending.status = 'done' }
     catch (e) { pending.toast = `Failed: ${e.message}`; pending.status = 'failed' }
     pending.cleanup = setTimeout(() => pendingActions.delete(id), 60000)
@@ -431,7 +435,7 @@ export const server = http.createServer(async (req, res) => {
     if (req.method === 'POST' && req.url === '/api/action/undo') {
       let raw = ''; for await (const c of req) raw += c
       const { actionId } = JSON.parse(raw || '{}'), pending = pendingActions.get(actionId)
-      if (!pending || pending.status !== 'pending') return send(res, 409, { ok: false, toast: 'Undo window expired' })
+      if (!pending || pending.status !== 'pending') return send(res, 409, { ok: false, toast: pending?.status === 'executing' ? 'Action already in progress' : 'Undo window expired' })
       clearTimeout(pending.timer); pending.status = 'undone'; pending.toast = 'Action undone'
       pending.cleanup = setTimeout(() => pendingActions.delete(actionId), 60000); pending.cleanup.unref?.()
       return send(res, 200, { ok: true, toast: pending.toast })
