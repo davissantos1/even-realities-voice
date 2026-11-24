@@ -1,4 +1,4 @@
-MELHOR_SCORE: smoke PASSOU 11/11 + backend 12/12 + build OK; voz sem métrica humana
+MELHOR_SCORE: smoke PASSOU 11/11 + backend 12/12 + build/pack OK; voz sem métrica humana
 PROXIMO_PASSO: Davi gravar 20 comandos humanos (10 late, 5 move, 5 reply) e medir acerto e latência p50/p95
 
 ## Sessão 24/11/2026 — QA final repetido
@@ -139,3 +139,10 @@ PROXIMO_PASSO: Davi gravar 20 comandos humanos (10 late, 5 move, 5 reply) e medi
 - Validação: `node --test server/test/*.test.mjs` — 12/12; `cd app && npm run build` — OK; `cd app && npm run smoke` — PASSOU 11/11; `git diff --check` — limpo.
 - Isso melhora a coleta futura, mas não é uma amostra de fala. Precisão e p50/p95 continuam sem valor porque ainda faltam 20 comandos humanos.
 - Próximo passo concreto: registrar 10 late, 5 move e 5 reply reais no simulador; comparar intenção esperada/confirmada e calcular acerto e latências.
+
+## Sessão 24/11/2026 — corrigir início da latência e QA
+
+- Corrigi D3: `releaseToResultMs` e `releaseToConfirmMs` agora contam desde o instante de soltar o microfone, incluindo encerramento da captura e transição para transcrição; antes o cronômetro começava tarde e subestimava a experiência completa.
+- Validação repetida: backend 12/12; build OK; smoke do simulador PASSOU 11/11; `npm audit --audit-level=moderate` encontrou 0 vulnerabilidades; `npm run pack` gerou `.ehpk` (37.094 bytes); `git diff --check` limpo.
+- O smoke percorre fluxos determinísticos e não mede STT. Nenhum comando humano foi gravado; taxa de acerto e p50/p95 continuam sem valor honesto.
+- Nenhuma regressão observada nas validações. Próximo passo concreto: Davi falar 20 comandos (10 late, 5 move, 5 reply), anotar intenção esperada/resultado e resumir os logs de latência.

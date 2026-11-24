@@ -217,6 +217,9 @@ async function beginVoice() {
 
 async function endVoice() {
   if (!recording) return
+  // Measure the full user-visible path from release, including microphone
+  // shutdown and the transition into the transcription state.
+  const releasedAt = performance.now()
   recording = false
   try { await bridge.audioControl(false) } catch { /* keep captured audio */ }
   const chunks = voiceChunks, size = voiceBytes
@@ -224,7 +227,6 @@ async function endVoice() {
   voiceChunks = []; voiceBytes = 0
   if (size < 1600) { await show({ ...screen, card: 'NO SPEECH\nHold and speak a little longer.', back: screen.back }); return }
   await show({ ...screen, card: 'TRANSCRIBING\nProcessing audio locally…', items: [{ label: 'Cancel', run: () => show(homeScreen()) }] })
-  const releasedAt = performance.now()
   try {
     const response = await api<{ text: string; language: string; intent: Record<string, unknown> | null; inferenceMs?: number }>('/api/stt', {
       pcm: bytesToBase64(chunks), sampleRate: 16000, format: 's16le',
