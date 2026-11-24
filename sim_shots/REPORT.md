@@ -1,4 +1,4 @@
-# Smoke no simulador - 2026-11-24T13:04:57.094Z
+# Smoke no simulador - 2026-11-24T13:37:37.557Z
 
 Resultado: PASSOU (pixels alpha do framebuffer >100 px, a última muda após o duplo toque na raiz, sem erro no console; PNGs convertidos para escala de cinza)
 
@@ -22,13 +22,13 @@ Log do app:
 - [nextup] ready
 - [nextup] click 0 I'm 5 min late
 - [nextup] click 0 Send
-- [nextup] action queued late 88b35cb3-5f8b-4597-ac4e-dca1ca947116
+- [nextup] action queued late 69b21fe8-f9dd-4262-8a78-d106ec7f0a3e
 - [nextup] action completed late done Sent to 3: late 5 min
 - [nextup] click 0 OK
 - [nextup] click 2 Inbox (2)
 - [nextup] click 0 Reply: Thanks, I will take a look.
 - [nextup] click 0 Send
-- [nextup] action queued reply 26e44eae-a7ed-4a74-84c6-9906ec932c74
+- [nextup] action queued reply a892e7e4-fc9c-4c2e-9225-0924cb6e019d
 - [nextup] action completed reply done Replied to Omar
 - [nextup] click 0 OK
 - [nextup] click 4 Skip

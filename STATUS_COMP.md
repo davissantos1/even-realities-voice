@@ -207,3 +207,12 @@ PROXIMO_PASSO: Davi gravar 20 comandos humanos (10 late, 5 move, 5 reply) e medi
 - Validação repetida: backend 12/12; build OK; smoke do simulador PASSOU 11/11; `npm audit --audit-level=moderate` encontrou 0 vulnerabilidades; `npm run pack` gerou `.ehpk` (37.094 bytes); `git diff --check` limpo.
 - O smoke percorre fluxos determinísticos e não mede STT. Nenhum comando humano foi gravado; taxa de acerto e p50/p95 continuam sem valor honesto.
 - Nenhuma regressão observada nas validações. Próximo passo concreto: Davi falar 20 comandos (10 late, 5 move, 5 reply), anotar intenção esperada/resultado e resumir os logs de latência.
+
+
+## Sessão 24/11/2026 — QA completo final
+
+- Segui a ordem do `plano-forja_EvenRealities.md`; D1–D5 já estavam concluídos nos registros anteriores. Revisão não encontrou correção funcional concreta. Conferi na documentação oficial do Gmail que `gmail.modify` cobre leitura, arquivamento e envio usados pelo fluxo; não alterei o escopo OAuth.
+- Validação repetida: `node --test server/test/*.test.mjs` — 14/14; `cd app && npm run build` — OK; `cd app && npm run smoke` — PASSOU 11/11; `cd app && npm run pack` — `app/out.ehpk` 37.127 bytes; `npm audit --audit-level=moderate` — 0 vulnerabilidades; `git diff --check` — limpo.
+- Smoke atualizou `sim_shots/REPORT.md`; verificação de processos não encontrou simulador, Vite ou backend restantes.
+- Tentativa que não avançou: sem 20 falas humanas reais não há métrica válida de reconhecimento nem p50/p95. Nenhuma amostra sintética foi usada. Sem mudança de código ou alteração de score nesta sessão.
+- Próximo passo concreto: Davi executar 10 comandos late, 5 move e 5 reply, registrar intenção esperada/confirmada e latência até CONFIRM.
