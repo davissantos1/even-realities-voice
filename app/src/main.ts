@@ -189,6 +189,18 @@ function bytesToBase64(chunks: Uint8Array[]) {
   return btoa(binary)
 }
 
+function pcmFrameBytes(frame: unknown): Uint8Array | null {
+  if (frame instanceof Uint8Array) return frame
+  if (Array.isArray(frame) && frame.every(value => Number.isInteger(value) && value >= 0 && value <= 255)) return Uint8Array.from(frame)
+  if (typeof frame === 'string') {
+    try {
+      const binary = atob(frame)
+      return Uint8Array.from(binary, char => char.charCodeAt(0))
+    } catch { return null }
+  }
+  return null
+}
+
 async function beginVoice() {
   if (recording) return
   voiceChunks = []; voiceBytes = 0
@@ -255,7 +267,7 @@ bridge.onEvenHubEvent(event => {
   }
   const t = typeOf(event.listEvent) ?? typeOf(event.textEvent) ?? typeOf(event.sysEvent)
   if (event.audioEvent && recording) {
-    const frame = event.audioEvent.audioPcm
+    const frame = pcmFrameBytes(event.audioEvent.audioPcm)
     if (frame?.length && voiceBytes + frame.length <= 640000) { voiceChunks.push(frame); voiceBytes += frame.length }
   }
   if (t === OsEventTypeList.LONG_PRESS_EVENT) { void beginVoice(); return }

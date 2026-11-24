@@ -1,5 +1,5 @@
 MELHOR_SCORE: smoke PASSOU 11/11 + backend 12/12 + build OK; voz sem métrica humana
-PROXIMO_PASSO: gravar 20 comandos humanos (10 late, 5 move, 5 reply) e medir acerto e latência p50/p95 no log
+PROXIMO_PASSO: Davi gravar 20 comandos humanos (10 late, 5 move, 5 reply) e medir acerto e latência p50/p95
 
 # STATUS — NextUp (Even Realities Heads Up)
 - D1 concluído parcialmente: provider Google com leitura Calendar/Gmail, OAuth `/pair` e código temporário de seis dígitos exibido no app e validado no navegador; status de vínculo consultável pelo app. Token segue apenas no backend em `var/` com modo 0600.
@@ -108,3 +108,10 @@ PROXIMO_PASSO: gravar 20 comandos humanos (10 late, 5 move, 5 reply) e medir ace
 - Validação: `node --test server/test/*.test.mjs` — 12/12; `cd app && npm run build` — OK; `cd app && npm run smoke` — PASSOU 11/11; `git diff --check` — limpo.
 - Nenhuma regressão observada; smoke usa demo determinístico e não exercita áudio/STT.
 - Próximo passo concreto: falar as 20 frases no simulador, registrar intenção esperada vs. aberta e calcular acerto + p50/p95 usando os tempos do console.
+
+## Sessão 24/11/2026 — compatibilidade de frames PCM
+
+- D3: o `.d.ts` do SDK documenta `audioPcm` serializado como vetor numérico ou base64 além de bytes. A captura no app agora normaliza esses formatos para `Uint8Array`, ignorando apenas frames base64 inválidos.
+- Validação: `node --test server/test/*.test.mjs` — 12/12; `cd app && npm run build` — OK; `cd app && npm run smoke` — PASSOU 11/11; `git diff --check` — limpo.
+- Smoke não simula frames de áudio, então a alteração fecha compatibilidade segundo o contrato do SDK, mas não é medição de STT nem de fala real. Sem falas humanas, D3 continua sem taxa de acerto/latência.
+- Próximo passo concreto: Davi gravar 20 comandos humanos (10 late, 5 move, 5 reply) no simulador e calcular acerto e latência p50/p95.
