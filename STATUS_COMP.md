@@ -1,6 +1,14 @@
 MELHOR_SCORE: smoke PASSOU 11/11 + backend 13/13 + build/pack OK; voz sem métrica humana
 PROXIMO_PASSO: Davi gravar 20 comandos humanos (10 late, 5 move, 5 reply) e medir acerto e latência p50/p95
 
+## Sessão 24/11/2026 — QA completo repetido
+
+- ALT_FEITO: revisão e validação do estado atual; D1–D5 já estavam concluídos conforme os registros anteriores.
+- Backend: 13/13 testes passaram. Build OK; smoke do simulador PASSOU 11/11; `npm run pack` gerou `out.ehpk` (37.094 bytes); `npm audit --audit-level=moderate` encontrou 0 vulnerabilidades; `git diff --check` limpo.
+- Uma primeira chamada do glob de testes partiu de `app/` e retornou 0 testes por caminho incorreto; repetida na raiz da competição, passou 13/13. O smoke encerrou seus processos ao terminar.
+- D3 continua sem resultado de acurácia ou latência: ainda faltam 20 falas humanas (10 late, 5 move, 5 reply); não inferi métrica a partir de parser, silêncio ou smoke.
+- Próximo passo concreto: Davi executar as 20 falas no simulador e comparar intenção esperada/confirmada e latências até CONFIRM.
+
 ## Sessão 24/11/2026 — segurança de origem no backend
 
 - Fechei o achado da revisão: backend aceitava chamadas de qualquer site (`Access-Control-Allow-Origin: *`), permitindo que páginas externas tentassem enfileirar ações locais. Agora requests com `Origin` só passam se a origem corresponder à lista explícita; desenvolvimento libera localhost/127.0.0.1 na porta `VITE_PORT`, produção configura `CORS_ORIGINS` com origens exatas.
