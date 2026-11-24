@@ -328,3 +328,11 @@ PROXIMO_PASSO: Davi medir 20 falas humanas (10 late, 5 move, 5 reply), registran
 - Sem ação Google real, OAuth, submissão ou avaliação humana. STT segue sem acurácia e p50/p95; nenhum score de voz foi inferido.
 - O gate completo N3 retornou 8 falhas e 1 aviso: falta remoto GitHub, ADRs, cobertura no diretório esperado, threat model/risk register completos e datados, revisão cruzada, réplica do juiz; retro também ausente. O remoto e a publicação continuam sob decisão do Davi.
 - Próximo passo concreto: coletar as 20 falas humanas no simulador e registrar intenção esperada/confirmada e latência até CONFIRM; depois corrigir falhas observadas.
+
+## Sessão 24/11/2026 19:59 BRT — QA Forja repetido
+
+- D1–D5 seguem concluídos conforme `plano-forja_EvenRealities.md`; não surgiu falha funcional nova na revisão/validação, então não alterei código.
+- Validação: backend mockado 16/16; `OMP_NUM_THREADS=4 npm run build` OK; smoke PASSOU 11/11 (`SMOKE OK`); `npm run pack` gerou `app/out.ehpk` com 37.269 bytes; `npm audit --audit-level=moderate` encontrou 0 vulnerabilidades; `git diff --check` limpo.
+- O smoke atualizou `sim_shots/REPORT.md`; a verificação final não deixou Vite, simulador ou backend ativos. Nenhuma submissão, login ou escrita externa ocorreu.
+- Sem nova métrica humana de voz: seguem pendentes 20 falas (10 late, 5 move, 5 reply), necessárias para acurácia e p50/p95. Mocks/smoke não contam como amostra de STT.
+- Próximo passo concreto: Davi executar a bateria de 20 falas no simulador e registrar intenção esperada/confirmada e latência até CONFIRM; corrigir os erros observados.

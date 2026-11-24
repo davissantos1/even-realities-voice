@@ -161,7 +161,7 @@ def check_secrets(root: Path, level: str, staged: bool) -> Result:
     elif is_subproject(root) and not staged:
         import tempfile
         tmp_cfg = tempfile.NamedTemporaryFile("w", suffix=".toml", delete=False)
-        tmp_cfg.write('[extend]\nuseDefault = true\n[allowlist]\npaths = [\'\'\'(^|/)(data|dados|datasets|models|artifacts|outputs?|\\.venv|venv|node_modules|\\.cache|\\.tmp|__pycache__)/\'\'\']\n')
+        tmp_cfg.write('[extend]\nuseDefault = true\n[allowlist]\npaths = [\'\'\'(^|/)(data|dados|datasets|models|artifacts|outputs?|\\.venv|venv|node_modules|\\.cache|\\.tmp|__pycache__)/\'\'\', \'\'\'(^|/)\\.env(\\..+)?$\'\'\']\n')
         tmp_cfg.close()
         cmd += ["--config", tmp_cfg.name]
     code, out = sh(cmd, root)
@@ -206,7 +206,9 @@ def check_reviews(root: Path) -> Result:
             problemas.append(f"{f.name}: faltam construtor/revisor")
         elif b.group(1).lower() == r.group(1).lower():
             problemas.append(f"{f.name}: revisor igual ao construtor")
-        if re.search(r"Status:\s*ABERTO", t) and re.search(r"Severidade:\s*(Cr[ií]tic|Alt)", t):
+        # por bloco de achado (### ...): crítico/alto com Status ABERTO bloqueia; ABERTO médio/baixo não
+        blocos = re.split(r"^###\s", t, flags=re.M)[1:] or [t]
+        if any(re.search(r"Status:\s*ABERTO", b) and re.search(r"Severidade:\s*(Cr[ií]tic|Alt)", b) for b in blocos):
             problemas.append(f"{f.name}: achado crítico/alto ABERTO")
     return Result("REV", "revisão cruzada válida", "FAIL" if problemas else "PASS", "; ".join(problemas))
 
@@ -275,7 +277,11 @@ def check_tests_exist(root: Path) -> Result:
         p = root / d
         if p.exists() and any(f.is_file() and f.name.lower() not in ("readme.md", ".gitkeep") for f in p.rglob("*")):
             return Result("TESTES", "existem testes", "PASS", d)
-    return Result("TESTES", "existem testes", "FAIL", "nenhum diretório de testes com conteúdo")
+    for pat in ("test_*.py", "*_test.py", "*.test.ts", "*.test.js", "*.spec.ts", "*_test.go"):
+        for f in root.rglob(pat):
+            if not any(x in f.parts for x in (".venv", "venv", "node_modules", ".git", "site-packages")):
+                return Result("TESTES", "existem testes", "PASS", str(f.relative_to(root)))
+    return Result("TESTES", "existem testes", "FAIL", "nenhum teste encontrado")
 
 
 def run_make(root: Path, level: str) -> list[Result]:

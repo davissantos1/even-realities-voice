@@ -1,6 +1,6 @@
 ---
 nivel: N3
-tipo: competicao
+tipo: hackathon
 ---
 # Qualidade deste projeto
 
