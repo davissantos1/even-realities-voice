@@ -1,5 +1,5 @@
-MELHOR_SCORE: smoke PASSOU 11/11 + backend 12/12 + build OK; parser rejeita horários inválidos
-PROXIMO_PASSO: obter 20 comandos falados humanos e medir intenção correta e latência p50/p95 para fechar D3
+MELHOR_SCORE: smoke PASSOU 11/11 + backend 12/12 + build OK; voz sem métrica humana
+PROXIMO_PASSO: gravar 20 comandos humanos (10 late, 5 move, 5 reply) e medir acerto e latência p50/p95 no log
 
 # STATUS — NextUp (Even Realities Heads Up)
 - D1 concluído parcialmente: provider Google com leitura Calendar/Gmail, OAuth `/pair` e código temporário de seis dígitos exibido no app e validado no navegador; status de vínculo consultável pelo app. Token segue apenas no backend em `var/` com modo 0600.
@@ -100,3 +100,11 @@ PROXIMO_PASSO: obter 20 comandos falados humanos e medir intenção correta e la
 - Validação: `node --test server/test/*.test.mjs` — 12/12; `cd app && npm run build` — OK; `cd app && npm run smoke` — PASSOU 11/11, zero erros de console. `git diff --check` — limpo.
 - Nenhum score de reconhecimento foi inferido a partir de texto de teste. Ainda faltam 20 falas humanas para taxa de intenção e latência.
 - Próximo passo: coletar 20 falas humanas reais no simulador e medir acerto e latência p50/p95.
+
+## Sessão 24/11/2026 — instrumentação de latência de voz
+
+- D3: `/api/stt` agora retorna `inferenceMs` do worker local. O app mede `releaseToConfirmMs` do soltar do microfone até a tela CONFIRM e registra idioma detectado e intenção aceita no console; não persiste áudio nem transcrição.
+- Isso prepara a coleta da métrica de latência real sem fabricar uma amostra. Não mede precisão: ainda faltam 20 comandos humanos (10 late, 5 move, 5 reply).
+- Validação: `node --test server/test/*.test.mjs` — 12/12; `cd app && npm run build` — OK; `cd app && npm run smoke` — PASSOU 11/11; `git diff --check` — limpo.
+- Nenhuma regressão observada; smoke usa demo determinístico e não exercita áudio/STT.
+- Próximo passo concreto: falar as 20 frases no simulador, registrar intenção esperada vs. aberta e calcular acerto + p50/p95 usando os tempos do console.

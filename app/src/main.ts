@@ -138,7 +138,7 @@ function mailScreen(): Screen {
 
 function confirm(text: string, action: Record<string, unknown>) {
   const prev = screen
-  show({
+  return show({
     card: `CONFIRM\n${text}`,
     items: [{ label: action.type === 'archive' ? 'Archive' : 'Send', run: () => doAct(action) }, { label: 'Cancel', run: () => show(prev) }],
     back: () => show(prev),
@@ -212,8 +212,9 @@ async function endVoice() {
   voiceChunks = []; voiceBytes = 0
   if (size < 1600) { await show({ ...screen, card: 'NO SPEECH\nHold and speak a little longer.', back: screen.back }); return }
   await show({ ...screen, card: 'TRANSCRIBING\nProcessing audio locally…', items: [{ label: 'Cancel', run: () => show(homeScreen()) }] })
+  const releasedAt = performance.now()
   try {
-    const response = await api<{ text: string; intent: Record<string, unknown> | null }>('/api/stt', {
+    const response = await api<{ text: string; language: string; intent: Record<string, unknown> | null; inferenceMs?: number }>('/api/stt', {
       pcm: bytesToBase64(chunks), sampleRate: 16000, format: 's16le',
       eventId: st.next?.id, eventTime: st.next?.time, mailId,
     })
@@ -222,9 +223,10 @@ async function endVoice() {
       return
     }
     const intent = response.intent
-    if (intent.type === 'late') confirm(`Voice heard: "${clip(response.text, 38)}"\nTell ${st.next?.people.length || 0} people you are ${intent.minutes} min late?`, intent)
-    else if (intent.type === 'move') confirm(`Voice heard: "${clip(response.text, 38)}"\nMove meeting to ${intent.targetTime}?`, intent)
-    else if (intent.type === 'reply') confirm(`Voice heard: "${clip(response.text, 38)}"\nReply to ${st.inbox[mailIdx]?.from.split(' ')[0]}:\n"${intent.text}"`, intent)
+    if (intent.type === 'late') await confirm(`Voice heard: "${clip(response.text, 38)}"\nTell ${st.next?.people.length || 0} people you are ${intent.minutes} min late?`, intent)
+    else if (intent.type === 'move') await confirm(`Voice heard: "${clip(response.text, 38)}"\nMove meeting to ${intent.targetTime}?`, intent)
+    else if (intent.type === 'reply') await confirm(`Voice heard: "${clip(response.text, 38)}"\nReply to ${st.inbox[mailIdx]?.from.split(' ')[0]}:\n"${intent.text}"`, intent)
+    console.log('[nextup] voice confirm timing', { releaseToConfirmMs: Math.round(performance.now() - releasedAt), inferenceMs: response.inferenceMs, language: response.language, accepted: true })
   } catch (e) {
     await show({ card: `VOICE FAILED\n${clip(String(e), 70)}\nTap an action instead.`, items: [{ label: 'Back', run: () => show(homeScreen()) }], back: () => show(homeScreen()) })
   }

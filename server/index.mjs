@@ -361,7 +361,9 @@ export const server = http.createServer(async (req, res) => {
       if (pcm.length < 1600 || pcm.length > 640000 || pcm.length % 2) return send(res, 400, { error: 'Audio must be 0.05 to 20 seconds of 16-bit PCM' })
       const result = await transcribePcm(body.pcm)
       const intent = parseVoiceIntent(result.text, { eventId: body.eventId, eventTime: body.eventTime, mailId: body.mailId })
-      return send(res, 200, { text: result.text, language: result.language, intent })
+      // Keep inference timing available to the client for real voice QA. Do not
+      // persist audio or transcripts as part of this measurement.
+      return send(res, 200, { text: result.text, language: result.language, intent, inferenceMs: result.elapsedMs })
     }
     if (req.method === 'POST' && req.url === '/api/action') {
       let raw = ''; for await (const c of req) raw += c
