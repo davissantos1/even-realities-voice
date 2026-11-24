@@ -1,5 +1,5 @@
 MELHOR_SCORE: smoke PASSOU 11/11; backend 16/16, build OK, pack 37.190 bytes; audit 0 vulnerabilidades; Gmail MIME UTF-8 validado; OAuth Google não exercitado; voz sem métrica humana
-PROXIMO_PASSO: Davi executar 20 falas humanas (10 late, 5 move, 5 reply) e medir intenção correta e latência p50/p95
+PROXIMO_PASSO: Davi gravar 20 falas humanas (10 late, 5 move, 5 reply) e medir acerto e latência p50/p95 até CONFIRM
 
 ## Sessão 24/11/2026 — codificação UTF-8 de mensagens Gmail
 
@@ -294,3 +294,12 @@ PROXIMO_PASSO: Davi executar 20 falas humanas (10 late, 5 move, 5 reply) e medir
 - Validação repetida: backend 16/16; build OK; `npm audit --audit-level=moderate` 0 vulnerabilidades; smoke do simulador PASSOU 11/11; `npm run pack` gerou `out.ehpk` de 37.190 bytes; `git diff --check` limpo. O relatório do smoke foi atualizado.
 - Não houve mudança de código nem de score. O smoke usa demo/mock e não comprova OAuth ou escrita Google real. D3 continua sem avaliação humana: não há acurácia, p50 ou p95 sem as 20 falas (10 late, 5 move, 5 reply).
 - Próximo passo concreto: Davi executar as 20 falas humanas no simulador, anotar intenção esperada/confirmada e latência até CONFIRM; corrigir erros observados. Opcionalmente validar OAuth e escrita com conta de teste fictícia.
+
+
+## Sessão 24/11/2026 — QA Forja repetido
+
+- Segui a ordem D1–D5 já registrada no `plano-forja_EvenRealities.md`; revisão estática do fluxo atual não revelou outro defeito concreto que justificasse alterar o produto.
+- Validação: backend 16/16; `OMP_NUM_THREADS=4 npm run build` OK; smoke PASSOU 11/11; pack gerou `app/out.ehpk` (37.190 bytes); audit moderado 0 vulnerabilidades; `git diff --check` limpo.
+- Smoke atualizou `sim_shots/REPORT.md`; não ficaram processos Vite, simulador ou servidor ativos.
+- Sem mudança de código ou de score. O smoke usa fluxo determinístico; não conta como avaliação STT. Ainda não há 20 falas humanas, OAuth ou escritas Google reais, então acurácia/p50/p95 e funcionamento real da integração permanecem sem medição.
+- Próximo passo concreto: Davi gravar 20 falas humanas (10 late, 5 move, 5 reply), registrar intenção esperada/confirmada e latência até CONFIRM; corrigir falhas observadas.
