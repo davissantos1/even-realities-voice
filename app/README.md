@@ -6,7 +6,7 @@ This is a hackathon prototype tested in the official Even Hub simulator. Demo na
 
 ## Requirements
 
-- Node.js 20 or newer and npm
+- Node.js 20.19+ or 22.12+ and npm (required by Vite 8)
 - Python 3.12 with `uv` for local speech recognition
 - The Even Hub simulator is installed from the project npm dependencies
 

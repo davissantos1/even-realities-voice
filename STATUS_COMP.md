@@ -1,4 +1,4 @@
-MELHOR_SCORE: smoke do simulador PASSOU 11/11 + build OK (24/11/2026); sem métrica real de voz ainda
+MELHOR_SCORE: smoke PASSOU 11/11 + build OK; clone limpo com npm ci/build/smoke em 29 s; npm audit 0 vulnerabilidades (24/11/2026); sem métrica real de voz ainda
 PROXIMO_PASSO: coletar 20 comandos falados reais no simulador e medir acerto e latência para concluir D3
 
 # STATUS — NextUp (Even Realities Heads Up)
@@ -45,3 +45,12 @@ PROXIMO_PASSO: coletar 20 comandos falados reais no simulador e medir acerto e l
 - Tentativa bloqueada por falta de amostra real: não há como concluir avaliação de 20 comandos de voz sem fala humana capturada; silêncio não conta como acerto. D3 segue parcial e sem score de precisão/latência.
 - Plano de validação: lido `plano-forja_EvenRealities.md` e `DoraHacks_EvenRealities.md`; o nome exato `plano-forja_DoraHacks_EvenRealities.md` não existe. Seguidas as etapas disponíveis e registradas no documento de validação.
 - Próximo passo concreto: obter 20 comandos falados reais no simulador, calcular acerto e latência; depois fazer clone limpo cronometrado.
+
+## Sessão 24/11/2026 — validação em clone limpo
+
+- Build do checkout principal: OK; smoke oficial: PASSOU 11/11, zero erros no console.
+- Clone local limpo em `.tmp/clone-qa-20261124/repo`: `npm ci`, `npm run build` e `npm run smoke` concluíram em 29 s (00:30:08–00:30:37 BRT). Smoke PASSOU 11/11. Tempo não inclui criação do venv Python nem download do modelo faster-whisper.
+- A auditoria identificou Vite 5/esbuild na árvore de desenvolvimento (1 vulnerabilidade moderada, 1 alta). Atualizei para Vite 8.3.8; `npm audit --audit-level=moderate` agora reporta 0 vulnerabilidades. Build e smoke 11/11 passaram após a atualização.
+- README ajustado para Node.js 20.19+ ou 22.12+, requisito de Vite 8.
+- Tentativa inicial de validação foi executada no diretório errado e falhou sem alterar o checkout; repetida no diretório `app` do clone e concluída corretamente.
+- D3 continua sem precisão/latência de voz: ainda são necessárias 20 falas reais. Próximo passo: registrar a bateria e medir acerto/latência.
