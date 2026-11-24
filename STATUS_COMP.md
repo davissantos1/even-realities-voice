@@ -1,5 +1,5 @@
-MELHOR_SCORE: smoke PASSOU 11/11; backend 16/16, build e pack OK (37.190 bytes), audit moderado 0 vulnerabilidades; voz sem métrica humana
-PROXIMO_PASSO: Davi medir 20 falas humanas (10 late, 5 move, 5 reply) e registrar acerto e p50/p95 até CONFIRM
+MELHOR_SCORE: smoke PASSOU 11/11; backend 16/16; build e pack OK (37.269 bytes); audit moderado 0 vulnerabilidades; voz sem métrica humana
+PROXIMO_PASSO: Davi medir 20 falas humanas (10 late, 5 move, 5 reply), registrando intenção confirmada e p50/p95 até CONFIRM
 
 ## Sessão 24/11/2026 18:44 BRT — validação adicional Forja
 
@@ -311,3 +311,11 @@ PROXIMO_PASSO: Davi medir 20 falas humanas (10 late, 5 move, 5 reply) e registra
 - Smoke atualizou `sim_shots/REPORT.md`; não ficaram processos Vite, simulador ou servidor ativos.
 - Sem mudança de código ou de score. O smoke usa fluxo determinístico; não conta como avaliação STT. Ainda não há 20 falas humanas, OAuth ou escritas Google reais, então acurácia/p50/p95 e funcionamento real da integração permanecem sem medição.
 - Próximo passo concreto: Davi gravar 20 falas humanas (10 late, 5 move, 5 reply), registrar intenção esperada/confirmada e latência até CONFIRM; corrigir falhas observadas.
+
+## Sessão 24/11/2026 19:19 BRT — revisão Forja e janela de Undo
+
+- Segui a ordem D1–D5 já concluída no plano Forja. Primeira validação: backend 16/16 e build OK; smoke percorreu os 11 passos, mas falhou por `409 Conflict /api/action/undo` após expirar a janela e iniciar a escrita.
+- Corrigi a interface para não enviar Undo após os cinco segundos: exibe `UNDO EXPIRED` quando a tela está desatualizada. Repetição: backend 16/16; build OK; smoke PASSOU 11/11; pack `app/out.ehpk` 37.269 bytes; npm audit moderado 0 vulnerabilidades; `git diff --check` limpo. Smoke atualizou `sim_shots/REPORT.md`.
+- Sem ação Google real, OAuth, submissão ou avaliação humana. STT segue sem acurácia e p50/p95; nenhum score de voz foi inferido.
+- O gate completo N3 retornou 8 falhas e 1 aviso: falta remoto GitHub, ADRs, cobertura no diretório esperado, threat model/risk register completos e datados, revisão cruzada, réplica do juiz; retro também ausente. O remoto e a publicação continuam sob decisão do Davi.
+- Próximo passo concreto: coletar as 20 falas humanas no simulador e registrar intenção esperada/confirmada e latência até CONFIRM; depois corrigir falhas observadas.

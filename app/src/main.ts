@@ -152,9 +152,14 @@ async function doAct(action: Record<string, unknown>) {
   const back = action.type === 'reply' || action.type === 'archive' ? () => show(mailScreen()) : () => show(homeScreen())
   if (action.type === 'reply' || action.type === 'archive') mailIdx = Math.min(mailIdx, Math.max(0, st.inbox.length - 1))
   try {
-    const queued = await api<{ actionId: string; toast: string }>('/api/action', action)
+    const queuedAt = Date.now()
+    const queued = await api<{ actionId: string; toast: string; undoMs: number }>('/api/action', action)
     console.log('[nextup] action queued', action.type, queued.actionId)
     const update = await show({ card: `ACTION\n${queued.toast}`, items: [{ label: 'Undo', run: async () => {
+      if (Date.now() - queuedAt >= queued.undoMs) {
+        await show({ card: 'UNDO EXPIRED\nThe action has started and can no longer be undone.', items: [{ label: 'OK', run: back }], back })
+        return
+      }
       try { const result = await api<{ toast: string }>('/api/action/undo', { actionId: queued.actionId }); await refresh(); await show({ card: `DONE\n${result.toast}`, items: [{ label: 'OK', run: back }], back }) }
       catch (e) { await show({ card: `UNDO FAILED\n${clip(String(e), 70)}`, items: [{ label: 'OK', run: back }], back }) }
     } }, { label: 'Wait for result', run: () => watchAction(queued.actionId, back, String(action.type)) }], back })

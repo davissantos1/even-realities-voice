@@ -1,0 +1,7 @@
+# PESQUISA E INSTRUÇÕES — DoraHacks_EvenRealities
+
+## Proximo passo executavel 24/11
+
+- **Comando após o portão:** `cd app && OMP_NUM_THREADS=4 npm run smoke` (smoke do simulador, 11/11 passes quando backend está rodando) seguido de gravação da bateria de 20 falas humanas: 10 comandos "late", 5 "move" e 5 "reply". Após gravar: registrar acerto e latência p50/p95 usando os tempos do console (`releaseToConfirmMs`, `inferenceMs`). Comandos de voz no simulador são gravados via `/api/stt` e a intenção é comparada com a esperada no evento CONFIRM.
+- **Prazo:** Prazo final de envio foi 29/11/2026 16:59 BRT (já expirado). Para futuras rodadas: a bateria de voz humana (20 falas) é o próximo passo crítico antes do envio. OAuth Google real também é opcional mas recomendado até 25/11 para integração D3.
+- **O que falha hoje:** O smoke test falha por timeout esperando resposta HTTP do backend (simulador abre e fecha sozinho ~15s, mas sem backend ativo não completa a cadeia). Além disso, as 20 falas humanas ainda não foram gravadas no simulador (faltam 10 late, 5 move, 5 reply). Sem essas amostras, não é possível calcular acurácia nem p50/p95 da voz. OAuth/escritas Google também não foram exercitados por falta de credenciais.
