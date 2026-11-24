@@ -164,6 +164,9 @@ test('voice parser maps late, move, and reply phrases into confirmable actions',
   assert.equal(parseVoiceIntent('move to 13pm', { eventId: 'evt-1', eventTime: '14:30' }), null)
   assert.equal(parseVoiceIntent('move to 24:00', { eventId: 'evt-1', eventTime: '14:30' }), null)
   assert.equal(parseVoiceIntent('move to 3:60pm', { eventId: 'evt-1', eventTime: '14:30' }), null)
+  assert.equal(parseVoiceIntent("I'm not 5 minutes late", { eventId: 'evt-1' }), null)
+  assert.equal(parseVoiceIntent("don't move the meeting to 3pm", { eventId: 'evt-1', eventTime: '14:30' }), null)
+  assert.equal(parseVoiceIntent('move to 3pm, actually 4pm', { eventId: 'evt-1', eventTime: '14:30' }), null)
 })
 
 test('STT rejects malformed rate and oversized PCM before starting the local model', async () => {

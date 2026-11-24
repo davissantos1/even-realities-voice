@@ -1,5 +1,12 @@
-MELHOR_SCORE: smoke PASSOU 11/11; backend 16/16; build e pack OK (37.269 bytes); audit moderado 0 vulnerabilidades; voz sem métrica humana
+MELHOR_SCORE: smoke PASSOU 11/11; backend 16/16; build e pack OK (37.269 bytes); parser rejeita voz negada/corrigida; voz sem métrica humana
 PROXIMO_PASSO: Davi medir 20 falas humanas (10 late, 5 move, 5 reply), registrando intenção confirmada e p50/p95 até CONFIRM
+
+## Sessão 24/11/2026 20:40 BRT — parser de intenção por voz
+
+- D3/read & write: parser agora rejeita frases com negação e comandos move com mais de um horário ou marcador de correção, evitando confirmar uma intenção contraditória/obsoleta.
+- TDD: os casos `I'm not 5 minutes late`, `don't move ... to 3pm` e `move to 3pm, actually 4pm` falharam antes da correção e passaram depois.
+- Validação: `node --test server/test/*.test.mjs` 16/16; `OMP_NUM_THREADS=4 npm run build` OK; `OMP_NUM_THREADS=4 npm run smoke` PASSOU 11/11; `OMP_NUM_THREADS=4 npm run pack` gerou `app/out.ehpk` de 37.269 bytes; `git diff --check` limpo. Smoke atualizou `sim_shots/REPORT.md`; não restaram processos do app.
+- Isso é cobertura de casos adversariais do parser, não medição de acurácia STT. Continua pendente a bateria humana de 20 falas e p50/p95 até CONFIRM.
 
 ## Sessão 24/11/2026 19:24 BRT — continuação Forja
 

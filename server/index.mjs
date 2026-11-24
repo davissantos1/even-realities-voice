@@ -204,6 +204,9 @@ function shiftDateTimeKeepingOffset(value, deltaMs) {
 
 export function parseVoiceIntent(raw, { eventId, eventTime, mailId } = {}) {
   const text = String(raw || '').trim()
+  // Speech recognition can preserve the action words while missing a nearby
+  // negation or correction. Fail closed instead of asking to confirm a stale intent.
+  if (/\b(?:not|never|don't|do not|no longer)\b/i.test(text)) return null
   const numberWords = { one: 1, two: 2, three: 3, four: 4, five: 5, six: 6, seven: 7, eight: 8, nine: 9, ten: 10, eleven: 11, twelve: 12, thirteen: 13, fourteen: 14, fifteen: 15, sixteen: 16, seventeen: 17, eighteen: 18, nineteen: 19, twenty: 20, thirty: 30, forty: 40, fifty: 50, sixty: 60 }
   const units = 'one|two|three|four|five|six|seven|eight|nine'
   const numberPattern = `(\\d{1,2}|one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|thirteen|fourteen|fifteen|sixteen|seventeen|eighteen|nineteen|twenty(?:[- ](?:${units}))?|thirty(?:[- ](?:${units}))?|forty(?:[- ](?:${units}))?|fifty(?:[- ](?:${units}))?|sixty)`
@@ -213,7 +216,9 @@ export function parseVoiceIntent(raw, { eventId, eventTime, mailId } = {}) {
     const minutes = numeric(late[1])
     return minutes >= 1 && minutes <= 60 ? { type: 'late', eventId, minutes } : null
   }
-  const move = text.match(/\bmove\s+(?:the\s+meeting\s+)?to\s+(\d{1,2})(?::(\d{2}))?\s*(am|pm)?\b/i)
+  const movePattern = /\bmove\s+(?:the\s+meeting\s+)?to\s+(\d{1,2})(?::(\d{2}))?\s*(am|pm)?\b/ig
+  const moveMatches = [...text.matchAll(movePattern)]
+  const move = moveMatches.length === 1 && !/\b(?:actually|instead|correction|i mean)\b/i.test(text) ? moveMatches[0] : null
   if (move && eventId && eventTime) {
     let hour = Number(move[1]), minute = Number(move[2] || 0)
     const meridiem = move[3]?.toLowerCase()
