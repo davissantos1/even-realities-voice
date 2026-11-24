@@ -22,6 +22,7 @@ type Screen = { card: string; items: Item[]; root?: boolean; back?: () => void }
 
 const API = (import.meta.env.VITE_API_BASE as string | undefined) ?? '' // '' = same origin (Vite proxy in dev)
 const W = 576, H = 288, CARD_H = 150
+const MAX_VOICE_BYTES = 640000 // 20 s of mono 16 kHz signed 16-bit PCM
 const bridge = await waitForEvenAppBridge()
 
 let st: State = { next: null, inbox: [] }
@@ -284,7 +285,15 @@ bridge.onEvenHubEvent(event => {
   const t = typeOf(event.listEvent) ?? typeOf(event.textEvent) ?? typeOf(event.sysEvent)
   if (event.audioEvent && recording) {
     const frame = pcmFrameBytes(event.audioEvent.audioPcm)
-    if (frame?.length && voiceBytes + frame.length <= 640000) { voiceChunks.push(frame); voiceBytes += frame.length }
+    if (frame?.length) {
+      const remaining = MAX_VOICE_BYTES - voiceBytes
+      // Keep the PCM cap aligned to a complete 16-bit sample, then end
+      // capture immediately instead of silently ignoring every later frame.
+      const evenFrameLength = frame.length - (frame.length % 2)
+      const take = Math.min(evenFrameLength, remaining - (remaining % 2))
+      if (take > 0) { voiceChunks.push(take === frame.length ? frame : frame.subarray(0, take)); voiceBytes += take }
+      if (voiceBytes >= MAX_VOICE_BYTES) void endVoice()
+    }
   }
   if (t === OsEventTypeList.LONG_PRESS_EVENT) { void beginVoice(); return }
   if (t === OsEventTypeList.LONG_PRESS_RELEASE_EVENT) { void endVoice(); return }

@@ -1,6 +1,14 @@
 MELHOR_SCORE: smoke PASSOU 11/11 + backend 13/13 + build/pack OK + audit 0 vulnerabilidades; voz sem métrica humana
 PROXIMO_PASSO: Davi gravar 20 comandos humanos (10 late, 5 move, 5 reply) e medir acerto e latência p50/p95
 
+## Sessão 24/11/2026 — limite de duração da captura de voz
+
+- D3/UX: a captura PCM agora encerra ao atingir 20 s, incluindo apenas amostras completas de 16 bits; antes os frames além do limite eram descartados sem encerrar a gravação.
+- Validação: `npm run build` OK; `npm run smoke` PASSOU 11/11; `npm run pack` gerou `.ehpk` de 37.120 bytes; `npm audit --audit-level=moderate` 0 vulnerabilidades; backend 13/13; `git diff --check` limpo.
+- Uma primeira chamada do glob de testes foi feita em `app/` e encontrou zero testes; repetida da raiz, passou 13/13. Smoke atualizou `sim_shots/REPORT.md`. Nenhum processo do smoke permaneceu ativo.
+- A alteração melhora o limite de captura, mas não mede reconhecimento. D3 continua sem acurácia nem p50/p95: faltam 20 falas humanas.
+- Próximo passo concreto: Davi rodar 10 comandos late, 5 move e 5 reply e registrar intenção esperada/confirmada e latência até CONFIRM.
+
 ## Sessão 24/11/2026 — validação estrita do áudio STT
 
 - D3: backend agora rejeita base64 malformado antes de decodificar ou iniciar o worker STT; teste cobre caracteres inválidos. Não alterei nem inferi métrica de reconhecimento.
