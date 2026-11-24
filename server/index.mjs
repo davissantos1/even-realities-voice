@@ -1,6 +1,6 @@
 // NextUp backend (dev). Zero dependencies, Node >= 18.
 // Holds provider tokens and LLM keys server-side; the glasses app never sees them.
-// PROVIDER=demo (default) serves fictional fixtures. PROVIDER=google is the real Gmail/Calendar path (TODO, see PLANO.md).
+// PROVIDER=demo (default) serves fictional fixtures. PROVIDER=google enables the Gmail/Calendar integration.
 import http from 'node:http'
 import crypto from 'node:crypto'
 import { spawn } from 'node:child_process'

@@ -1,5 +1,12 @@
-MELHOR_SCORE: smoke PASSOU 11/11 + backend 14/14 + build/pack OK (37.152 bytes) + audit 0 vulnerabilidades; voz sem métrica humana
+MELHOR_SCORE: smoke PASSOU 11/11 nesta sessão; último QA registrado: backend 14/14, build/pack OK (37.152 bytes), audit 0 vulnerabilidades; voz sem métrica humana
 PROXIMO_PASSO: Davi gravar 20 comandos humanos (10 late, 5 move, 5 reply) e medir acerto e latência p50/p95
+
+## Sessão 24/11/2026 — revisão do plano e smoke
+
+- Segui a ordem concluída D1–D5 do `plano-forja_EvenRealities.md`; revisei plano, status, documentação de submissão e pontos do backend. Corrigi comentário obsoleto que descrevia o provider Google como TODO. Sem nova evidência que justifique alterar score ou alegar OAuth/voz reais.
+- Validação desta sessão: `cd app && OMP_NUM_THREADS=4 npm run smoke` — PASSOU 11/11; relatório atualizado, 0 erros de console; `git diff --check` limpo. A busca final encontrou apenas o próprio processo da verificação, sem serviço/simulador persistente.
+- Tentativa sem avanço: avaliação da voz segue dependendo de 20 falas humanas (10 late, 5 move, 5 reply); mocks, parser e silêncio não contam. OAuth/escritas Google reais e teste em G2 físico também seguem sem validação.
+- Próximo passo concreto: Davi executar as 20 falas no simulador e anotar intenção esperada/CONFIRM e latência até CONFIRM; usar conta Google de teste fictícia se optar por validar OAuth e escrita reais.
 
 ## Sessão 24/11/2026 — validação do payload de ações
 
