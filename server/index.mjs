@@ -304,9 +304,20 @@ function performAction(body) {
   throw new Error('Unknown action')
 }
 
+export function validateAction(body) {
+  if (!body || typeof body !== 'object' || Array.isArray(body)) return 'Invalid action'
+  const id = value => typeof value === 'string' && value.length > 0 && value.length <= 512 && !/[\r\n]/.test(value)
+  if (body.type === 'late') return id(body.eventId) && Number.isInteger(body.minutes) && body.minutes >= 1 && body.minutes <= 60 ? '' : 'Invalid late action'
+  if (body.type === 'move') return id(body.eventId) && Number.isInteger(body.deltaMin) && body.deltaMin !== 0 && Math.abs(body.deltaMin) <= 720 ? '' : 'Invalid move action'
+  if (body.type === 'reply') return id(body.id) && typeof body.text === 'string' && body.text.trim().length > 0 && body.text.length <= 500 ? '' : 'Invalid reply action'
+  if (body.type === 'archive') return id(body.id) ? '' : 'Invalid archive action'
+  return 'Unknown action'
+}
+
 function act(body) {
-  const { type } = body || {}
-  if (!['late', 'move', 'reply', 'archive'].includes(type)) throw new Error('Unknown action')
+  const error = validateAction(body)
+  if (error) throw new Error(error)
+  const { type } = body
   const id = crypto.randomUUID()
   const pending = { status: 'pending', toast: `${type === 'move' ? 'Move' : type === 'reply' || type === 'late' ? 'Send' : 'Archive'} queued; undo available for 5 seconds` }
   pendingActions.set(id, pending)
@@ -390,8 +401,10 @@ export const server = http.createServer(async (req, res) => {
       return send(res, 200, { text: result.text, language: result.language, intent, inferenceMs: result.elapsedMs })
     }
     if (req.method === 'POST' && req.url === '/api/action') {
-      let raw = ''; for await (const c of req) raw += c
-      return send(res, 200, await act(JSON.parse(raw || '{}')))
+      let raw = ''; for await (const c of req) { raw += c; if (raw.length > 10000) return send(res, 413, { error: 'Action payload too large' }) }
+      const body = JSON.parse(raw || '{}'), validationError = validateAction(body)
+      if (validationError) return send(res, 400, { error: validationError })
+      return send(res, 200, await act(body))
     }
     if (req.method === 'GET' && req.url.startsWith('/api/action/status?')) {
       const id = new URL(req.url, `http://localhost:${PORT}`).searchParams.get('id')

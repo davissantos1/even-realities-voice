@@ -1,6 +1,6 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import { mapGoogleState, createPairingCode, server, executeGoogleAction, gmailRaw, parseAssistantJson, parseVoiceIntent } from '../index.mjs'
+import { mapGoogleState, createPairingCode, server, executeGoogleAction, gmailRaw, parseAssistantJson, parseVoiceIntent, validateAction } from '../index.mjs'
 import { after, test as nodeTest } from 'node:test'
 
 nodeTest('pairing codes are six digits, including leading zeroes', () => {
@@ -31,6 +31,22 @@ nodeTest('browser requests from an unapproved origin cannot enqueue actions', as
   assert.deepEqual(await response.json(), { error: 'origin not allowed' })
   const allowed = await fetch(`${base}/api/health`, { headers: { origin: 'http://127.0.0.1:5173' } })
   assert.equal(allowed.headers.get('access-control-allow-origin'), 'http://127.0.0.1:5173')
+})
+
+test('write actions reject missing, out-of-range, and oversized values before enqueue', async () => {
+  assert.equal(validateAction({ type: 'late', eventId: 'evt-1', minutes: 60 }), '')
+  assert.equal(validateAction({ type: 'move', eventId: 'evt-1', deltaMin: -720 }), '')
+  assert.equal(validateAction({ type: 'reply', id: 'thread-1', text: 'Looks good.' }), '')
+  assert.notEqual(validateAction({ type: 'late', eventId: 'evt-1', minutes: 0 }), '')
+  assert.notEqual(validateAction({ type: 'late', eventId: 'evt-1', minutes: 61 }), '')
+  assert.notEqual(validateAction({ type: 'move', eventId: 'evt-1', deltaMin: 721 }), '')
+  assert.notEqual(validateAction({ type: 'move', eventId: 'evt-1', deltaMin: 0 }), '')
+  assert.notEqual(validateAction({ type: 'reply', id: 'thread-1', text: '  ' }), '')
+  assert.notEqual(validateAction({ type: 'reply', id: 'thread-1', text: 'x'.repeat(501) }), '')
+  const base = `http://127.0.0.1:${server.address().port}`
+  const response = await fetch(`${base}/api/action`, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ type: 'move', eventId: 'evt-1', deltaMin: 999999 }) })
+  assert.equal(response.status, 400)
+  assert.deepEqual(await response.json(), { error: 'Invalid move action' })
 })
 
 after(() => { if (server.listening) server.close() })
@@ -125,7 +141,7 @@ test('STT rejects malformed rate and oversized PCM before starting the local mod
 
 test('queued action can be undone before execution', async () => {
   const base = `http://127.0.0.1:${server.address().port}`
-  const queued = await fetch(`${base}/api/action`, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ type: 'late', eventId: 'evt-1' }) }).then(r => r.json())
+  const queued = await fetch(`${base}/api/action`, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ type: 'late', eventId: 'evt-1', minutes: 5 }) }).then(r => r.json())
   assert.equal(queued.undoMs, 5000)
   const undone = await fetch(`${base}/api/action/undo`, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ actionId: queued.actionId }) }).then(r => r.json())
   assert.deepEqual(undone, { ok: true, toast: 'Action undone' })
@@ -136,7 +152,7 @@ test('queued action can be undone before execution', async () => {
 
 test('confirmed demo action executes after the five-second undo window', async () => {
   const base = `http://127.0.0.1:${server.address().port}`
-  const queued = await fetch(`${base}/api/action`, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ type: 'late', eventId: 'evt-1' }) }).then(r => r.json())
+  const queued = await fetch(`${base}/api/action`, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ type: 'late', eventId: 'evt-1', minutes: 5 }) }).then(r => r.json())
   await new Promise(resolve => setTimeout(resolve, 5200))
   const status = await fetch(`${base}/api/action/status?id=${queued.actionId}`).then(r => r.json())
   assert.equal(status.status, 'done')

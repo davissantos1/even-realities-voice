@@ -1,5 +1,12 @@
-MELHOR_SCORE: smoke PASSOU 11/11 + backend 13/13 + build/pack OK + audit 0 vulnerabilidades; voz sem métrica humana
+MELHOR_SCORE: smoke PASSOU 11/11 + backend 14/14 + build/pack OK + audit 0 vulnerabilidades; voz sem métrica humana
 PROXIMO_PASSO: Davi gravar 20 comandos humanos (10 late, 5 move, 5 reply) e medir acerto e latência p50/p95
+
+## Sessão 24/11/2026 — validação do payload de ações
+
+- D3/segurança e read & write: o backend agora valida payloads antes de enfileirar ações (late 1–60 min, move não nulo até ±720 min, reply 1–500 caracteres e IDs limitados/sem quebras de linha); payload acima de 10 KB retorna 413. Requests inválidos retornam 400.
+- Corrigi também a ação late da interface para enviar `eventId`, obrigatório para o provider Google; antes o envio dessa opção não identificava qual reunião consultar.
+- Teste novo cobre limites aceitos/rejeitados e endpoint `/api/action`: backend 14/14. Build OK; smoke PASSOU 11/11; pack gerou `app/out.ehpk` (37.127 bytes); audit 0 vulnerabilidades; `git diff --check` limpo.
+- A medição de voz continua pendente; nenhum dado sintético foi contado. Próximo passo: Davi executar 20 falas humanas (10 late, 5 move, 5 reply) e calcular acerto e latência p50/p95 até CONFIRM.
 
 ## Sessão 24/11/2026 — limite de duração da captura de voz
 

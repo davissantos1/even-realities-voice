@@ -98,7 +98,7 @@ function homeScreen(): Screen {
       : 'No upcoming meetings.\nInbox is ready below.'
   const items: Item[] = []
   if (n && !stateError) {
-    items.push({ label: "I'm 5 min late", run: () => confirm(`Tell ${n.people.length} people:\n"Running 5 min late -\nstart without me."`, { type: 'late', minutes: 5 }) })
+    items.push({ label: "I'm 5 min late", run: () => confirm(`Tell ${n.people.length} people:\n"Running 5 min late -\nstart without me."`, { type: 'late', eventId: n.id, minutes: 5 }) })
     items.push({ label: 'Move +15 min', run: () => confirm(`Move "${clip(n.title, 24)}"\nto ${shift(n.time, 15)} and update invites?`, { type: 'move', eventId: n.id, deltaMin: 15 }) })
   }
   items.push({ label: `Inbox (${st.inbox.length})`, run: () => { mailIdx = 0; show(mailScreen()) } })
