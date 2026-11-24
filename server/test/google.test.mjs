@@ -39,7 +39,10 @@ test('reply action uses official Gmail thread send shape and same thread', async
   const calls = []
   const mock = async (url, opts = {}) => {
     calls.push({ url, opts })
-    if (url.includes('/threads/')) return Response.json({ messages: [{ payload: { headers: [{ name: 'From', value: 'Omar <omar@example.com>' }, { name: 'Subject', value: 'Budget' }] } }] })
+    if (url.includes('/threads/')) return Response.json({ messages: [{ payload: { headers: [
+      { name: 'From', value: 'Omar <omar@example.com>' }, { name: 'Subject', value: 'Budget' },
+      { name: 'Message-ID', value: '<latest@example.com>' }, { name: 'References', value: '<first@example.com>' },
+    ] } }] })
     return Response.json({ id: 'sent-1', threadId: 'thread-1' })
   }
   assert.equal(await executeGoogleAction({ type: 'reply', id: 'thread-1', text: 'Sounds good.' }, 'mock-token', mock), 'Reply sent')
@@ -48,6 +51,8 @@ test('reply action uses official Gmail thread send shape and same thread', async
   const decoded = Buffer.from(sent.raw, 'base64url').toString()
   assert.match(decoded, /To: Omar <omar@example.com>/)
   assert.match(decoded, /Subject: Re: Budget/)
+  assert.match(decoded, /In-Reply-To: <latest@example.com>/)
+  assert.match(decoded, /References: <first@example.com> <latest@example.com>/)
   assert.match(decoded, /Sounds good\./)
   assert.equal(gmailRaw({ to: 'a@example.com', subject: 'Hi', text: 'Hello' }).threadId, undefined)
 })

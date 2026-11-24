@@ -174,8 +174,11 @@ function record(action) {
   appendFileSync(OUTBOX, JSON.stringify({ at: new Date().toISOString(), ...action }) + '\n')
 }
 
-export function gmailRaw({ to, subject, text, threadId }) {
-  const mime = [`To: ${to}`, `Subject: ${subject}`, 'MIME-Version: 1.0', 'Content-Type: text/plain; charset="UTF-8"', 'Content-Transfer-Encoding: 7bit', '', text].join('\r\n')
+export function gmailRaw({ to, subject, text, threadId, inReplyTo, references }) {
+  const headers = [`To: ${to}`, `Subject: ${subject}`]
+  if (inReplyTo) headers.push(`In-Reply-To: ${inReplyTo}`)
+  if (references) headers.push(`References: ${references}`)
+  const mime = [...headers, 'MIME-Version: 1.0', 'Content-Type: text/plain; charset="UTF-8"', 'Content-Transfer-Encoding: 7bit', '', text].join('\r\n')
   return { raw: Buffer.from(mime).toString('base64url'), ...(threadId ? { threadId } : {}) }
 }
 
@@ -251,11 +254,19 @@ export async function executeGoogleAction(body, token, fetchImpl = fetch) {
   }
   if (body.type === 'reply') {
     const thread = await api(`https://gmail.googleapis.com/gmail/v1/users/me/threads/${encodeURIComponent(body.id)}?format=full`)
-    const headers = thread.messages?.at(-1)?.payload?.headers || thread.payload?.headers || []
+    const messages = thread.messages || []
+    const headers = messages.at(-1)?.payload?.headers || thread.payload?.headers || []
     const header = name => headers.find(h => h.name?.toLowerCase() === name.toLowerCase())?.value || ''
     const to = header('Reply-To') || header('From')
     if (!to) throw new Error('Could not find a reply address')
-    await api('https://gmail.googleapis.com/gmail/v1/users/me/messages/send', 'POST', gmailRaw({ to, subject: `Re: ${header('Subject')}`, text: body.text, threadId: body.id }))
+    const messageId = header('Message-ID')
+    const validMessageId = value => /^<[^<>\r\n]+>$/.test(value.trim()) ? value.trim() : ''
+    const inReplyTo = validMessageId(messageId)
+    const previousReferences = (header('References').match(/<[^<>\s\r\n]+>/g) || []).filter(value => validMessageId(value))
+    const references = [...previousReferences, inReplyTo].filter(Boolean).join(' ')
+    const originalSubject = header('Subject')
+    const subject = /^re:/i.test(originalSubject) ? originalSubject : `Re: ${originalSubject}`
+    await api('https://gmail.googleapis.com/gmail/v1/users/me/messages/send', 'POST', gmailRaw({ to, subject, text: body.text, threadId: body.id, inReplyTo, references }))
     return 'Reply sent'
   }
   if (body.type === 'late') {

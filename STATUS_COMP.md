@@ -116,6 +116,15 @@ PROXIMO_PASSO: Davi gravar 20 comandos humanos (10 late, 5 move, 5 reply) e medi
 - O smoke intermediário usando `/api/screenshot/webview` falhou: esse endpoint só mostra “NextUp is running” e não muda com as telas do display. Voltei ao endpoint documentado `/glasses` e converti sua máscara alpha corretamente. Nenhum processo do smoke ficou ativo.
 - D3 segue sem avaliação válida de STT: falta gravar 20 falas humanas e medir a taxa de intenção/latência. Próximo passo: bateria de voz real com 10 comandos late, 5 move e 5 reply.
 
+## Sessão 24/11/2026 — melhoria de reply Gmail
+
+- D2: envio de reply agora inclui `In-Reply-To` e `References` a partir do último e-mail da thread, além de `threadId`; referências antigas são filtradas para manter apenas IDs RFC válidos.
+- Motivo concreto: documentação Gmail exige esses cabeçalhos junto ao `threadId` para que a mensagem seja adicionada à conversa. Fonte: https://developers.google.com/workspace/gmail/api/guides/threads.
+- Cobertura do mock confirma `In-Reply-To: <latest@example.com>` e a cadeia `References`; backend 13/13.
+- Verificação final: build OK; smoke PASSOU 11/11; `npm run pack` gerou `out.ehpk` (37.094 bytes); `npm audit --audit-level=moderate` encontrou 0 vulnerabilidades; `git diff --check` limpo.
+- Sem credenciais, escrita Google continua validada em mocks; não enviei e-mail real. D3 segue sem avaliação de 20 falas humanas.
+- Próximo passo: Davi executar as 20 falas humanas (10 late, 5 move, 5 reply) e registrar acerto e latências p50/p95.
+
 ## Sessão 24/11/2026 — limites de horário no parser
 
 - D3: parser de voz agora valida horas AM/PM entre 1 e 12 e minutos até 59; relógio sem sufixo aceita 0–23. Antes, entradas como `13pm` ou `0am` podiam virar horários inválidos e gerar ação de mover reunião.
