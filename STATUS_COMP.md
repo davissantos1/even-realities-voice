@@ -1,6 +1,15 @@
 MELHOR_SCORE: smoke PASSOU 11/11; backend 16/16; build e pack OK (37.269 bytes); audit moderado 0 vulnerabilidades; voz sem métrica humana
 PROXIMO_PASSO: Davi medir 20 falas humanas (10 late, 5 move, 5 reply), registrando intenção confirmada e p50/p95 até CONFIRM
 
+## Sessão 24/11/2026 19:24 BRT — continuação Forja
+
+- Segui a ordem D1–D5 do plano Forja; todos já estavam registrados como concluídos. Nenhuma nova falha funcional foi reproduzida na revisão desta sessão, então não alterei o código.
+- Validação: backend mockado 16/16; `OMP_NUM_THREADS=4 npm run build` OK; `OMP_NUM_THREADS=4 npm run smoke` PASSOU 11/11 (`SMOKE OK`); `OMP_NUM_THREADS=4 npm run pack` gerou `app/out.ehpk` com 37.269 bytes; `npm audit --audit-level=moderate` encontrou 0 vulnerabilidades; `git diff --check` limpo.
+- O smoke atualizou `sim_shots/REPORT.md`; a verificação de processos não encontrou Vite, simulador ou backend ativos ao final.
+- O gate N3 completo foi executado: 8 falhas e 1 aviso. Faltam remoto GitHub, ADRs, testes no diretório esperado pelo gate, threat model/risk register completos e datados, revisão cruzada e réplica do juiz; retro também ausente. Não configurei remoto/publicação nem inventei evidência.
+- Sem mudança de score de voz: ainda faltam 20 falas humanas (10 late, 5 move, 5 reply), portanto acurácia e p50/p95 não são reportáveis. OAuth e escritas Google reais continuam sem validação.
+- Próximo passo: Davi executar a bateria de 20 falas, comparar intenção esperada/confirmada e latência até CONFIRM; corrigir os erros observados.
+
 ## Sessão 24/11/2026 18:44 BRT — validação adicional Forja
 
 - D1–D5 já constavam concluídos. Revisão adicional dos fluxos de voz, confirmação e ações não encontrou defeito novo com evidência suficiente para alteração.

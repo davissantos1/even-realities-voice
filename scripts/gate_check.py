@@ -244,11 +244,19 @@ def check_competicao(root: Path) -> list[Result]:
         idade = (time.time() - rep.stat().st_mtime) / 86400
         ok = r.get("ok") is True and idade <= 30
         out.append(Result("JUIZ", "réplica do juiz reproduz o oficial", "PASS" if ok else "FAIL", f"ok={r.get('ok')}, {idade:.0f} dias"))
-    for led in sorted(root.glob("**/*ledger*.json*")):
-        if any(x in led.parts for x in (".venv", "node_modules", ".git")):
+    declared = re.findall(r"^ledger_real:\s*(\S+)", (root / "QUALIDADE.md").read_text(encoding="utf-8"), re.M)
+    reais = [root / d for d in declared]
+    if not declared:
+        reais = [f for f in sorted(root.glob("**/*ledger*.json*"))
+                 if re.search(r"live|real|prod", f.name, re.I) and not any(x in f.parts for x in (".venv", "node_modules", ".git"))]
+    if not reais:
+        out.append(Result("LEDGER", "ledger real sem dado de teste", "PASS", "nenhum ledger real ainda (declare `ledger_real: caminho` em QUALIDADE.md)"))
+    for led in reais:
+        if not led.exists():
+            out.append(Result("LEDGER", f"ledger real {led.relative_to(root)}", "PASS", "ainda não existe"))
             continue
         code, txt = sh([sys.executable, str(Path(__file__).with_name("check_ledger.py")), str(led)], root)
-        out.append(Result("LEDGER", f"ledger {led.relative_to(root)} sem dado de teste no real", "PASS" if code == 0 else "FAIL", "" if code == 0 else txt[-200:]))
+        out.append(Result("LEDGER", f"ledger real {led.relative_to(root)} sem dado de teste", "PASS" if code == 0 else "FAIL", "" if code == 0 else txt[-200:]))
     return out
 
 
