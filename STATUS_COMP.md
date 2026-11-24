@@ -54,3 +54,10 @@ PROXIMO_PASSO: coletar 20 comandos falados reais no simulador e medir acerto e l
 - README ajustado para Node.js 20.19+ ou 22.12+, requisito de Vite 8.
 - Tentativa inicial de validação foi executada no diretório errado e falhou sem alterar o checkout; repetida no diretório `app` do clone e concluída corretamente.
 - D3 continua sem precisão/latência de voz: ainda são necessárias 20 falas reais. Próximo passo: registrar a bateria e medir acerto/latência.
+
+## Sessão 24/11/2026 — robustez do parser de voz
+
+- D3: parser agora aceita números comuns ditos por extenso em inglês para atraso (one–twenty, thirty, forty, fifty, sixty), além de dígitos. Casos adicionados para “five minutes late” e “late sixty”; limites continuam em 1–60 minutos.
+- Validação: backend 12/12; build OK; smoke do simulador PASSOU 11/11, zero erros no console. `sim_shots/REPORT.md` atualizado.
+- Esta validação exercita parsing determinístico, não reconhecimento de fala: não foram coletadas falas reais nem calculada precisão/latência. Nenhuma tentativa piorou o smoke.
+- Próximo passo concreto: coletar 20 comandos falados reais no simulador, medir acerto e latência; depois corrigir erros observados.
