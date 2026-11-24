@@ -32,6 +32,8 @@ To run the interactive simulator instead, start the backend in the repository ro
 
 The default `demo` provider uses fictional data in `server/fixtures/demo.json`. Google mode requires a separately configured OAuth client and an account authorized for the requested Calendar and Gmail scopes. Start the backend with `PROVIDER=google`; set `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET`, and `GOOGLE_REDIRECT_URI` in the process environment. Pair through the backend's `/pair` page. Tokens are stored under the ignored `var/` directory. Never commit credentials, tokens, or real user messages.
 
+The backend accepts browser requests only from its configured frontend origin. Local development allows `localhost` and `127.0.0.1` on `VITE_PORT` (5173 by default). For deployment, set `CORS_ORIGINS` to a comma-separated list of exact trusted origins, for example `https://nextup.example.com`; requests with other browser origins are rejected.
+
 Speech recognition uses the local faster-whisper worker. The backend reads its model selection from `STT_MODEL` (default `base`). No cloud speech service is used. The optional OpenAI-compatible text endpoint is configured with `LLM_BASE_URL`, `LLM_MODEL`, and `LLM_API_KEY`; without it, deterministic demo-safe text is used.
 
 ## Package

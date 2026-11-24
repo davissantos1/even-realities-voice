@@ -1,5 +1,12 @@
-MELHOR_SCORE: smoke PASSOU 11/11 + backend 12/12 + build/pack OK; voz sem métrica humana
+MELHOR_SCORE: smoke PASSOU 11/11 + backend 13/13 + build/pack OK; voz sem métrica humana
 PROXIMO_PASSO: Davi gravar 20 comandos humanos (10 late, 5 move, 5 reply) e medir acerto e latência p50/p95
+
+## Sessão 24/11/2026 — segurança de origem no backend
+
+- Fechei o achado da revisão: backend aceitava chamadas de qualquer site (`Access-Control-Allow-Origin: *`), permitindo que páginas externas tentassem enfileirar ações locais. Agora requests com `Origin` só passam se a origem corresponder à lista explícita; desenvolvimento libera localhost/127.0.0.1 na porta `VITE_PORT`, produção configura `CORS_ORIGINS` com origens exatas.
+- Teste novo confirma que `https://attacker.example` recebe 403 em `/api/action` e a origem local permitida recebe CORS. Validação: backend 13/13; build OK; smoke PASSOU 11/11; `npm run pack` gerou `.ehpk` (37.094 bytes); npm audit 0 vulnerabilidades; `git diff --check` limpo.
+- Primeira rodada de smoke falhou porque o simulador usa a porta 5199, diferente da porta local padrão 5173; ajustei o padrão para derivar a porta de `VITE_PORT` e repeti com sucesso. Nenhum processo do smoke ficou ativo.
+- Voz continua sem avaliação humana: ainda faltam 20 falas para taxa de intenção e p50/p95. Próximo passo: executar e registrar essa bateria no simulador.
 
 ## Sessão 24/11/2026 — QA final repetido
 

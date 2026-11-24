@@ -10,6 +10,8 @@ import { fileURLToPath } from 'node:url'
 
 const here = dirname(fileURLToPath(import.meta.url))
 const PORT = Number(process.env.PORT || 8787)
+const DEV_APP_PORT = process.env.VITE_PORT || '5173'
+const CORS_ORIGINS = new Set((process.env.CORS_ORIGINS || `http://127.0.0.1:${DEV_APP_PORT},http://localhost:${DEV_APP_PORT}`).split(',').map(origin => origin.trim()).filter(Boolean))
 const PROVIDER = process.env.PROVIDER || 'demo'
 const LLM_BASE_URL = process.env.LLM_BASE_URL || ''          // e.g. http://127.0.0.1:11434/v1 or https://openrouter.ai/api/v1
 const LLM_MODEL = process.env.LLM_MODEL || 'qwen2.5:7b'
@@ -308,7 +310,15 @@ function act(body) {
 }
 
 export const server = http.createServer(async (req, res) => {
-  res.setHeader('Access-Control-Allow-Origin', '*')
+  const origin = req.headers.origin
+  // Browser requests from unknown sites must not be able to enqueue confirmed
+  // external writes against a backend running on the user's machine.
+  if (origin && !CORS_ORIGINS.has(origin)) {
+    console.warn(`[nextup] blocked browser origin ${origin}`)
+    return send(res, 403, { error: 'origin not allowed' })
+  }
+  if (origin) res.setHeader('Access-Control-Allow-Origin', origin)
+  res.setHeader('Vary', 'Origin')
   res.setHeader('Access-Control-Allow-Headers', 'Content-Type')
   res.setHeader('Access-Control-Allow-Methods', 'GET, POST, OPTIONS')
   if (req.method === 'OPTIONS') { res.writeHead(204); return res.end() }

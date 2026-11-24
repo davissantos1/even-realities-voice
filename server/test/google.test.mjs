@@ -20,6 +20,19 @@ nodeTest('pair endpoints issue a temporary code and expose pending status', asyn
   assert.match(page, /pattern="\[0-9\]\{6\}"/)
 })
 
+nodeTest('browser requests from an unapproved origin cannot enqueue actions', async () => {
+  const base = `http://127.0.0.1:${server.address().port}`
+  const response = await fetch(`${base}/api/action`, {
+    method: 'POST',
+    headers: { origin: 'https://attacker.example', 'content-type': 'application/json' },
+    body: JSON.stringify({ type: 'late', eventId: 'evt-1' }),
+  })
+  assert.equal(response.status, 403)
+  assert.deepEqual(await response.json(), { error: 'origin not allowed' })
+  const allowed = await fetch(`${base}/api/health`, { headers: { origin: 'http://127.0.0.1:5173' } })
+  assert.equal(allowed.headers.get('access-control-allow-origin'), 'http://127.0.0.1:5173')
+})
+
 after(() => { if (server.listening) server.close() })
 
 test('reply action uses official Gmail thread send shape and same thread', async () => {
