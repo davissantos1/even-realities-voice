@@ -182,6 +182,18 @@ export function gmailRaw({ to, subject, text, threadId, inReplyTo, references })
   return { raw: Buffer.from(mime).toString('base64url'), ...(threadId ? { threadId } : {}) }
 }
 
+function shiftDateTimeKeepingOffset(value, deltaMs) {
+  const match = String(value).match(/(Z|[+-]\d{2}:\d{2})$/i)
+  if (!match) throw new Error('Calendar dateTime must include an RFC3339 timezone offset')
+  const suffix = match[1]
+  const sign = suffix[0] === '-' ? -1 : 1
+  const offsetMinutes = suffix.toUpperCase() === 'Z' ? 0 : sign * (Number(suffix.slice(1, 3)) * 60 + Number(suffix.slice(4, 6)))
+  const shifted = new Date(Date.parse(value) + deltaMs + offsetMinutes * 60_000)
+  if (!Number.isFinite(shifted.getTime())) throw new Error('Calendar dateTime is invalid')
+  const local = shifted.toISOString().replace(/Z$/, '')
+  return `${local}${suffix}`
+}
+
 export function parseVoiceIntent(raw, { eventId, eventTime, mailId } = {}) {
   const text = String(raw || '').trim()
   const numberWords = { one: 1, two: 2, three: 3, four: 4, five: 5, six: 6, seven: 7, eight: 8, nine: 9, ten: 10, eleven: 11, twelve: 12, thirteen: 13, fourteen: 14, fifteen: 15, sixteen: 16, seventeen: 17, eighteen: 18, nineteen: 19, twenty: 20, thirty: 30, forty: 40, fifty: 50, sixty: 60 }
@@ -280,7 +292,7 @@ export async function executeGoogleAction(body, token, fetchImpl = fetch) {
     const url = `https://www.googleapis.com/calendar/v3/calendars/primary/events/${encodeURIComponent(body.eventId)}`
     const ev = await api(url)
     const delta = Number(body.deltaMin || 15) * 60000
-    const shiftValue = value => value ? new Date(new Date(value).getTime() + delta).toISOString() : value
+    const shiftValue = value => value ? shiftDateTimeKeepingOffset(value, delta) : value
     const start = ev.start?.dateTime, end = ev.end?.dateTime
     if (!start || !end) throw new Error('Cannot move an all-day event')
     await api(`${url}?sendUpdates=all`, 'PATCH', { start: { ...ev.start, dateTime: shiftValue(start) }, end: { ...ev.end, dateTime: shiftValue(end) } })

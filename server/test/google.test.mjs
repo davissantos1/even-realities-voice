@@ -91,6 +91,23 @@ test('delay email targets event attendees; move patches times with sendUpdates=a
   assert.equal(patch.end.dateTime, '2026-11-24T10:45:00.000Z')
 })
 
+test('move preserves a non-UTC Calendar event offset in the patch', async () => {
+  const calls = []
+  const mock = async (url, opts = {}) => {
+    calls.push({ url, opts })
+    if ((opts.method || 'GET') === 'GET') return Response.json({
+      start: { dateTime: '2026-11-24T10:00:00-05:00', timeZone: 'America/New_York' },
+      end: { dateTime: '2026-11-24T10:30:00-05:00', timeZone: 'America/New_York' },
+    })
+    return Response.json({})
+  }
+  await executeGoogleAction({ type: 'move', eventId: 'evt-1', deltaMin: 15 }, 'mock', mock)
+  const patch = JSON.parse(calls[1].opts.body)
+  assert.equal(patch.start.dateTime, '2026-11-24T10:15:00.000-05:00')
+  assert.equal(patch.end.dateTime, '2026-11-24T10:45:00.000-05:00')
+  assert.equal(patch.start.timeZone, 'America/New_York')
+})
+
 test('archive removes INBOX label from Gmail thread', async () => {
   let request
   await executeGoogleAction({ type: 'archive', id: 'thread-x' }, 'mock', async (url, opts) => { request = { url, opts }; return Response.json({}) })

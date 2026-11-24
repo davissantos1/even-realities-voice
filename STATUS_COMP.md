@@ -1,5 +1,12 @@
-MELHOR_SCORE: smoke PASSOU 11/11 nesta sessão; último QA registrado: backend 14/14, build/pack OK (37.152 bytes), audit 0 vulnerabilidades; voz sem métrica humana
+MELHOR_SCORE: smoke PASSOU 11/11; backend 15/15, build OK; voz sem métrica humana
 PROXIMO_PASSO: Davi gravar 20 comandos humanos (10 late, 5 move, 5 reply) e medir acerto e latência p50/p95
+
+## Sessão 24/11/2026 — preservação do fuso ao mover evento
+
+- D1/read & write: a ação `Move +15 min` agora preserva o offset RFC3339 recebido do Calendar no `events.patch`; antes convertia sempre para `Z`, potencialmente divergindo do `timeZone` mantido no evento.
+- Teste mockado novo cobre início/fim com `-05:00` e `America/New_York`; backend 15/15. `npm run build` OK; `OMP_NUM_THREADS=4 npm run smoke` PASSOU 11/11.
+- A validação usa fixtures, não credenciais Google; nenhuma escrita real foi feita. `npm run pack` e audit não foram repetidos nesta sessão.
+- Próximo passo concreto: medir 20 comandos humanos de voz (10 late, 5 move, 5 reply) e registrar acerto e p50/p95 até CONFIRM; a evidência de STT segue pendente.
 
 ## Sessão 24/11/2026 — revisão do plano e smoke
 
