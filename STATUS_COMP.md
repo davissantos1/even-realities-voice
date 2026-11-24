@@ -1,6 +1,14 @@
 MELHOR_SCORE: smoke PASSOU 11/11 + backend 12/12 + build OK; voz sem métrica humana
 PROXIMO_PASSO: Davi gravar 20 comandos humanos (10 late, 5 move, 5 reply) e medir acerto e latência p50/p95
 
+## Sessão 24/11/2026 — QA final repetido
+
+- Repeti a validação existente: backend 12/12; build OK; smoke do simulador PASSOU 11/11, 0 erros; `npm run pack` gerou `app/out.ehpk` (37.042 bytes); `npm audit --audit-level=moderate` encontrou 0 vulnerabilidades; `git diff --check` limpo.
+- Revisei screenshots do cartão inicial e CONFIRM em 576×288: texto completo e legível, ação de atraso mostra o conteúdo exato a enviar. Sem ajuste visual necessário.
+- Primeira chamada de testes, executada do diretório `app`, encontrou zero arquivos por caminho relativo incorreto; repetida na raiz correta e os 12 testes passaram. Smoke limpou Vite, simulador e servidor.
+- A tentativa que não avançou continua sendo a medição D3: sem as 20 falas humanas (10 late, 5 move, 5 reply), não há taxa válida de reconhecimento ou latência p50/p95.
+- Próximo passo concreto: Davi executar a bateria de 20 falas no simulador e registrar intenção esperada/obtida e latência; então corrigir erros reais observados.
+
 # STATUS — NextUp (Even Realities Heads Up)
 - D1 concluído parcialmente: provider Google com leitura Calendar/Gmail, OAuth `/pair` e código temporário de seis dígitos exibido no app e validado no navegador; status de vínculo consultável pelo app. Token segue apenas no backend em `var/` com modo 0600.
 - D1 validado com respostas mockadas oficiais: `node --test server/test/*.test.mjs` — 4/4. `npm run build` — OK. `npm run smoke` — 11/11, PASSOU. OAuth real segue sem credenciais e não foi exercitado.
