@@ -1,5 +1,13 @@
-MELHOR_SCORE: smoke PASSOU 11/11; backend 16/16, build OK, pack 37.190 bytes; OAuth Google não exercitado; voz sem métrica humana
+MELHOR_SCORE: smoke PASSOU 11/11; backend 16/16, build OK, pack 37.190 bytes; audit 0 vulnerabilidades; OAuth Google não exercitado; voz sem métrica humana
 PROXIMO_PASSO: Davi executar 20 falas humanas (10 late, 5 move, 5 reply) e medir intenção correta e latência p50/p95
+
+## Sessão 24/11/2026 — validação adicional do Forja
+
+- ALT_FEITO: D1–D5 permanecem concluídos conforme registros anteriores; revisão da ordem Forja e QA final repetidos.
+- `node --test server/test/*.test.mjs`: 16/16; `npm run pack`: build OK e `out.ehpk` 37.190 bytes; `npm audit --audit-level=moderate`: 0 vulnerabilidades; `git diff --check`: limpo.
+- Primeira execução do smoke falhou por timeout esperando `[nextup] action completed late done`; repetição completou `SMOKE OK` 11/11, 0 erros no console. `sim_shots/REPORT.md` atualizado. Não restaram processos da aplicação.
+- Sem alteração de código ou score. Voz não tem avaliação humana (20 falas pendentes); OAuth e escritas Google reais também não foram exercitados. O smoke usa demo e não conta como evidência dessas medições.
+- Próximo passo concreto: Davi executar 10 comandos late, 5 move e 5 reply, registrar intenção e latência até CONFIRM; validar OAuth/escritas apenas com a conta Google de teste fictícia.
 
 ## Sessão 24/11/2026 — QA final repetido
 
