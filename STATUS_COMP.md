@@ -1,4 +1,4 @@
-MELHOR_SCORE: smoke PASSOU 11/11 + backend 14/14 + build/pack OK + audit 0 vulnerabilidades; voz sem métrica humana
+MELHOR_SCORE: smoke PASSOU 11/11 + backend 14/14 + build/pack OK (37.127 bytes) + audit 0 vulnerabilidades; voz sem métrica humana
 PROXIMO_PASSO: Davi gravar 20 comandos humanos (10 late, 5 move, 5 reply) e medir acerto e latência p50/p95
 
 ## Sessão 24/11/2026 — validação do payload de ações
@@ -192,6 +192,14 @@ PROXIMO_PASSO: Davi gravar 20 comandos humanos (10 late, 5 move, 5 reply) e medi
 - Validação: `node --test server/test/*.test.mjs` — 12/12; `cd app && npm run build` — OK; `cd app && npm run smoke` — PASSOU 11/11; `git diff --check` — limpo.
 - Isso melhora a coleta futura, mas não é uma amostra de fala. Precisão e p50/p95 continuam sem valor porque ainda faltam 20 comandos humanos.
 - Próximo passo concreto: registrar 10 late, 5 move e 5 reply reais no simulador; comparar intenção esperada/confirmada e calcular acerto e latências.
+
+## Sessão 24/11/2026 — QA e pacote repetidos
+
+- ALT_FEITO: revisão final D1–D5; não foi possível concluir a medição de D3 sem 20 falas humanas reais, então nenhuma acurácia/latência foi inventada.
+- Validação da raiz correta: testes backend 14/14; `cd app && npm run build` OK; `cd app && npm run smoke` PASSOU 11/11; `cd app && npm run pack` gerou `app/out.ehpk` (37.127 bytes); `cd app && npm audit --audit-level=moderate` 0 vulnerabilidades; `git diff --check` limpo.
+- Uma chamada inicial do glob de testes ocorreu em `app/` e encontrou 0 testes; repetida na raiz, passou 14/14. Smoke encerrou os processos iniciados; a busca final só encontrou os próprios comandos de verificação.
+- O resultado melhora a confiança de execução e empacotamento, mas não altera a rubrica de voz: ainda faltam 20 comandos humanos (10 late, 5 move, 5 reply) para calcular acerto e latência p50/p95.
+- Próximo passo concreto: executar e registrar essa bateria humana no simulador; então corrigir erros observados e recalcular as métricas.
 
 ## Sessão 24/11/2026 — corrigir início da latência e QA
 
