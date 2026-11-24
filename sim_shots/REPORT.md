@@ -1,4 +1,4 @@
-# Smoke no simulador - 2026-11-23T22:13:52.098Z
+# Smoke no simulador - 2026-11-24T01:40:14.570Z
 
 Resultado: PASSOU (telas acesas >100 px, a última muda após o duplo toque na raiz, sem erro no console)
 
@@ -8,7 +8,7 @@ Resultado: PASSOU (telas acesas >100 px, a última muda após o duplo toque na r
 | 02_confirm_late | click | 4256 | confirm "5 min late" |
 | 03_sent_late | click | 3278 | toast sent to 3 |
 | 04_home_again | click | 6678 | home |
-| 05_inbox_focus | - | 6678 | focus on Inbox |
+| 05_inbox_focus | - | 6874 | focus on Inbox |
 | 06_mail1 | click | 7518 | mail 1 + drafts |
 | 07_confirm_reply | click | 3958 | confirm reply draft 1 |
 | 08_replied | click | 3250 | toast replied |

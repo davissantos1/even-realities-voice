@@ -19,6 +19,17 @@ const GOOGLE_CLIENT_ID = process.env.GOOGLE_CLIENT_ID || ''
 const GOOGLE_CLIENT_SECRET = process.env.GOOGLE_CLIENT_SECRET || ''
 const REDIRECT_URI = process.env.GOOGLE_REDIRECT_URI || `http://localhost:${PORT}/oauth/callback`
 const oauthStates = new Map()
+const pairingCodes = new Map()
+const PAIRING_TTL_MS = 10 * 60_000
+
+export function createPairingCode(randomInt = crypto.randomInt) {
+  return String(randomInt(0, 1_000_000)).padStart(6, '0')
+}
+
+function cleanExpiredPairings(now = Date.now()) {
+  for (const [code, entry] of pairingCodes) if (entry.expiresAt <= now) pairingCodes.delete(code)
+  for (const [state, entry] of oauthStates) if (entry.expiresAt <= now) oauthStates.delete(state)
+}
 
 const demo = JSON.parse(readFileSync(join(here, 'fixtures', 'demo.json'), 'utf8'))
 const archived = new Set()
@@ -144,27 +155,49 @@ async function act(body) {
   return { ok: false, toast: 'Unknown action' }
 }
 
-const server = http.createServer(async (req, res) => {
+export const server = http.createServer(async (req, res) => {
   res.setHeader('Access-Control-Allow-Origin', '*')
   res.setHeader('Access-Control-Allow-Headers', 'Content-Type')
   res.setHeader('Access-Control-Allow-Methods', 'GET, POST, OPTIONS')
   if (req.method === 'OPTIONS') { res.writeHead(204); return res.end() }
   try {
     if (req.method === 'GET' && req.url === '/api/health') return send(res, 200, { ok: true, provider: PROVIDER })
-    if (req.method === 'GET' && req.url === '/pair') return html(res, 200, `<meta name="viewport" content="width=device-width"><h1>Pair NextUp</h1>${GOOGLE_CLIENT_ID ? '<a href="/oauth/start">Connect Google Calendar and Gmail</a>' : '<p>Google OAuth is not configured. Set GOOGLE_CLIENT_ID and GOOGLE_CLIENT_SECRET in the server environment.</p>'}`)
+    if (req.method === 'GET' && req.url === '/pair') return html(res, 200, `<meta name="viewport" content="width=device-width"><h1>Pair NextUp</h1><p>Enter the six-digit code shown in the NextUp app.</p><form action="/oauth/start"><input name="pairing_code" inputmode="numeric" pattern="[0-9]{6}" minlength="6" maxlength="6" required><button ${GOOGLE_CLIENT_ID ? '' : 'disabled'}>Connect Google Calendar and Gmail</button></form>${GOOGLE_CLIENT_ID ? '' : '<p>Google OAuth is not configured. Set GOOGLE_CLIENT_ID and GOOGLE_CLIENT_SECRET in the server environment.</p>'}`)
+    if (req.method === 'POST' && req.url === '/api/pair/start') {
+      cleanExpiredPairings()
+      let code
+      do { code = createPairingCode() } while (pairingCodes.has(code))
+      pairingCodes.set(code, { expiresAt: Date.now() + PAIRING_TTL_MS, authorized: false })
+      return send(res, 200, { code, expiresIn: PAIRING_TTL_MS / 1000 })
+    }
+    if (req.method === 'GET' && req.url.startsWith('/api/pair/status')) {
+      cleanExpiredPairings()
+      const code = new URL(req.url, `http://localhost:${PORT}`).searchParams.get('code')
+      const entry = pairingCodes.get(code)
+      if (!entry) return send(res, 404, { paired: false, expired: true })
+      if (entry.authorized) { pairingCodes.delete(code); return send(res, 200, { paired: true }) }
+      return send(res, 200, { paired: false, expiresIn: Math.max(0, Math.ceil((entry.expiresAt - Date.now()) / 1000)) })
+    }
     if (req.method === 'GET' && req.url === '/oauth/start') {
       if (!GOOGLE_CLIENT_ID || !GOOGLE_CLIENT_SECRET) return html(res, 503, 'Google OAuth is not configured.')
-      const state = crypto.randomUUID(); oauthStates.set(state, Date.now())
+      cleanExpiredPairings()
+      const pairingCode = new URL(req.url, `http://localhost:${PORT}`).searchParams.get('pairing_code')
+      const pairing = pairingCodes.get(pairingCode)
+      if (!pairing) return html(res, 400, 'Pairing code is invalid or expired. Start pairing again in NextUp.')
+      const state = crypto.randomUUID(); oauthStates.set(state, { createdAt: Date.now(), expiresAt: Date.now() + PAIRING_TTL_MS, pairingCode })
       const params = new URLSearchParams({ client_id: GOOGLE_CLIENT_ID, redirect_uri: REDIRECT_URI, response_type: 'code', scope: 'openid email https://www.googleapis.com/auth/calendar.events.readonly https://www.googleapis.com/auth/gmail.readonly', access_type: 'offline', prompt: 'consent', state })
       res.writeHead(302, { Location: `https://accounts.google.com/o/oauth2/v2/auth?${params}` }); return res.end()
     }
     if (req.method === 'GET' && req.url.startsWith('/oauth/callback')) {
       const u = new URL(req.url, `http://localhost:${PORT}`), state = u.searchParams.get('state'), code = u.searchParams.get('code')
-      const at = oauthStates.get(state); oauthStates.delete(state)
-      if (!at || Date.now() - at > 10 * 60_000 || !code) return html(res, 400, 'Pairing expired. Return to /pair and try again.')
+      const oauth = oauthStates.get(state); oauthStates.delete(state); cleanExpiredPairings()
+      if (!oauth || !code) return html(res, 400, 'Pairing expired. Return to /pair and try again.')
+      const pairing = pairingCodes.get(oauth.pairingCode)
+      if (!pairing) return html(res, 400, 'Pairing code expired. Start pairing again in NextUp.')
       const r = await fetch('https://oauth2.googleapis.com/token', { method: 'POST', headers: { 'content-type': 'application/x-www-form-urlencoded' }, body: new URLSearchParams({ code, client_id: GOOGLE_CLIENT_ID, client_secret: GOOGLE_CLIENT_SECRET, redirect_uri: REDIRECT_URI, grant_type: 'authorization_code' }) })
       if (!r.ok) return html(res, 502, 'Google token exchange failed.')
       const t = await r.json(); mkdirSync(dirname(TOKEN_FILE), { recursive: true }); writeFileSync(TOKEN_FILE, JSON.stringify({ ...t, expiry_date: Date.now() + (t.expires_in || 3600) * 1000 }), { mode: 0o600 })
+      pairing.authorized = true
       return html(res, 200, 'Google connected. You can return to NextUp.')
     }
     if (req.method === 'GET' && req.url === '/api/state') return send(res, 200, await state())

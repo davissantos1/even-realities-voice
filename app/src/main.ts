@@ -77,7 +77,27 @@ function homeScreen(): Screen {
     items.push({ label: 'Move +15 min', run: () => confirm(`Move "${clip(n.title, 24)}"\nto ${shift(n.time, 15)} and update invites?`, { type: 'move', eventId: n.id, deltaMin: 15 }) })
   }
   items.push({ label: `Inbox (${st.inbox.length})`, run: () => { mailIdx = 0; show(mailScreen()) } })
+  items.push({ label: 'Pair Google account', run: () => startPairing() })
   return { card, items, root: true }
+}
+
+async function startPairing() {
+  try {
+    const { code, expiresIn } = await api<{ code: string; expiresIn: number }>('/api/pair/start', {})
+    await show({ card: `PAIR GOOGLE\nOpen /pair in your browser.\nEnter this code:\n${code}\nExpires in ${Math.ceil(expiresIn / 60)} min.`, items: [{ label: 'Check connection', run: () => checkPairing(code) }, { label: 'Cancel', run: () => show(homeScreen()) }], back: () => show(homeScreen()) })
+  } catch (e) {
+    await show({ card: `Pairing unavailable.\n${clip(String(e), 80)}`, items: [{ label: 'Back', run: () => show(homeScreen()) }], back: () => show(homeScreen()) })
+  }
+}
+
+async function checkPairing(code: string) {
+  try {
+    const result = await api<{ paired: boolean }>(`/api/pair/status?code=${encodeURIComponent(code)}`)
+    if (result.paired) { await refresh(); await show({ card: 'Google connected.', items: [{ label: 'Continue', run: () => show(homeScreen()) }], back: () => show(homeScreen()) }); return }
+    await show({ card: 'Waiting for Google authorization.\nYour code is still valid.', items: [{ label: 'Check again', run: () => checkPairing(code) }, { label: 'Cancel', run: () => show(homeScreen()) }], back: () => show(homeScreen()) })
+  } catch {
+    await show({ card: 'Pairing code expired. Start again.', items: [{ label: 'Pair again', run: () => startPairing() }, { label: 'Back', run: () => show(homeScreen()) }], back: () => show(homeScreen()) })
+  }
 }
 
 function mailScreen(): Screen {
