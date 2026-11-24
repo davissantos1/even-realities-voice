@@ -33,6 +33,7 @@ let recording = false
 let voiceChunks: Uint8Array[] = []
 let voiceBytes = 0
 let recordingMailId: string | undefined
+let voiceGeneration = 0
 let stateError = ''
 
 async function api<T>(path: string, body?: unknown): Promise<T> {
@@ -228,15 +229,22 @@ async function endVoice() {
   try { await bridge.audioControl(false) } catch { /* keep captured audio */ }
   const chunks = voiceChunks, size = voiceBytes
   const mailId = recordingMailId
+  const attemptId = ++voiceGeneration
   recordingMailId = undefined
   voiceChunks = []; voiceBytes = 0
   if (size < 1600) { await show({ ...screen, card: 'NO SPEECH\nHold and speak a little longer.', back: screen.back }); return }
-  await show({ ...screen, card: 'TRANSCRIBING\nProcessing audio locally…', items: [{ label: 'Cancel', run: () => show(homeScreen()) }] })
+  await show({ ...screen, card: 'TRANSCRIBING\nProcessing audio locally…', items: [{ label: 'Cancel', run: () => {
+    voiceGeneration++
+    return show(homeScreen())
+  } }] })
   try {
     const response = await api<{ text: string; language: string; intent: Record<string, unknown> | null; inferenceMs?: number }>('/api/stt', {
       pcm: bytesToBase64(chunks), sampleRate: 16000, format: 's16le',
       eventId: st.next?.id, eventTime: st.next?.time, mailId,
     })
+    // A canceled request may finish in the background, but must not replace
+    // the screen the user chose or present a stale write confirmation.
+    if (attemptId !== voiceGeneration) return
     // Record every completed human attempt, including unrecognized commands,
     // without retaining audio or transcript content for the D3 accuracy review.
     const releaseToResultMs = Math.round(performance.now() - releasedAt)
@@ -261,6 +269,7 @@ async function endVoice() {
       intentType: intent.type,
     })
   } catch (e) {
+    if (attemptId !== voiceGeneration) return
     await show({ card: `VOICE FAILED\n${clip(String(e), 70)}\nTap an action instead.`, items: [{ label: 'Back', run: () => show(homeScreen()) }], back: () => show(homeScreen()) })
   }
 }

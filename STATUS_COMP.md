@@ -1,4 +1,4 @@
-MELHOR_SCORE: smoke PASSOU 11/11; backend 16/16, build OK; voz sem métrica humana
+MELHOR_SCORE: smoke PASSOU 11/11; backend 16/16, build OK, pack 37.179 bytes; voz sem métrica humana
 PROXIMO_PASSO: Davi gravar 20 comandos humanos (10 late, 5 move, 5 reply) e medir acerto e latência p50/p95
 
 ## Sessão 24/11/2026 — preservação do fuso ao mover evento
@@ -244,3 +244,10 @@ PROXIMO_PASSO: Davi gravar 20 comandos humanos (10 late, 5 move, 5 reply) e medi
 - Teste novo cobre valores maliciosos e corpo multilinha. Backend 16/16; `cd app && npm run build` OK; `cd app && OMP_NUM_THREADS=4 npm run smoke` PASSOU 11/11; `git diff --check` limpo.
 - Smoke atualizou `sim_shots/REPORT.md`; nenhuma amostra de voz humana foi coletada, então acurácia e p50/p95 seguem sem valor.
 - Próximo passo concreto: Davi executar 10 comandos late, 5 move e 5 reply e registrar intenção esperada/confirmada e latências até CONFIRM.
+
+## Sessao 24/11/2026 — cancelamento efetivo da transcricao
+
+- D3/UX e seguranca: Cancel durante TRANSCRIBING agora invalida o resultado pendente. Se o STT responder depois, a resposta nao troca a tela escolhida nem abre uma confirmacao de escrita antiga.
+- Validacao: backend 16/16; `OMP_NUM_THREADS=4 npm run build` OK; smoke oficial PASSOU 11/11; `npm run pack` gerou `app/out.ehpk` (37.179 bytes); `git diff --check` limpo. Smoke atualizou `sim_shots/REPORT.md`.
+- O resultado melhora o comportamento de cancelamento, mas nao mede reconhecimento. D3 segue sem taxa de acerto e p50/p95; faltam 20 falas humanas (10 late, 5 move, 5 reply). OAuth e escritas Google reais continuam sem teste.
+- Proximo passo concreto: Davi executar as 20 falas no simulador e registrar intencao esperada/confirmada e latencias ate CONFIRM.
