@@ -1,6 +1,13 @@
 MELHOR_SCORE: smoke PASSOU 11/11; backend 16/16, build OK, pack 37.190 bytes; voz sem métrica humana
 PROXIMO_PASSO: Davi gravar 20 comandos humanos (10 late, 5 move, 5 reply) e medir acerto e latência p50/p95
 
+## Sessão 24/11/2026 — QA final repetido
+
+- Revalidação conforme `plano-forja_EvenRealities.md`: backend 16/16; build OK; pack `.ehpk` 37.190 bytes; `npm audit --audit-level=moderate` 0 vulnerabilidades; smoke PASSOU 11/11; `git diff --check` limpo.
+- Primeira execução do smoke parou após o passo 9 sem resultado final; repetição completou 11/11, 0 erros de console. `sim_shots/REPORT.md` atualizado e não restaram processos da aplicação.
+- Sem alteração de código nem nova métrica. STT continua sem avaliação humana: faltam 20 falas (10 late, 5 move, 5 reply), portanto acurácia e p50/p95 não são reportáveis. OAuth e escritas Google reais também não foram testados.
+- Próximo passo concreto: Davi executar as 20 falas no simulador, registrar intenção esperada/confirmada e latência até CONFIRM; corrigir os erros observados.
+
 ## Sessão 24/11/2026 — janela de desfazer durante escrita
 
 - D2/read & write e segurança: corrigi uma corrida em que Undo ainda podia responder “desfeito” depois que os 5 s acabavam e a chamada externa já começava. O backend marca `executing` antes do pedido e rejeita Undo nesse estado com “Action already in progress”.
