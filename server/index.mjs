@@ -183,7 +183,10 @@ export function gmailRaw({ to, subject, text, threadId, inReplyTo, references })
   const headers = [`To: ${to}`, `Subject: ${subject}`]
   if (inReplyTo) headers.push(`In-Reply-To: ${inReplyTo}`)
   if (references) headers.push(`References: ${references}`)
-  const mime = [...headers, 'MIME-Version: 1.0', 'Content-Type: text/plain; charset="UTF-8"', 'Content-Transfer-Encoding: 7bit', '', text].join('\r\n')
+  // Gmail expects a valid MIME transfer encoding. STT and typed replies may
+  // contain non-ASCII UTF-8, so do not label raw UTF-8 bytes as 7bit text.
+  const encodedText = Buffer.from(String(text), 'utf8').toString('base64').match(/.{1,76}/g)?.join('\r\n') || ''
+  const mime = [...headers, 'MIME-Version: 1.0', 'Content-Type: text/plain; charset="UTF-8"', 'Content-Transfer-Encoding: base64', '', encodedText].join('\r\n')
   return { raw: Buffer.from(mime).toString('base64url'), ...(threadId ? { threadId } : {}) }
 }
 

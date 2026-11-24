@@ -74,7 +74,9 @@ test('reply action uses official Gmail thread send shape and same thread', async
   assert.match(decoded, /Subject: Re: Budget/)
   assert.match(decoded, /In-Reply-To: <latest@example.com>/)
   assert.match(decoded, /References: <first@example.com> <latest@example.com>/)
-  assert.match(decoded, /Sounds good\./)
+  const encodedBody = decoded.split('\r\n\r\n').at(-1).replace(/\r\n/g, '')
+  assert.equal(Buffer.from(encodedBody, 'base64').toString('utf8'), 'Sounds good.')
+  assert.match(decoded, /Content-Transfer-Encoding: base64/)
   assert.equal(gmailRaw({ to: 'a@example.com', subject: 'Hi', text: 'Hello' }).threadId, undefined)
 })
 
@@ -82,7 +84,11 @@ test('Gmail message headers reject CRLF injection from external event or mail da
   assert.throws(() => gmailRaw({ to: 'a@example.com\r\nBcc: victim@example.com', subject: 'Hi', text: 'Hello' }), /Invalid email to header/)
   assert.throws(() => gmailRaw({ to: 'a@example.com', subject: 'Hi\nBcc: victim@example.com', text: 'Hello' }), /Invalid email subject header/)
   assert.throws(() => gmailRaw({ to: 'a@example.com', subject: 'Re: Hi', text: 'Hello', inReplyTo: '<id@example.com>\r\nBcc: victim@example.com' }), /Invalid email inReplyTo header/)
-  assert.match(Buffer.from(gmailRaw({ to: 'a@example.com', subject: 'Hi', text: 'line one\r\nline two' }).raw, 'base64url').toString(), /line one\r\nline two/)
+  const unicodeMime = Buffer.from(gmailRaw({ to: 'a@example.com', subject: 'Hi', text: 'Olá, reunião ✅' }).raw, 'base64url').toString()
+  const unicodeBody = unicodeMime.split('\r\n\r\n').at(-1).replace(/\r\n/g, '')
+  assert.equal(Buffer.from(unicodeBody, 'base64').toString('utf8'), 'Olá, reunião ✅')
+  const multilineMime = Buffer.from(gmailRaw({ to: 'a@example.com', subject: 'Hi', text: 'line one\r\nline two' }).raw, 'base64url').toString()
+  assert.equal(Buffer.from(multilineMime.split('\r\n\r\n').at(-1).replace(/\r\n/g, ''), 'base64').toString(), 'line one\r\nline two')
 })
 
 test('delay email targets event attendees; move patches times with sendUpdates=all', async () => {

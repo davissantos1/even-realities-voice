@@ -1,5 +1,12 @@
-MELHOR_SCORE: smoke PASSOU 11/11; backend 16/16, build OK, pack 37.190 bytes; audit 0 vulnerabilidades; OAuth Google não exercitado; voz sem métrica humana
+MELHOR_SCORE: smoke PASSOU 11/11; backend 16/16, build OK, pack 37.190 bytes; audit 0 vulnerabilidades; Gmail MIME UTF-8 validado; OAuth Google não exercitado; voz sem métrica humana
 PROXIMO_PASSO: Davi executar 20 falas humanas (10 late, 5 move, 5 reply) e medir intenção correta e latência p50/p95
+
+## Sessão 24/11/2026 — codificação UTF-8 de mensagens Gmail
+
+- D2/read & write: corrigi o MIME de saída. O corpo era enviado em UTF-8 cru com `Content-Transfer-Encoding: 7bit`; agora é UTF-8 em base64 MIME, com linhas limitadas a 76 caracteres. Isso preserva acentos e emoji de respostas digitadas ou transcritas.
+- Teste mockado verifica decodificação correta de `Olá, reunião ✅`, corpo multilinha e `Content-Transfer-Encoding: base64`. Backend 16/16; build OK; `npm audit --audit-level=moderate` 0 vulnerabilidades; smoke PASSOU 11/11; pack gerou `app/out.ehpk` (37.190 bytes); `git diff --check` limpo.
+- `sim_shots/REPORT.md` atualizado, sem erros de console; verificação não encontrou processos persistentes da aplicação. Nenhuma conta Google real foi acessada ou mensagem enviada.
+- Sem nova métrica de voz: faltam as 20 falas humanas. Próximo passo concreto: Davi coletar 10 late, 5 move e 5 reply e registrar intenção correta e latência p50/p95 até CONFIRM.
 
 ## Sessão 24/11/2026 — validação adicional do Forja
 
