@@ -1,5 +1,13 @@
-MELHOR_SCORE: smoke PASSOU 11/11 + backend 13/13 + build/pack OK; voz sem métrica humana
+MELHOR_SCORE: smoke PASSOU 11/11 + backend 13/13 + build/pack OK + audit 0 vulnerabilidades; voz sem métrica humana
 PROXIMO_PASSO: Davi gravar 20 comandos humanos (10 late, 5 move, 5 reply) e medir acerto e latência p50/p95
+
+## Sessão 24/11/2026 — QA final adicional
+
+- ALT_FEITO: D1–D5 já concluídos; revisão e validação final repetidas conforme `plano-forja_EvenRealities.md`.
+- `node --test server/test/*.test.mjs`: 13/13; build OK; smoke PASSOU 11/11, 0 erros de console; `npm run pack` gerou `app/out.ehpk` (37.094 bytes); `npm audit --audit-level=moderate`: 0 vulnerabilidades; `git diff --check`: limpo.
+- Primeira chamada do `npm audit` foi feita da raiz, sem o lockfile do app, e falhou com ENOLOCK; repetida em `app/`, passou. Smoke encerrou os processos iniciados.
+- `sim_shots/REPORT.md` atualizado. Nenhuma alteração de implementação; D3 segue sem métrica humana de acerto/latência. Não contei parser, silêncio ou smoke como reconhecimento de voz.
+- Próximo passo concreto: Davi executar 20 comandos falados reais (10 late, 5 move, 5 reply), registrar intenção esperada/aberta e calcular acerto e p50/p95 até CONFIRM.
 
 ## Sessão 24/11/2026 — QA completo repetido
 
