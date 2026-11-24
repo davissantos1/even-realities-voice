@@ -280,3 +280,10 @@ PROXIMO_PASSO: Davi executar 20 falas humanas (10 late, 5 move, 5 reply) e medir
 - Validação: backend 16/16; build OK; smoke PASSOU 11/11, sem erros no console; pack `.ehpk` 37.190 bytes; `npm audit --audit-level=moderate` 0 vulnerabilidades; `git diff --check` limpo. A primeira chamada de testes partiu de `app/` (0 testes) e foi repetida na raiz correta.
 - Tentativa sem métrica: sem credenciais Google e sem 20 falas humanas, OAuth real e acurácia/latência de STT continuam não medidos. Não houve login, escrita externa ou submissão.
 - Próximo passo concreto: Davi executar as 20 falas no simulador, registrar intenção esperada/confirmada e tempos até CONFIRM; validar OAuth em conta de teste somente se fornecer credenciais.
+
+## Sessão 24/11/2026 — revisão Forja e QA adicional
+
+- Segui a ordem registrada no `plano-forja_EvenRealities.md`; D1–D5 seguem concluídos conforme os registros anteriores. Revisei provider Google, fluxo de escrita/Undo, parser de voz e rotas locais; não encontrei novo defeito com evidência suficiente para uma alteração segura.
+- Validação repetida: backend 16/16; build OK; `npm audit --audit-level=moderate` 0 vulnerabilidades; smoke do simulador PASSOU 11/11; `npm run pack` gerou `out.ehpk` de 37.190 bytes; `git diff --check` limpo. O relatório do smoke foi atualizado.
+- Não houve mudança de código nem de score. O smoke usa demo/mock e não comprova OAuth ou escrita Google real. D3 continua sem avaliação humana: não há acurácia, p50 ou p95 sem as 20 falas (10 late, 5 move, 5 reply).
+- Próximo passo concreto: Davi executar as 20 falas humanas no simulador, anotar intenção esperada/confirmada e latência até CONFIRM; corrigir erros observados. Opcionalmente validar OAuth e escrita com conta de teste fictícia.
