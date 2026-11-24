@@ -1,4 +1,4 @@
-MELHOR_SCORE: smoke PASSOU 11/11 + build OK; clone limpo com npm ci/build/smoke em 29 s; npm audit 0 vulnerabilidades (24/11/2026); sem métrica real de voz ainda
+MELHOR_SCORE: testes backend 12/12 + build OK + smoke PASSOU 11/11; clone limpo npm ci/build/smoke em 29 s; npm audit 0 vulnerabilidades; sem métrica real de voz
 PROXIMO_PASSO: coletar 20 comandos falados reais no simulador e medir acerto e latência para concluir D3
 
 # STATUS — NextUp (Even Realities Heads Up)
@@ -61,3 +61,11 @@ PROXIMO_PASSO: coletar 20 comandos falados reais no simulador e medir acerto e l
 - Validação: backend 12/12; build OK; smoke do simulador PASSOU 11/11, zero erros no console. `sim_shots/REPORT.md` atualizado.
 - Esta validação exercita parsing determinístico, não reconhecimento de fala: não foram coletadas falas reais nem calculada precisão/latência. Nenhuma tentativa piorou o smoke.
 - Próximo passo concreto: coletar 20 comandos falados reais no simulador, medir acerto e latência; depois corrigir erros observados.
+
+
+## Sessão 24/11/2026 — parser de voz (limites e números compostos)
+
+- D3: parser agora reconhece números compostos em inglês, com e sem hífen (ex.: “twenty-five”, “thirty five”), de 21 a 59. Valores numéricos fora de 1–60 são rejeitados em vez de serem convertidos silenciosamente para 1 ou 60.
+- Validação: `node --test server/test/*.test.mjs` — 12/12; `cd app && npm run build` — OK; `cd app && npm run smoke` — PASSOU 11/11.
+- Isso verifica o parser com texto, não reconhecimento de fala. Precisão e latência da voz continuam sem medição válida; não há 20 amostras humanas disponíveis. Nenhuma regressão observada.
+- Próximo passo: registrar 20 comandos falados reais no simulador e medir acerto e latência.

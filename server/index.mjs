@@ -180,10 +180,14 @@ export function gmailRaw({ to, subject, text, threadId }) {
 export function parseVoiceIntent(raw, { eventId, eventTime, mailId } = {}) {
   const text = String(raw || '').trim()
   const numberWords = { one: 1, two: 2, three: 3, four: 4, five: 5, six: 6, seven: 7, eight: 8, nine: 9, ten: 10, eleven: 11, twelve: 12, thirteen: 13, fourteen: 14, fifteen: 15, sixteen: 16, seventeen: 17, eighteen: 18, nineteen: 19, twenty: 20, thirty: 30, forty: 40, fifty: 50, sixty: 60 }
-  const numberPattern = '(\\d{1,2}|one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|thirteen|fourteen|fifteen|sixteen|seventeen|eighteen|nineteen|twenty|thirty|forty|fifty|sixty)'
-  const numeric = value => /^\d+$/.test(value) ? Number(value) : numberWords[value.toLowerCase()]
+  const units = 'one|two|three|four|five|six|seven|eight|nine'
+  const numberPattern = `(\\d{1,2}|one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|thirteen|fourteen|fifteen|sixteen|seventeen|eighteen|nineteen|twenty(?:[- ](?:${units}))?|thirty(?:[- ](?:${units}))?|forty(?:[- ](?:${units}))?|fifty(?:[- ](?:${units}))?|sixty)`
+  const numeric = value => /^\d+$/.test(value) ? Number(value) : value.toLowerCase().replace('-', ' ').split(/\s+/).reduce((sum, word) => sum + (numberWords[word] || 0), 0)
   const late = text.match(new RegExp(`\\b(?:i'?m\\s+)?(?:running\\s+)?(?:about\\s+)?${numberPattern}\\s*(?:minutes?|mins?)\\s+late\\b`, 'i')) || text.match(new RegExp(`\\blate\\s+${numberPattern}\\b`, 'i'))
-  if (late && eventId) return { type: 'late', eventId, minutes: Math.min(60, Math.max(1, numeric(late[1]))) }
+  if (late && eventId) {
+    const minutes = numeric(late[1])
+    return minutes >= 1 && minutes <= 60 ? { type: 'late', eventId, minutes } : null
+  }
   const move = text.match(/\bmove\s+(?:the\s+meeting\s+)?to\s+(\d{1,2})(?::(\d{2}))?\s*(am|pm)?\b/i)
   if (move && eventId && eventTime) {
     let hour = Number(move[1]), minute = Number(move[2] || 0)
