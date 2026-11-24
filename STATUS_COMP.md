@@ -1,5 +1,5 @@
-MELHOR_SCORE: smoke PASSOU 11/11; backend 16/16, build OK, pack 37.190 bytes; voz sem métrica humana
-PROXIMO_PASSO: Davi gravar 20 comandos humanos (10 late, 5 move, 5 reply) e medir acerto e latência p50/p95
+MELHOR_SCORE: smoke PASSOU 11/11; backend 16/16, build OK, pack 37.190 bytes; OAuth Google não exercitado; voz sem métrica humana
+PROXIMO_PASSO: Davi executar 20 falas humanas (10 late, 5 move, 5 reply) e medir intenção correta e latência p50/p95
 
 ## Sessão 24/11/2026 — QA final repetido
 
@@ -265,3 +265,10 @@ PROXIMO_PASSO: Davi gravar 20 comandos humanos (10 late, 5 move, 5 reply) e medi
 - Validacao: backend 16/16; `OMP_NUM_THREADS=4 npm run build` OK; smoke oficial PASSOU 11/11; `npm run pack` gerou `app/out.ehpk` (37.179 bytes); `git diff --check` limpo. Smoke atualizou `sim_shots/REPORT.md`.
 - O resultado melhora o comportamento de cancelamento, mas nao mede reconhecimento. D3 segue sem taxa de acerto e p50/p95; faltam 20 falas humanas (10 late, 5 move, 5 reply). OAuth e escritas Google reais continuam sem teste.
 - Proximo passo concreto: Davi executar as 20 falas no simulador e registrar intencao esperada/confirmada e latencias ate CONFIRM.
+
+## Sessão 24/11/2026 — rota OAuth com query string
+
+- Na revisão prescrita pelo `plano-forja_EvenRealities.md`, encontrei que o formulário `/pair` envia o código em `GET /oauth/start?pairing_code=...`, mas o servidor comparava a URL completa com `/oauth/start`; isso impedia o pareamento de alcançar a validação OAuth. A rota agora compara o pathname. Teste de integração cobre a requisição com query string e rejeição de código inválido/configuração ausente, sem iniciar login.
+- Validação: backend 16/16; build OK; smoke PASSOU 11/11, sem erros no console; pack `.ehpk` 37.190 bytes; `npm audit --audit-level=moderate` 0 vulnerabilidades; `git diff --check` limpo. A primeira chamada de testes partiu de `app/` (0 testes) e foi repetida na raiz correta.
+- Tentativa sem métrica: sem credenciais Google e sem 20 falas humanas, OAuth real e acurácia/latência de STT continuam não medidos. Não houve login, escrita externa ou submissão.
+- Próximo passo concreto: Davi executar as 20 falas no simulador, registrar intenção esperada/confirmada e tempos até CONFIRM; validar OAuth em conta de teste somente se fornecer credenciais.

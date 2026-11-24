@@ -383,7 +383,7 @@ export const server = http.createServer(async (req, res) => {
       if (entry.authorized) { pairingCodes.delete(code); return send(res, 200, { paired: true }) }
       return send(res, 200, { paired: false, expiresIn: Math.max(0, Math.ceil((entry.expiresAt - Date.now()) / 1000)) })
     }
-    if (req.method === 'GET' && req.url === '/oauth/start') {
+    if (req.method === 'GET' && new URL(req.url, `http://localhost:${PORT}`).pathname === '/oauth/start') {
       if (!GOOGLE_CLIENT_ID || !GOOGLE_CLIENT_SECRET) return html(res, 503, 'Google OAuth is not configured.')
       cleanExpiredPairings()
       const pairingCode = new URL(req.url, `http://localhost:${PORT}`).searchParams.get('pairing_code')

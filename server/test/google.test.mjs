@@ -18,6 +18,11 @@ nodeTest('pair endpoints issue a temporary code and expose pending status', asyn
   assert.equal(status.paired, false)
   const page = await fetch(`${base}/pair`).then(r => r.text())
   assert.match(page, /pattern="\[0-9\]\{6\}"/)
+  // The browser form submits the code as a query string. Ensure routing uses
+  // the pathname instead of comparing the full URL (which includes the code).
+  const oauthStart = await fetch(`${base}/oauth/start?pairing_code=000000`, { redirect: 'manual' })
+  assert.notEqual(oauthStart.status, 404)
+  assert.match(await oauthStart.text(), /Pairing code is invalid|Google OAuth is not configured/)
 })
 
 nodeTest('browser requests from an unapproved origin cannot enqueue actions', async () => {
