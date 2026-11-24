@@ -1,6 +1,12 @@
 MELHOR_SCORE: smoke PASSOU 11/11 + backend 13/13 + build/pack OK + audit 0 vulnerabilidades; voz sem métrica humana
 PROXIMO_PASSO: Davi gravar 20 comandos humanos (10 late, 5 move, 5 reply) e medir acerto e latência p50/p95
 
+## Sessão 24/11/2026 — validação estrita do áudio STT
+
+- D3: backend agora rejeita base64 malformado antes de decodificar ou iniciar o worker STT; teste cobre caracteres inválidos. Não alterei nem inferi métrica de reconhecimento.
+- Validação: `node --test server/test/*.test.mjs` — 13/13; `cd app && npm run build` — OK; `cd app && npm run smoke` — PASSOU 11/11; `cd app && npm run pack` — `out.ehpk` 37.094 bytes; `npm audit --audit-level=moderate` — 0 vulnerabilidades; `git diff --check` — limpo.
+- `sim_shots/REPORT.md` atualizado. Próximo passo concreto: coletar 20 comandos falados humanos e medir intenção correta e latência p50/p95; D3 não pode ser concluído sem essa amostra.
+
 ## Sessão 24/11/2026 — QA final adicional
 
 - ALT_FEITO: D1–D5 já concluídos; revisão e validação final repetidas conforme `plano-forja_EvenRealities.md`.

@@ -378,6 +378,9 @@ export const server = http.createServer(async (req, res) => {
       let raw = ''; for await (const c of req) { raw += c; if (raw.length > 1000000) throw new Error('Audio payload too large') }
       const body = JSON.parse(raw || '{}')
       if (body.sampleRate !== 16000 || body.format !== 's16le' || typeof body.pcm !== 'string') return send(res, 400, { error: 'Expected base64 PCM s16le at 16 kHz' })
+      // Buffer.from(base64) silently ignores invalid characters and accepts
+      // non-canonical encodings. Reject those before forwarding audio to STT.
+      if (!/^(?:[A-Za-z0-9+/]{4})*(?:[A-Za-z0-9+/]{2}==|[A-Za-z0-9+/]{3}=)?$/.test(body.pcm)) return send(res, 400, { error: 'Audio payload must be valid base64' })
       const pcm = Buffer.from(body.pcm, 'base64')
       if (pcm.length < 1600 || pcm.length > 640000 || pcm.length % 2) return send(res, 400, { error: 'Audio must be 0.05 to 20 seconds of 16-bit PCM' })
       const result = await transcribePcm(body.pcm)

@@ -119,6 +119,8 @@ test('STT rejects malformed rate and oversized PCM before starting the local mod
   const base = `http://127.0.0.1:${server.address().port}`
   const response = await fetch(`${base}/api/stt`, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ pcm: 'AAAA', sampleRate: 44100, format: 's16le' }) })
   assert.equal(response.status, 400)
+  const malformed = await fetch(`${base}/api/stt`, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ pcm: 'AAAA!!!!', sampleRate: 16000, format: 's16le' }) })
+  assert.equal(malformed.status, 400)
 })
 
 test('queued action can be undone before execution', async () => {
