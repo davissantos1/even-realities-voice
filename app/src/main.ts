@@ -32,6 +32,7 @@ let mailIdx = 0
 let recording = false
 let voiceChunks: Uint8Array[] = []
 let voiceBytes = 0
+let recordingMailId: string | undefined
 let stateError = ''
 
 async function api<T>(path: string, body?: unknown): Promise<T> {
@@ -205,6 +206,7 @@ function pcmFrameBytes(frame: unknown): Uint8Array | null {
 async function beginVoice() {
   if (recording) return
   voiceChunks = []; voiceBytes = 0
+  recordingMailId = screen?.card.startsWith('MAIL') ? st.inbox[mailIdx]?.id : undefined
   try {
     const ok = await bridge.audioControl(true, AudioInputSource.Glasses)
     if (!ok) throw new Error('Microphone unavailable')
@@ -212,6 +214,7 @@ async function beginVoice() {
     await show({ ...screen, card: 'LISTENING\nSpeak a short command.\nRelease to continue.', back: screen.back })
   } catch (e) {
     recording = false
+    recordingMailId = undefined
     await show({ ...screen, card: `MIC UNAVAILABLE\n${clip(String(e), 70)}\nTap an action instead.`, back: screen.back })
   }
 }
@@ -224,7 +227,8 @@ async function endVoice() {
   recording = false
   try { await bridge.audioControl(false) } catch { /* keep captured audio */ }
   const chunks = voiceChunks, size = voiceBytes
-  const mailId = screen?.card.startsWith('MAIL') ? st.inbox[mailIdx]?.id : undefined
+  const mailId = recordingMailId
+  recordingMailId = undefined
   voiceChunks = []; voiceBytes = 0
   if (size < 1600) { await show({ ...screen, card: 'NO SPEECH\nHold and speak a little longer.', back: screen.back }); return }
   await show({ ...screen, card: 'TRANSCRIBING\nProcessing audio locally…', items: [{ label: 'Cancel', run: () => show(homeScreen()) }] })

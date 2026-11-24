@@ -1,4 +1,4 @@
-MELHOR_SCORE: smoke PASSOU 11/11 + backend 14/14 + build/pack OK (37.127 bytes) + audit 0 vulnerabilidades; voz sem métrica humana
+MELHOR_SCORE: smoke PASSOU 11/11 + backend 14/14 + build/pack OK (37.152 bytes) + audit 0 vulnerabilidades; voz sem métrica humana
 PROXIMO_PASSO: Davi gravar 20 comandos humanos (10 late, 5 move, 5 reply) e medir acerto e latência p50/p95
 
 ## Sessão 24/11/2026 — validação do payload de ações
@@ -216,3 +216,10 @@ PROXIMO_PASSO: Davi gravar 20 comandos humanos (10 late, 5 move, 5 reply) e medi
 - Smoke atualizou `sim_shots/REPORT.md`; verificação de processos não encontrou simulador, Vite ou backend restantes.
 - Tentativa que não avançou: sem 20 falas humanas reais não há métrica válida de reconhecimento nem p50/p95. Nenhuma amostra sintética foi usada. Sem mudança de código ou alteração de score nesta sessão.
 - Próximo passo concreto: Davi executar 10 comandos late, 5 move e 5 reply, registrar intenção esperada/confirmada e latência até CONFIRM.
+
+## Sessão 24/11/2026 — correção de contexto do reply por voz
+
+- D3/read & write: corrigi a perda do e-mail selecionado ao iniciar voz na tela MAIL. O modo LISTENING substituía o cartão antes de `endVoice` identificar a mensagem, deixando `mailId` vazio e impedindo o parser de aceitar comandos `reply:`. Agora o ID é capturado no início da gravação e descartado ao terminar ou falhar.
+- Validação: backend 14/14; build OK; smoke PASSOU 11/11; pack gerou `app/out.ehpk` (37.152 bytes); npm audit 0 vulnerabilidades; `git diff --check` limpo. Smoke/REPORT atualizado e processos lançados encerrados.
+- A bateria do simulador não envia frames de áudio, portanto a correção de contexto não mede reconhecimento. Sem 20 falas humanas, acurácia e p50/p95 seguem sem valor.
+- Próximo passo concreto: Davi executar 10 comandos late, 5 move e 5 reply por voz e registrar intenção esperada/confirmada e latência até CONFIRM.
