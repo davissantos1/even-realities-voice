@@ -131,3 +131,11 @@ PROXIMO_PASSO: Davi gravar 20 comandos humanos (10 late, 5 move, 5 reply) e medi
 - Validação após alteração: backend 12/12; `cd app && npm run build` OK; `cd app && npm run smoke` PASSOU 11/11, sem erros.
 - Limitação: nenhuma fala humana foi coletada nesta sessão; não há taxa de acerto nem p50/p95 reais.
 - Próximo passo concreto: Davi rodar 20 falas humanas (10 late, 5 move, 5 reply), anotar intenção esperada e resumir os logs de tentativa; corrigir erros observados.
+
+
+## Sessão 24/11/2026 — telemetria até CONFIRM
+
+- Ajustei a instrumentação D3 para distinguir `releaseToResultMs` (resposta STT recebida) de `releaseToConfirmMs` (tela CONFIRM exibida). A latência do modelo segue registrada separadamente como `inferenceMs`; nenhum áudio/transcrição é persistido.
+- Validação: `node --test server/test/*.test.mjs` — 12/12; `cd app && npm run build` — OK; `cd app && npm run smoke` — PASSOU 11/11; `git diff --check` — limpo.
+- Isso melhora a coleta futura, mas não é uma amostra de fala. Precisão e p50/p95 continuam sem valor porque ainda faltam 20 comandos humanos.
+- Próximo passo concreto: registrar 10 late, 5 move e 5 reply reais no simulador; comparar intenção esperada/confirmada e calcular acerto e latências.
