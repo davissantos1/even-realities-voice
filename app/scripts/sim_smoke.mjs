@@ -37,9 +37,16 @@ async function waitLog(marker, ms = 30000) {
 }
 async function shot(name) {
   const buf = Buffer.from(await (await fetch(`${BASE}/api/screenshot/glasses`)).arrayBuffer())
-  writeFileSync(join(shots, `${name}.png`), buf)
   const png = PNG.sync.read(buf)
-  let lit = 0; for (let i = 3; i < png.data.length; i += 4) if (png.data[i] > 0) lit++
+  // The simulator encodes the monochrome framebuffer in alpha over green RGB.
+  // Convert alpha to visible grayscale so screenshots can be inspected/shared.
+  let lit = 0
+  for (let i = 0; i < png.data.length; i += 4) {
+    const value = png.data[i + 3]
+    if (value > 0) lit++
+    png.data[i] = value; png.data[i + 1] = value; png.data[i + 2] = value; png.data[i + 3] = 255
+  }
+  writeFileSync(join(shots, `${name}.png`), PNG.sync.write(png))
   return lit
 }
 async function input(action) {
@@ -90,7 +97,7 @@ try {
   const ok = steps.slice(0, -1).every(s => s.lit > 100) && last.lit !== prev.lit && errors.length === 0
   const md = [
     `# Smoke no simulador - ${new Date().toISOString()}`, '',
-    `Resultado: ${ok ? 'PASSOU' : 'FALHOU'} (telas acesas >100 px, a última muda após o duplo toque na raiz, sem erro no console)`, '',
+    `Resultado: ${ok ? 'PASSOU' : 'FALHOU'} (pixels alpha do framebuffer >100 px, a última muda após o duplo toque na raiz, sem erro no console; PNGs convertidos para escala de cinza)`, '',
     '| passo | input | pixels acesos | esperado |', '|---|---|---|---|',
     ...steps.map(s => `| ${s.name} | ${s.action} | ${s.lit} | ${s.expect} |`), '',
     `Erros no console: ${errors.length}`, ...errors.slice(0, 10).map(e => `- ${String(e.message).slice(0, 200)}`), '',

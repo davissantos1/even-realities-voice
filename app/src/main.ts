@@ -89,10 +89,11 @@ async function show(s: Screen) {
 
 function homeScreen(): Screen {
   const n = st.next
+  const place = n?.joinUrl ? n.location.replace(/\s*\/\s*meet$/i, '') : n?.location
   const card = stateError
     ? `CONNECTION ISSUE\n${clip(stateError, 72)}\nTap Refresh to try again.`
     : n
-      ? `${n.inMin <= 0 ? 'MEETING STARTED' : `NEXT in ${n.inMin} min`}  ${n.time}\n${clip(n.title, 34)}\n${clip(n.people.join(', '), 34)} / ${clip(n.location, 16)}\n${n.joinUrl ? `Join: ${clip(n.joinUrl, 38)}\n` : ''}> ${clip(n.brief, 70)}\nHold to speak`
+      ? `${n.inMin <= 0 ? 'MEETING STARTED' : `NEXT in ${n.inMin} min`}  ${n.time}\n${clip(n.title, 34)}\n${clip(n.people.join(', '), 24)} / ${clip(place || '', 12)}\n${n.joinUrl ? `Join: ${clip(n.joinUrl, 38)}\n` : ''}> ${clip(n.brief, 70)}\nHold to speak`
       : 'No upcoming meetings.\nInbox is ready below.'
   const items: Item[] = []
   if (n && !stateError) {

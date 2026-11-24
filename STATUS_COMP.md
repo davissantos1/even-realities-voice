@@ -1,5 +1,5 @@
-MELHOR_SCORE: backend 12/12 + build OK + smoke PASSOU 11/11; resposta por voz visível no CONFIRM (até 65 caracteres); clone limpo 29,1 s; audit 0 vulnerabilidades
-PROXIMO_PASSO: coletar 20 comandos falados reais no simulador e medir acerto e latência para concluir D3
+MELHOR_SCORE: smoke PASSOU 11/11 + backend 12/12 + build OK; capturas 576x288 legíveis
+PROXIMO_PASSO: obter 20 comandos falados humanos no simulador e medir acerto e latência p50/p95 para fechar D3
 
 # STATUS — NextUp (Even Realities Heads Up)
 - D1 concluído parcialmente: provider Google com leitura Calendar/Gmail, OAuth `/pair` e código temporário de seis dígitos exibido no app e validado no navegador; status de vínculo consultável pelo app. Token segue apenas no backend em `var/` com modo 0600.
@@ -84,3 +84,11 @@ PROXIMO_PASSO: coletar 20 comandos falados reais no simulador e medir acerto e l
 - Primeira tentativa falhou antes da instalação porque o cache padrão do npm estava somente leitura; repetida com cache local em `.tmp/`, sem alterar o código.
 - Limpeza do smoke encerrou simulador, Vite e servidor. A auditoria executada é a do `npm ci` (0 vulnerabilidades), não uma nova medição de voz.
 - D3 permanece sem métrica de acerto/latência: não há 20 comandos falados humanos disponíveis. Próximo passo continua coletar essas falas no simulador e medir a intenção e latência.
+
+## Sessão 24/11/2026 — revisão visual e captura do simulador
+
+- Corrigido `app/scripts/sim_smoke.mjs`: `/api/screenshot/glasses` codifica a intensidade monocromática no canal alpha sobre RGB verde; o script agora transforma alpha em escala de cinza antes de salvar. As capturas anteriores pareciam chapadas e não podiam ser inspecionadas visualmente.
+- Revisei as imagens home e confirmação em 576×288; a linha de local escondia “Meet” apesar de haver link de conferência logo abaixo. A tela agora remove o sufixo redundante `/ Meet` quando existe link e reduz o limite visual de nomes/local; screenshot mostra `Lina, Omar, Priya / Room 4B` completo.
+- Validação repetida após as mudanças: `cd app && npm run build` — OK; `cd app && npm run smoke` — PASSOU 11/11; `node --test server/test/*.test.mjs` — 12/12; console sem erros. PNGs têm escala de cinza e resolução 576×288.
+- O smoke intermediário usando `/api/screenshot/webview` falhou: esse endpoint só mostra “NextUp is running” e não muda com as telas do display. Voltei ao endpoint documentado `/glasses` e converti sua máscara alpha corretamente. Nenhum processo do smoke ficou ativo.
+- D3 segue sem avaliação válida de STT: falta gravar 20 falas humanas e medir a taxa de intenção/latência. Próximo passo: bateria de voz real com 10 comandos late, 5 move e 5 reply.
