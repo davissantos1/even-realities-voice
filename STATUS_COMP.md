@@ -123,3 +123,11 @@ PROXIMO_PASSO: Davi gravar 20 comandos humanos (10 late, 5 move, 5 reply) e medi
 - Validação: `node --test server/test/*.test.mjs` — 12/12; `cd app && npm run build` — OK; `cd app && npm run smoke` — PASSOU 11/11; `git diff --check` — limpo.
 - Smoke não simula frames de áudio, então a alteração fecha compatibilidade segundo o contrato do SDK, mas não é medição de STT nem de fala real. Sem falas humanas, D3 continua sem taxa de acerto/latência.
 - Próximo passo concreto: Davi gravar 20 comandos humanos (10 late, 5 move, 5 reply) no simulador e calcular acerto e latência p50/p95.
+
+
+## Sessão 24/11/2026 — instrumentação completa de tentativas de voz
+
+- D3: ajustado o log de telemetria local para registrar toda resposta do STT, inclusive intenção rejeitada, com latência release→resultado, inferência, idioma, aceitação e tipo de intenção. Não registra áudio nem texto transcrito; evita medir acurácia só com falas aceitas.
+- Validação após alteração: backend 12/12; `cd app && npm run build` OK; `cd app && npm run smoke` PASSOU 11/11, sem erros.
+- Limitação: nenhuma fala humana foi coletada nesta sessão; não há taxa de acerto nem p50/p95 reais.
+- Próximo passo concreto: Davi rodar 20 falas humanas (10 late, 5 move, 5 reply), anotar intenção esperada e resumir os logs de tentativa; corrigir erros observados.

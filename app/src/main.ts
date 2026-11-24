@@ -230,6 +230,15 @@ async function endVoice() {
       pcm: bytesToBase64(chunks), sampleRate: 16000, format: 's16le',
       eventId: st.next?.id, eventTime: st.next?.time, mailId,
     })
+    // Record every completed human attempt, including unrecognized commands,
+    // without retaining audio or transcript content for the D3 accuracy review.
+    console.log('[nextup] voice attempt', {
+      releaseToResultMs: Math.round(performance.now() - releasedAt),
+      inferenceMs: response.inferenceMs,
+      language: response.language,
+      accepted: Boolean(response.intent),
+      intentType: response.intent?.type ?? null,
+    })
     if (!response.intent) {
       await show({ card: `HEARD\n${clip(response.text || 'No speech detected.', 70)}\nTry: "late 5" or "move to 3pm"`, items: [{ label: 'Back', run: () => show(homeScreen()) }], back: () => show(homeScreen()) })
       return
@@ -238,7 +247,6 @@ async function endVoice() {
     if (intent.type === 'late') await confirm(`Voice heard: "${clip(response.text, 38)}"\nTell ${st.next?.people.length || 0} people you are ${intent.minutes} min late?`, intent)
     else if (intent.type === 'move') await confirm(`Voice heard: "${clip(response.text, 38)}"\nMove meeting to ${intent.targetTime}?`, intent)
     else if (intent.type === 'reply') await confirm(`Voice heard: "${clip(response.text, 38)}"\nReply to ${st.inbox[mailIdx]?.from.split(' ')[0]}:\n"${intent.text}"`, intent)
-    console.log('[nextup] voice confirm timing', { releaseToConfirmMs: Math.round(performance.now() - releasedAt), inferenceMs: response.inferenceMs, language: response.language, accepted: true })
   } catch (e) {
     await show({ card: `VOICE FAILED\n${clip(String(e), 70)}\nTap an action instead.`, items: [{ label: 'Back', run: () => show(homeScreen()) }], back: () => show(homeScreen()) })
   }
