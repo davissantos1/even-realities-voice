@@ -1,5 +1,13 @@
-MELHOR_SCORE: smoke PASSOU 11/11; backend 16/16, build OK, pack 37.190 bytes; audit 0 vulnerabilidades; Gmail MIME UTF-8 validado; OAuth Google não exercitado; voz sem métrica humana
-PROXIMO_PASSO: Davi gravar 20 falas humanas (10 late, 5 move, 5 reply) e medir acerto e latência p50/p95 até CONFIRM
+MELHOR_SCORE: smoke PASSOU 11/11; backend 16/16, build e pack OK (37.190 bytes), audit moderado 0 vulnerabilidades; voz sem métrica humana
+PROXIMO_PASSO: Davi medir 20 falas humanas (10 late, 5 move, 5 reply) e registrar acerto e p50/p95 até CONFIRM
+
+## Sessão 24/11/2026 18:44 BRT — validação adicional Forja
+
+- D1–D5 já constavam concluídos. Revisão adicional dos fluxos de voz, confirmação e ações não encontrou defeito novo com evidência suficiente para alteração.
+- Backend mockado: 16/16; build OK; smoke PASSOU 11/11; `npm run pack`: `out.ehpk` 37.190 bytes; `npm audit --audit-level=moderate`: 0 vulnerabilidades; `git diff --check`: limpo.
+- Smoke atualizou `sim_shots/REPORT.md`. Processos Vite, simulador e backend não ficaram ativos. Sem OAuth ou escrita Google real; voz segue sem teste humano e sem métrica de acurácia/latência.
+- Próximo passo concreto: medir 20 comandos humanos, registrar intenção esperada/confirmada e latência até CONFIRM; corrigir os erros observados.
+
 
 ## Sessão 24/11/2026 — codificação UTF-8 de mensagens Gmail
 
