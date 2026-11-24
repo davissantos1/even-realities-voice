@@ -1,4 +1,4 @@
-MELHOR_SCORE: testes backend 12/12 + build OK + smoke PASSOU 11/11; clone limpo npm ci/build/smoke em 29 s; npm audit 0 vulnerabilidades; sem métrica real de voz
+MELHOR_SCORE: backend 12/12 + build OK + smoke 11/11; clone limpo atualizado npm ci/build/smoke em 29,1 s; audit 0 vulnerabilidades; voz sem métrica humana
 PROXIMO_PASSO: coletar 20 comandos falados reais no simulador e medir acerto e latência para concluir D3
 
 # STATUS — NextUp (Even Realities Heads Up)
@@ -69,3 +69,11 @@ PROXIMO_PASSO: coletar 20 comandos falados reais no simulador e medir acerto e l
 - Validação: `node --test server/test/*.test.mjs` — 12/12; `cd app && npm run build` — OK; `cd app && npm run smoke` — PASSOU 11/11.
 - Isso verifica o parser com texto, não reconhecimento de fala. Precisão e latência da voz continuam sem medição válida; não há 20 amostras humanas disponíveis. Nenhuma regressão observada.
 - Próximo passo: registrar 20 comandos falados reais no simulador e medir acerto e latência.
+
+## Sessão 24/11/2026 — QA atualizado em clone limpo
+
+- Refeito clone limpo a partir do checkout atualizado após a elevação para Vite 8.3.8. `npm ci`, `npm run build` e `npm run smoke` passaram; audit do npm encontrou 0 vulnerabilidades.
+- Tempo medido para a sequência completa: 29,073 s. O smoke passou 11/11, sem erros de console, incluindo late e reply; screenshots e REPORT foram gerados no clone de QA.
+- Primeira tentativa falhou antes da instalação porque o cache padrão do npm estava somente leitura; repetida com cache local em `.tmp/`, sem alterar o código.
+- Limpeza do smoke encerrou simulador, Vite e servidor. A auditoria executada é a do `npm ci` (0 vulnerabilidades), não uma nova medição de voz.
+- D3 permanece sem métrica de acerto/latência: não há 20 comandos falados humanos disponíveis. Próximo passo continua coletar essas falas no simulador e medir a intenção e latência.
