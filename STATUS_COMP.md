@@ -1,4 +1,4 @@
-MELHOR_SCORE: smoke PASSOU 11/11; backend 15/15, build OK; voz sem métrica humana
+MELHOR_SCORE: smoke PASSOU 11/11; backend 16/16, build OK; voz sem métrica humana
 PROXIMO_PASSO: Davi gravar 20 comandos humanos (10 late, 5 move, 5 reply) e medir acerto e latência p50/p95
 
 ## Sessão 24/11/2026 — preservação do fuso ao mover evento
@@ -237,3 +237,10 @@ PROXIMO_PASSO: Davi gravar 20 comandos humanos (10 late, 5 move, 5 reply) e medi
 - Validação: backend 14/14; build OK; smoke PASSOU 11/11; pack gerou `app/out.ehpk` (37.152 bytes); npm audit 0 vulnerabilidades; `git diff --check` limpo. Smoke/REPORT atualizado e processos lançados encerrados.
 - A bateria do simulador não envia frames de áudio, portanto a correção de contexto não mede reconhecimento. Sem 20 falas humanas, acurácia e p50/p95 seguem sem valor.
 - Próximo passo concreto: Davi executar 10 comandos late, 5 move e 5 reply por voz e registrar intenção esperada/confirmada e latência até CONFIRM.
+
+## Sessão 24/11/2026 — bloqueio de injeção MIME
+
+- Revisão de D2/segurança: `gmailRaw` agora rejeita CR/LF em destinatário, assunto e cabeçalhos de reply, evitando que dados externos injetem cabeçalhos MIME como Bcc; CR/LF no corpo segue permitido.
+- Teste novo cobre valores maliciosos e corpo multilinha. Backend 16/16; `cd app && npm run build` OK; `cd app && OMP_NUM_THREADS=4 npm run smoke` PASSOU 11/11; `git diff --check` limpo.
+- Smoke atualizou `sim_shots/REPORT.md`; nenhuma amostra de voz humana foi coletada, então acurácia e p50/p95 seguem sem valor.
+- Próximo passo concreto: Davi executar 10 comandos late, 5 move e 5 reply e registrar intenção esperada/confirmada e latências até CONFIRM.

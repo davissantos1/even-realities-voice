@@ -175,6 +175,11 @@ function record(action) {
 }
 
 export function gmailRaw({ to, subject, text, threadId, inReplyTo, references }) {
+  // Header values may originate in calendar events or received mail. Reject
+  // line breaks so external data cannot add MIME headers such as Bcc.
+  for (const [name, value] of Object.entries({ to, subject, inReplyTo, references })) {
+    if (value != null && /[\r\n]/.test(String(value))) throw new Error(`Invalid email ${name} header`)
+  }
   const headers = [`To: ${to}`, `Subject: ${subject}`]
   if (inReplyTo) headers.push(`In-Reply-To: ${inReplyTo}`)
   if (references) headers.push(`References: ${references}`)

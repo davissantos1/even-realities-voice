@@ -73,6 +73,13 @@ test('reply action uses official Gmail thread send shape and same thread', async
   assert.equal(gmailRaw({ to: 'a@example.com', subject: 'Hi', text: 'Hello' }).threadId, undefined)
 })
 
+test('Gmail message headers reject CRLF injection from external event or mail data', () => {
+  assert.throws(() => gmailRaw({ to: 'a@example.com\r\nBcc: victim@example.com', subject: 'Hi', text: 'Hello' }), /Invalid email to header/)
+  assert.throws(() => gmailRaw({ to: 'a@example.com', subject: 'Hi\nBcc: victim@example.com', text: 'Hello' }), /Invalid email subject header/)
+  assert.throws(() => gmailRaw({ to: 'a@example.com', subject: 'Re: Hi', text: 'Hello', inReplyTo: '<id@example.com>\r\nBcc: victim@example.com' }), /Invalid email inReplyTo header/)
+  assert.match(Buffer.from(gmailRaw({ to: 'a@example.com', subject: 'Hi', text: 'line one\r\nline two' }).raw, 'base64url').toString(), /line one\r\nline two/)
+})
+
 test('delay email targets event attendees; move patches times with sendUpdates=all', async () => {
   const calls = []
   const mock = async (url, opts = {}) => {
