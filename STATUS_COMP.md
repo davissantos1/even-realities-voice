@@ -1,5 +1,13 @@
-MELHOR_SCORE: QA local 22/22 testes + build OK + smoke oficial 11/11 + make security sem achados (25/11/2026 17:10 BRT); métricas humanas/externas não medidas
-PROXIMO_PASSO: Davi fornecer endpoint HTTPS de teste e registrar 20 falas humanas (10 late, 5 move, 5 reply) com intenção e latência até CONFIRM; gravar Undo ao vivo para o vídeo
+MELHOR_SCORE: QA local 22/22 testes + build OK + smoke oficial 11/11 + make security sem achados (25/11/2026 17:43 BRT); métricas humanas/externas não medidas
+PROXIMO_PASSO: Davi fornecer endpoint HTTPS e registrar 20 falas humanas (10 late, 5 move, 5 reply) com intenção e latência até CONFIRM; gravar Undo ao vivo para o vídeo
+
+## Sessão 25/11/2026 17:43 BRT — revalidação de fechamento
+
+- ALT_FEITO: D1–D5 continuam implementados conforme PLANO.md; sem alteração funcional nesta rodada. Segui `plano-forja_EvenRealities.md`; o arquivo `validacao/EvenRealities.md` solicitado não existe, então registrei no histórico `validacao/DoraHacks_EvenRealities.md`.
+- Evidência: `OMP_NUM_THREADS=4 TMPDIR="$PWD/.tmp" python3 scripts/gate_check.py --full` — 0 falhas/1 aviso (retrospectiva ausente); `node --test app/test/*.test.mjs server/test/*.test.mjs` — 22/22; `npm run build` — OK; `npm run smoke` — PASSOU 11/11, 0 erros no console; `make security` — gitleaks sem achados em 85 commits, `npm audit` 0 vulnerabilidades, Semgrep sem achados; `git diff --check` — limpo. Smoke registrado em `sim_shots/REPORT.md` às 20:42:49 UTC (17:42:49 BRT).
+- Não há áudio no checkout, endpoint HTTPS, conta Google de teste ou G2 físico disponíveis. Portanto, sem acurácia/latência humana, OAuth/escrita real ou evidência adicional de execução em hardware; não inferi score externo. Nenhuma conta, inscrição, login, envio ou submissão ocorreu. Verificação final não encontrou processo da aplicação ativo.
+- Próximo passo concreto: Davi fornecer endpoint HTTPS e registrar intenção esperada/confirmada e latência até CONFIRM nas 20 falas; gravar ao vivo a cena Undo.
+
 
 ## Sessão 25/11/2026 15:31 BRT — retomada e revalidação local
 
