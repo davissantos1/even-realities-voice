@@ -1,5 +1,12 @@
-MELHOR_SCORE: QA local 22/22 testes + build OK + smoke oficial 11/11 (25/11/2026 08:48 BRT); métrica humana/externa não medida
+MELHOR_SCORE: QA local 22/22 testes + build OK + smoke oficial 11/11 (25/11/2026 09:20 BRT); métrica humana/externa não medida
 PROXIMO_PASSO: Davi fornecer endpoint HTTPS de teste e registrar 20 falas humanas (10 late, 5 move, 5 reply) com intenção e latência até CONFIRM
+
+## Sessão 25/11/2026 09:20 BRT — QA local D1–D5
+
+- ALT_FEITO: D1–D5 seguem implementados; revisão desta rodada não encontrou melhoria local nova que pudesse ser convertida em métrica real da rubrica sem endpoint, conta de teste, G2 ou falas humanas.
+- Evidência: `OMP_NUM_THREADS=4 node --test app/test/*.test.mjs server/test/*.test.mjs` — 22/22; `cd app && OMP_NUM_THREADS=4 npm run build` — OK; `cd app && OMP_NUM_THREADS=4 npm run smoke` — PASSOU 11/11, console sem erros; `OMP_NUM_THREADS=4 make security` — gitleaks sem achados em 70 commits, `npm audit` 0 vulnerabilidades e Semgrep sem achados; `OMP_NUM_THREADS=4 python3 scripts/gate_check.py --full` — 0 falhas/1 aviso (retrospectiva ausente); `git diff --check` — limpo.
+- O smoke atualizou `sim_shots/REPORT.md`; nenhum processo Vite/simulador/backend permaneceu ativo. Mocks/build/smoke não medem OAuth ou escrita Google reais, acurácia/latência STT humana ou comportamento no G2; não atribuí score externo/humano. Nenhuma inscrição, login, envio ou submissão ocorreu.
+- Próximo passo concreto: Davi fornecer endpoint HTTPS de teste e registrar 20 falas (10 late, 5 move, 5 reply), anotando intenção esperada/confirmada e latência até CONFIRM.
 
 ## Sessao 25/11/2026 07:42 BRT — entrega D4 e revalidacao
 
