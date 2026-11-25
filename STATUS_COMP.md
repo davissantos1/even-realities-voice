@@ -1,4 +1,4 @@
-MELHOR_SCORE: QA local 22/22 testes + build OK + smoke oficial 11/11 + segurança N3 sem falhas (25/11/2026 09:55 BRT); métrica humana/externa não medida
+MELHOR_SCORE: QA local 22/22 testes + build OK + smoke oficial 11/11 + segurança N3 sem falhas (25/11/2026 10:29 BRT); métrica humana/externa não medida
 PROXIMO_PASSO: Davi fornecer endpoint HTTPS de teste e registrar 20 falas humanas (10 late, 5 move, 5 reply) com intenção e latência até CONFIRM
 
 ## Sessão 25/11/2026 09:20 BRT — QA local D1–D5
@@ -555,3 +555,10 @@ PROXIMO_PASSO: Davi fornecer endpoint HTTPS de teste e registrar 20 falas humana
 - Evidência: `OMP_NUM_THREADS=4 node --test app/test/*.test.mjs server/test/*.test.mjs` — 22/22; `cd app && OMP_NUM_THREADS=4 npm run build` — OK; `cd app && OMP_NUM_THREADS=4 npm run smoke` — PASSOU 11/11; `OMP_NUM_THREADS=4 make security` — gitleaks sem achados em 71 commits, `npm audit` 0 vulnerabilidades e Semgrep sem achados; `OMP_NUM_THREADS=4 python3 scripts/gate_check.py --full` — 0 falhas/1 aviso (retrospectiva ausente); `git diff --check` — limpo.
 - Smoke atualizou `app/sim_shots/REPORT.md`; verificação não encontrou processo da aplicação ativo (apenas o próprio comando de inspeção). Testes com mocks, build e smoke não medem OAuth/escrita Google real, STT humano ou hardware G2; não atribuí score externo. Nenhuma inscrição, login, envio ou submissão ocorreu.
 - Próximo passo concreto: Davi fornecer endpoint HTTPS e registrar 20 falas (10 late, 5 move, 5 reply), com intenção esperada/confirmada e latência até CONFIRM.
+
+## Sessão 25/11/2026 10:29 BRT — revisão visual e QA local
+
+- Segui o plano Forja disponível (`plano-forja_EvenRealities.md`) e a ordem D1–D5; todos os itens implementáveis seguem concluídos. Inspecionei as capturas home e CONFIRM em 576×288; ações e mensagem de confirmação estão visíveis, sem erro reproduzível novo.
+- Evidência desta rodada: `OMP_NUM_THREADS=4 node --test app/test/*.test.mjs server/test/*.test.mjs` — 22/22; `cd app && OMP_NUM_THREADS=4 npm run build` — OK; `cd app && OMP_NUM_THREADS=4 npm run smoke` — PASSOU 11/11, 0 erros de console; `OMP_NUM_THREADS=4 make security` — gitleaks sem achados em 72 commits, `npm audit` 0 vulnerabilidades, Semgrep sem achados; `OMP_NUM_THREADS=4 python3 scripts/gate_check.py --full` — 0 falhas/1 aviso (retrospectiva ausente).
+- O smoke atualizou `sim_shots/REPORT.md`. Estes resultados medem QA local, não OAuth/escrita Google reais, acurácia/latência de voz em falas humanas, nem comportamento no G2. Nenhuma métrica externa foi inferida; nenhuma conta, inscrição, login, envio ou submissão ocorreu.
+- Próximo passo concreto: Davi fornecer endpoint HTTPS e registrar as 20 falas (10 late, 5 move, 5 reply), com intenção esperada/confirmada e latência até CONFIRM.
