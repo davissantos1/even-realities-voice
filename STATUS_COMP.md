@@ -1,5 +1,5 @@
-MELHOR_SCORE: smoke PASSOU 11/11; backend 19/19; Make test/lint/audit OK; pack 37.305 bytes; voz sem métrica humana
-PROXIMO_PASSO: Davi medir 20 falas humanas e decidir/provisionar backend HTTPS para substituir o endpoint fictício do pacote
+MELHOR_SCORE: smoke 11/11; backend 19/19; empacotamento configurável verificado (host de exemplo, não produção); voz sem métrica humana
+PROXIMO_PASSO: Davi fornecer endpoint HTTPS real e medir 20 falas humanas para validar G2 e STT
 
 ## Sessão 24/11/2026 21:26 BRT — gate e execução reproduzível
 
@@ -361,3 +361,10 @@ PROXIMO_PASSO: Davi medir 20 falas humanas e decidir/provisionar backend HTTPS p
 - O smoke atualizou `sim_shots/REPORT.md`; a verificação final não deixou Vite, simulador ou backend ativos. Nenhuma submissão, login ou escrita externa ocorreu.
 - Sem nova métrica humana de voz: seguem pendentes 20 falas (10 late, 5 move, 5 reply), necessárias para acurácia e p50/p95. Mocks/smoke não contam como amostra de STT.
 - Próximo passo concreto: Davi executar a bateria de 20 falas no simulador e registrar intenção esperada/confirmada e latência até CONFIRM; corrigir os erros observados.
+
+## Sessão 24/11/2026 21:33 BRT — whitelist de pacote configurável
+
+- REV-02: `npm run pack` agora exige `NEXTUP_API_URL` HTTPS sem caminho e usa o mesmo origin no bundle (`VITE_API_BASE`) e na whitelist do manifesto gerado; recusa host/path inválido e remove manifesto temporário. `app.json` fonte permanece template de demo.
+- TDD: o teste de binding falhou antes da implementação; depois `node --test app/test/package-config.test.mjs` passou 2/2. Pacote gerado com `NEXTUP_API_URL=https://nextup.example.com` (37.319 bytes), apenas para validar a injeção; host reservado não comprova serviço real.
+- Validação: backend 19/19; build/pack OK; smoke 11/11; `npm audit --audit-level=moderate` 0 vulnerabilidades; `git diff --check` limpo. Não restaram serviços/simulador.
+- `ALT_FEITO: D4 — empacotamento parametrizado pela URL de backend (infra real ainda pendente).` Sem métrica nova de STT ou mudança em OAuth real. Próximo passo: Davi provisionar/fornecer endpoint e executar bateria de 20 falas humanas.

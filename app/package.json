@@ -7,7 +7,7 @@
     "dev": "vite",
     "build": "tsc --noEmit && vite build",
     "preview": "vite preview",
-    "pack": "npm run build && evenhub pack app.json dist",
+    "pack": "node scripts/pack.mjs",
     "simulate": "evenhub-simulator http://localhost:5173",
     "server": "node ../server/index.mjs",
     "smoke": "node scripts/sim_smoke.mjs"

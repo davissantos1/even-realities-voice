@@ -39,10 +39,10 @@ Speech recognition uses the local faster-whisper worker. The backend reads its m
 ## Package
 
 ```bash
-npm run pack
+NEXTUP_API_URL=https://your-backend.example.com npm run pack
 ```
 
-This builds the web app and asks Even Hub CLI to create the `.ehpk` package. The backend must be deployed separately and its HTTPS address added to the `network` whitelist in `app.json` before distributing the package.
+Set `NEXTUP_API_URL` to the deployed HTTPS origin (no path). Packaging uses that same origin for the app API base and the generated `network` whitelist, then removes the generated manifest. The checked-in `app.json` remains a simulator/demo template; no production endpoint is configured in this repository.
 
 ## What existed before November 23, 2026
 
