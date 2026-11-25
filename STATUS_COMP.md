@@ -1,4 +1,4 @@
-MELHOR_SCORE: QA local 22/22 testes + build OK + smoke oficial 11/11 + segurança sem achados (25/11/2026 18:50 BRT); métricas humanas/externas não medidas
+MELHOR_SCORE: QA local 22/22 testes + build OK + smoke oficial 11/11 + segurança sem achados (25/11/2026 19:24 BRT); métricas humanas/externas não medidas
 PROXIMO_PASSO: Davi fornecer endpoint HTTPS e registrar 20 falas humanas (10 late, 5 move, 5 reply) com intenção e latência até CONFIRM; gravar Undo ao vivo para o vídeo
 
 ## Sessão 25/11/2026 18:15 BRT — revalidação e status de D3
@@ -670,3 +670,10 @@ PROXIMO_PASSO: Davi fornecer endpoint HTTPS e registrar 20 falas humanas (10 lat
 - Evidência: `OMP_NUM_THREADS=4 TMPDIR="$PWD/.tmp" python3 scripts/gate_check.py --full` — 0 falhas/1 aviso (retrospectiva ausente); `OMP_NUM_THREADS=4 TMPDIR="$PWD/.tmp" node --test app/test/*.test.mjs server/test/*.test.mjs` — 22/22; `cd app && OMP_NUM_THREADS=4 TMPDIR="../.tmp" npm run build` — OK; `cd app && OMP_NUM_THREADS=4 TMPDIR="../.tmp" npm run smoke` — PASSOU 11/11, 0 erros no console (`sim_shots/REPORT.md`, 2026-11-25T21:50:41.001Z); `OMP_NUM_THREADS=4 TMPDIR="$PWD/.tmp" make security` — gitleaks sem achados em 87 commits, `npm audit` 0 vulnerabilidades, Semgrep sem achados; `git diff --check` — limpo.
 - O smoke confirmou os fluxos demo de late/reply/saída, mas não mediu escrita Google real nem uso no G2. Não há amostras humanas de áudio; não atribuí acurácia ou latência à voz com dados sintéticos. OAuth/escrita real, 20 falas humanas e G2 seguem sem validação; nenhuma inscrição, login, envio ou submissão ocorreu.
 - Próximo passo concreto: Davi fornecer endpoint HTTPS e executar 20 falas (10 late, 5 move, 5 reply), anotando intenção esperada/confirmada e latência até CONFIRM; gravar a cena Undo ao vivo.
+
+## Sessão 25/11/2026 19:24 BRT — revalidação D1–D5 e segurança
+
+- ALT_FEITO: D1–D5 seguem implementados conforme `PLANO.md`; nenhuma mudança funcional foi justificada sem endpoint/conta de teste, fala humana ou G2.
+- Evidência em 25/11/2026: gate N3 `python3 scripts/gate_check.py --full` — 0 falhas/1 aviso (retrospectiva ausente); testes app+backend — 22/22; build — OK; smoke oficial — PASSOU 11/11, 0 erros de console (`sim_shots/REPORT.md`, 2026-11-25T22:24:47.645Z); `make security` — gitleaks sem achados em 88 commits, `npm audit` 0 vulnerabilidades e Semgrep sem achados; `git diff --check` — limpo.
+- Tentativa sem avanço de métrica: o fluxo demo exercitado pelo smoke não comprova OAuth/escrita Google real, STT humano, latência de confirmação ou hardware. Sem endpoint e 20 falas humanas, não atribuí ganho na rubrica. Nenhuma conta, inscrição, login, envio ou submissão ocorreu.
+- Próximo passo: Davi fornecer endpoint HTTPS e registrar intenção esperada/confirmada e latência até CONFIRM nas 20 falas; gravar Undo ao vivo.
