@@ -1,5 +1,12 @@
-MELHOR_SCORE: QA local 22/22 testes + build OK + smoke oficial 11/11 + make security sem achados (25/11/2026 14:57 BRT); métricas humanas/externas não medidas
+MELHOR_SCORE: QA local 22/22 testes + build OK + smoke oficial 11/11 + make security sem achados (25/11/2026 15:31 BRT); métricas humanas/externas não medidas
 PROXIMO_PASSO: Davi fornecer endpoint HTTPS de teste e registrar 20 falas humanas (10 late, 5 move, 5 reply) com intenção e latência até CONFIRM
+
+## Sessão 25/11/2026 15:31 BRT — retomada e revalidação local
+
+- ALT_FEITO: D1–D5 seguem implementados conforme PLANO.md; inspeção direcionada não encontrou mudança local que gere evidência adicional da rubrica sem endpoint, amostras humanas ou G2. Não há áudio de fala disponível no repositório.
+- Evidência: `OMP_NUM_THREADS=4 TMPDIR="$PWD/.tmp" python3 scripts/gate_check.py --full` — 0 falhas/1 aviso (retrospectiva ausente); testes app+backend — 22/22; build — OK; smoke oficial — PASSOU 11/11, console com 0 erros; `make security` — gitleaks sem achados em 81 commits, `npm audit` 0 vulnerabilidades e Semgrep sem achados; `git diff --check` — limpo.
+- O smoke atualizou `sim_shots/REPORT.md` com hora UTC 18:31:19 (15:31 BRT). A busca de processos não indicou aplicação ativa (o `pgrep` encontrou apenas o comando de inspeção). Nenhuma mudança funcional nesta rodada; OAuth/escritas Google reais, STT em 20 falas humanas e G2 físico seguem sem medição; não inferi score externo/humano. Nenhuma conta, inscrição, login, envio ou submissão ocorreu.
+- Próximo passo: Davi fornecer endpoint HTTPS de teste e registrar intenção esperada/confirmada e latência até CONFIRM nas 20 falas; gravar ao vivo a cena Undo para o vídeo.
 
 ## Sessão 25/11/2026 14:23 BRT — revalidação local D1–D5
 
