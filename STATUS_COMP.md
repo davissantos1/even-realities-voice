@@ -1,5 +1,12 @@
-MELHOR_SCORE: QA local 22/22 testes + build OK + smoke oficial 11/11 + segurança N3 sem falhas (25/11/2026 12:09 BRT); métrica humana/externa não medida
+MELHOR_SCORE: QA local 22/22 testes + build OK + smoke oficial 11/11 + segurança sem achados (25/11/2026 12:42 BRT); métrica humana/externa não medida
 PROXIMO_PASSO: Davi fornecer endpoint HTTPS de teste e registrar 20 falas humanas (10 late, 5 move, 5 reply) com intenção e latência até CONFIRM
+
+## Sessão 25/11/2026 12:42 BRT — revalidação local
+
+- Segui o plano Forja (`plano-forja_EvenRealities.md`) e PLANO.md; D1–D5 continuam implementados. A inspeção das capturas home/CONFIRM em 576×288 não revelou defeito visual reproduzível novo; não fiz mudança de comportamento.
+- Evidência: suíte app+backend 22/22; `npm run build` OK; smoke no simulador oficial PASSOU 11/11, 0 erros de console; `make security` sem achados (gitleaks em 76 commits, `npm audit` 0 vulnerabilidades, Semgrep sem achados); gate N3 0 falhas/1 aviso (retrospectiva ausente); `git diff --check` limpo.
+- O smoke atualizou `sim_shots/REPORT.md`; nenhum processo do app/simulador/backend ficou ativo. Isso mede regressão local, não OAuth/escritas Google reais, STT com 20 falas humanas ou hardware G2; não inferi score do júri nem métrica humana. Nenhuma conta, inscrição, login, envio ou submissão ocorreu.
+- Próximo passo: Davi fornecer endpoint HTTPS e registrar 20 falas (10 late, 5 move, 5 reply), anotando intenção esperada/confirmada e latência até CONFIRM.
 
 ## Sessão 25/11/2026 11:36 BRT — revisão do roteiro e QA
 
