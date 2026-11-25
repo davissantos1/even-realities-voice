@@ -1,4 +1,4 @@
-MELHOR_SCORE: QA local 22/22 testes + build OK + smoke oficial 11/11 + segurança sem achados (25/11/2026 12:42 BRT); métrica humana/externa não medida
+MELHOR_SCORE: QA local 22/22 testes + build OK + smoke oficial 11/11 + make security sem achados (25/11/2026 13:16 BRT); métricas humanas/externas não medidas
 PROXIMO_PASSO: Davi fornecer endpoint HTTPS de teste e registrar 20 falas humanas (10 late, 5 move, 5 reply) com intenção e latência até CONFIRM
 
 ## Sessão 25/11/2026 12:42 BRT — revalidação local
@@ -591,3 +591,10 @@ PROXIMO_PASSO: Davi fornecer endpoint HTTPS de teste e registrar 20 falas humana
 - Evidência: `OMP_NUM_THREADS=4 TMPDIR="$PWD/.tmp" node --test app/test/*.test.mjs server/test/*.test.mjs` — 22/22; `cd app && OMP_NUM_THREADS=4 TMPDIR="../.tmp" npm run build` — OK; `cd app && OMP_NUM_THREADS=4 TMPDIR="../.tmp" npm run smoke` — PASSOU 11/11; `OMP_NUM_THREADS=4 TMPDIR="$PWD/.tmp" make security` — gitleaks sem achados em 75 commits, `npm audit` 0 vulnerabilidades e Semgrep sem achados; gate N3 — 0 falhas/1 aviso (retrospectiva ausente); `git diff --check` — limpo.
 - O smoke atualizou `app/sim_shots/REPORT.md`; a inspeção final encontrou apenas o próprio comando de checagem, sem processos da aplicação. OAuth/escritas Google reais, STT com 20 falas humanas, endpoint HTTPS e G2 físico continuam sem validação; nenhum score externo foi inferido. Nenhuma conta, inscrição, login, envio ou submissão ocorreu.
 - Próximo passo concreto: Davi fornecer endpoint HTTPS de teste e registrar 20 falas (10 late, 5 move, 5 reply), anotando intenção esperada/confirmada e latência até CONFIRM.
+
+## Sessão 25/11/2026 13:16 BRT — revalidação + revisão direcionada
+
+- D1–D5 continuam implementados. Revisei o estado e a alteração HEAD (somente `STATUS_COMP.md` e `sim_shots/REPORT.md`); nenhuma falha local nova sustentou mudança funcional. D3 continua sem avaliação humana/externa.
+- Evidência: `OMP_NUM_THREADS=4 TMPDIR="$PWD/.tmp" python3 scripts/gate_check.py --full` — 0 falhas/1 aviso (retrospectiva ausente); `OMP_NUM_THREADS=4 TMPDIR="$PWD/.tmp" node --test app/test/*.test.mjs server/test/*.test.mjs` — 22/22; `cd app && OMP_NUM_THREADS=4 TMPDIR="../.tmp" npm run build` — OK; `cd app && OMP_NUM_THREADS=4 TMPDIR="../.tmp" npm run smoke` — PASSOU 11/11; `OMP_NUM_THREADS=4 TMPDIR="$PWD/.tmp" make security` — gitleaks sem achados em 77 commits, `npm audit` 0 vulnerabilidades e Semgrep sem achados.
+- Smoke atualizou `app/sim_shots/REPORT.md`. A rodada de segurança focada no HEAD não identificou alteração de código funcional a testar; não foi uma auditoria completa. Não há endpoint HTTPS, conjunto de 20 falas humanas nem G2 para medir OAuth/escrita Google, acurácia/latência STT ou experiência no dispositivo; nenhum score humano/externo foi inferido. Nenhuma conta, inscrição, login, envio ou submissão ocorreu.
+- Próximo passo: Davi fornecer endpoint HTTPS de teste e registrar 20 falas (10 late, 5 move, 5 reply), com intenção esperada/confirmada e latência até CONFIRM.
