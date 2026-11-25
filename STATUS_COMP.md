@@ -1,6 +1,13 @@
 MELHOR_SCORE: testes app+backend 22/22; smoke PASSOU 11/11; make security PASSOU; gate N3 0 falhas/1 aviso; voz sem métrica humana
 PROXIMO_PASSO: Davi fornecer endpoint HTTPS e medir 20 falas humanas (10 late, 5 move, 5 reply) com intenção e latência até CONFIRM
 
+## Sessão 25/11/2026 01:36 BRT — revalidação D1–D5
+
+- ALT_FEITO: D1–D5 seguem implementados; sem novos dados externos ou amostras humanas para medir rubrica nesta sessão.
+- Evidência: `OMP_NUM_THREADS=4 node --test app/test/*.test.mjs server/test/*.test.mjs` — 22/22; `cd app && OMP_NUM_THREADS=4 npm run build` — OK; `cd app && OMP_NUM_THREADS=4 npm run smoke` — PASSOU 11/11, 0 erros de console; `OMP_NUM_THREADS=4 make security` — gitleaks sem vazamentos em 56 commits, npm audit 0 vulnerabilidades, Semgrep sem achados; `python3 scripts/gate_check.py --full` — 0 falhas/1 aviso (retrospectiva ausente); `git diff --check` — limpo.
+- Smoke atualizou `sim_shots/REPORT.md`; não ficaram processos do app ou simulador ativos. OAuth/escritas Google reais, voz humana e G2 físico seguem não medidos. Nenhuma submissão ou ação externa ocorreu.
+- Próximo passo concreto permanece: Davi fornecer endpoint HTTPS e executar 10 falas late, 5 move e 5 reply, registrando intenção confirmada e latência até CONFIRM.
+
 ## Sessão 25/11/2026 01:02 BRT — revalidação D1–D5
 
 - ALT_FEITO: D1–D5 seguem implementados conforme registros anteriores; nenhuma alteração funcional nova teve evidência para justificar mudança nesta rodada.
