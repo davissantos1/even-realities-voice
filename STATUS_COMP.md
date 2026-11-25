@@ -1,5 +1,12 @@
-MELHOR_SCORE: QA local 22/22 testes + build OK + smoke oficial 11/11 + make security sem achados (25/11/2026 13:16 BRT); métricas humanas/externas não medidas
+MELHOR_SCORE: QA local 22/22 testes + build OK + smoke oficial 11/11 + make security sem achados (25/11/2026 14:23 BRT); métricas humanas/externas não medidas
 PROXIMO_PASSO: Davi fornecer endpoint HTTPS de teste e registrar 20 falas humanas (10 late, 5 move, 5 reply) com intenção e latência até CONFIRM
+
+## Sessão 25/11/2026 14:23 BRT — revalidação local D1–D5
+
+- D1–D5 continuam implementados. Revisei o roteiro e as descrições contra o fluxo observado: provider demo e a distinção entre ação enfileirada e ação concluída estão declarados; não achei ajuste local que melhore uma métrica real da rubrica sem novos insumos externos.
+- Evidência: `OMP_NUM_THREADS=4 TMPDIR="$PWD/.tmp" python3 scripts/gate_check.py --full` — 0 falhas/1 aviso (retrospectiva ausente); `OMP_NUM_THREADS=4 TMPDIR="$PWD/.tmp" node --test app/test/*.test.mjs server/test/*.test.mjs` — 22/22; `cd app && OMP_NUM_THREADS=4 TMPDIR="../.tmp" npm run build` — OK; `cd app && OMP_NUM_THREADS=4 TMPDIR="../.tmp" npm run smoke` — PASSOU 11/11; `OMP_NUM_THREADS=4 TMPDIR="$PWD/.tmp" make security` — gitleaks sem achados em 79 commits, `npm audit` 0 vulnerabilidades, Semgrep sem achados; `git diff --check` — limpo.
+- O smoke atualizou `sim_shots/REPORT.md`; verificação de processos não encontrou `node`, Vite ou simulador ativos. OAuth/escritas Google reais, STT com 20 falas humanas, endpoint HTTPS e G2 físico seguem sem medição; não inferi score humano ou externo. Nenhuma conta, inscrição, login, envio ou submissão ocorreu.
+- Próximo passo concreto: Davi fornecer endpoint HTTPS e registrar intenção esperada/confirmada e latência até CONFIRM nas 20 falas (10 late, 5 move, 5 reply); gravar ao vivo a cena Undo para o vídeo.
 
 ## Sessão 25/11/2026 12:42 BRT — revalidação local
 
