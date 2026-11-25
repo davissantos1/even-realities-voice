@@ -1,11 +1,18 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import { mapGoogleState, createPairingCode, server, executeGoogleAction, gmailRaw, parseAssistantJson, parseVoiceIntent, validateAction } from '../index.mjs'
+import { mapGoogleState, createPairingCode, pairingStatus, server, executeGoogleAction, gmailRaw, parseAssistantJson, parseVoiceIntent, validateAction } from '../index.mjs'
 import { after, test as nodeTest } from 'node:test'
 
 nodeTest('pairing codes are six digits, including leading zeroes', () => {
   assert.equal(createPairingCode(() => 7), '000007')
   assert.equal(createPairingCode(() => 999999), '999999')
+})
+
+test('authorized pairing status remains safe to retry until its expiry', () => {
+  const entry = { expiresAt: 2000, authorized: true }
+  assert.deepEqual(pairingStatus(entry, 1000), { paired: true })
+  assert.deepEqual(pairingStatus(entry, 1001), { paired: true })
+  assert.deepEqual(pairingStatus(entry, 2000), { paired: false, expired: true })
 })
 
 nodeTest('pair endpoints issue a temporary code and expose pending status', async () => {
@@ -56,28 +63,31 @@ test('write actions reject missing, out-of-range, and oversized values before en
 
 after(() => { if (server.listening) server.close() })
 
-test('reply action uses official Gmail thread send shape and same thread', async () => {
+test('reply action uses the most recent inbound message and same thread', async () => {
   const calls = []
   const mock = async (url, opts = {}) => {
     calls.push({ url, opts })
-    if (url.includes('/threads/')) return Response.json({ messages: [{ payload: { headers: [
-      { name: 'From', value: 'Omar <omar@example.com>' }, { name: 'Subject', value: 'Budget' },
-      { name: 'Message-ID', value: '<latest@example.com>' }, { name: 'References', value: '<first@example.com>' },
-    ] } }] })
+    if (url.includes('/profile')) return Response.json({ emailAddress: 'me@example.com' })
+    if (url.includes('/threads/')) return Response.json({ messages: [
+      { payload: { headers: [{ name: 'From', value: 'Omar <omar@example.com>' }, { name: 'Subject', value: 'Budget' }, { name: 'Message-ID', value: '<first@example.com>' }] } },
+      { payload: { headers: [{ name: 'From', value: 'Me <me@example.com>' }, { name: 'Message-ID', value: '<mine@example.com>' }] } },
+    ] })
     return Response.json({ id: 'sent-1', threadId: 'thread-1' })
   }
   assert.equal(await executeGoogleAction({ type: 'reply', id: 'thread-1', text: 'Sounds good.' }, 'mock-token', mock), 'Reply sent')
-  const sent = JSON.parse(calls[1].opts.body)
+  const sent = JSON.parse(calls.at(-1).opts.body)
   assert.equal(sent.threadId, 'thread-1')
   const decoded = Buffer.from(sent.raw, 'base64url').toString()
   assert.match(decoded, /To: Omar <omar@example.com>/)
   assert.match(decoded, /Subject: Re: Budget/)
-  assert.match(decoded, /In-Reply-To: <latest@example.com>/)
-  assert.match(decoded, /References: <first@example.com> <latest@example.com>/)
+  assert.match(decoded, /In-Reply-To: <first@example.com>/)
+  assert.match(decoded, /References: <first@example.com>/)
   const encodedBody = decoded.split('\r\n\r\n').at(-1).replace(/\r\n/g, '')
   assert.equal(Buffer.from(encodedBody, 'base64').toString('utf8'), 'Sounds good.')
   assert.match(decoded, /Content-Transfer-Encoding: base64/)
   assert.equal(gmailRaw({ to: 'a@example.com', subject: 'Hi', text: 'Hello' }).threadId, undefined)
+  const encodedSubject = Buffer.from(gmailRaw({ to: 'a@example.com', subject: 'Reunião de hoje', text: 'Hello' }).raw, 'base64url').toString().match(/^Subject: (.+)$/m)[1]
+  assert.equal(Buffer.from(encodedSubject.match(/\?B\?(.+)\?=/)[1], 'base64').toString('utf8'), 'Reunião de hoje')
 })
 
 test('Gmail message headers reject CRLF injection from external event or mail data', () => {
@@ -91,16 +101,17 @@ test('Gmail message headers reject CRLF injection from external event or mail da
   assert.equal(Buffer.from(multilineMime.split('\r\n\r\n').at(-1).replace(/\r\n/g, ''), 'base64').toString(), 'line one\r\nline two')
 })
 
-test('delay email targets event attendees; move patches times with sendUpdates=all', async () => {
+test('delay email excludes self and room resources; move patches times with sendUpdates=all', async () => {
   const calls = []
   const mock = async (url, opts = {}) => {
     calls.push({ url, opts })
-    if (url.includes('/events/evt-1') && (opts.method || 'GET') === 'GET') return Response.json({ summary: 'Review', attendees: [{ email: 'a@example.com' }, { email: 'b@example.com' }], start: { dateTime: '2026-11-24T10:00:00.000Z' }, end: { dateTime: '2026-11-24T10:30:00.000Z' } })
+    if (url.includes('/events/evt-1') && (opts.method || 'GET') === 'GET') return Response.json({ summary: 'Review', attendees: [{ email: 'me@example.com', self: true }, { email: 'room@example.com', resource: true }, { email: 'a@example.com' }, { email: 'b@example.com' }], start: { dateTime: '2026-11-24T10:00:00.000Z' }, end: { dateTime: '2026-11-24T10:30:00.000Z' } })
     return Response.json({})
   }
   await executeGoogleAction({ type: 'late', eventId: 'evt-1', minutes: 5 }, 'mock', mock)
   const mail = JSON.parse(calls[1].opts.body)
-  assert.match(Buffer.from(mail.raw, 'base64url').toString(), /a@example.com, b@example.com/)
+  assert.match(Buffer.from(mail.raw, 'base64url').toString(), /To: a@example.com, b@example.com/)
+  assert.doesNotMatch(Buffer.from(mail.raw, 'base64url').toString(), /me@example.com|room@example.com/)
   calls.length = 0
   await executeGoogleAction({ type: 'move', eventId: 'evt-1', deltaMin: 15 }, 'mock', mock)
   assert.match(calls[1].url, /sendUpdates=all/)
@@ -124,6 +135,16 @@ test('move preserves a non-UTC Calendar event offset in the patch', async () => 
   assert.equal(patch.start.dateTime, '2026-11-24T10:15:00.000-05:00')
   assert.equal(patch.end.dateTime, '2026-11-24T10:45:00.000-05:00')
   assert.equal(patch.start.timeZone, 'America/New_York')
+})
+
+test('voice reply accepts natural speech without a literal colon', () => {
+  assert.deepEqual(parseVoiceIntent('reply I will take a look', { mailId: 'm1' }), { type: 'reply', id: 'm1', text: 'I will take a look' })
+})
+
+test('all-day Calendar events are explicitly marked and have no time', () => {
+  const state = mapGoogleState({ items: [{ id: 'holiday', summary: 'Holiday', start: { date: '2026-11-24' } }] }, { messages: [] })
+  assert.equal(state.next.time, 'All Day')
+  assert.equal(state.next.allDay, true)
 })
 
 test('archive removes INBOX label from Gmail thread', async () => {

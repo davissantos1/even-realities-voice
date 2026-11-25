@@ -1,5 +1,15 @@
-MELHOR_SCORE: smoke PASSOU 11/11; backend 16/16; build e pack OK (37.269 bytes); parser rejeita voz negada/corrigida; voz sem métrica humana
+MELHOR_SCORE: smoke PASSOU 11/11; backend 19/19; build e pack OK (37.305 bytes); voz sem métrica humana
 PROXIMO_PASSO: Davi medir 20 falas humanas (10 late, 5 move, 5 reply), registrando intenção confirmada e p50/p95 até CONFIRM
+
+## Sessão 24/11/2026 21:17 BRT — correções da revisão cruzada
+
+- Corrigi achados reproduzíveis de read & write/voz: `reply` aceita transcrição sem dois-pontos; atraso exclui o organizador (`self`) e recursos/salas; resposta em thread busca a última mensagem recebida usando o perfil Gmail; evento de dia inteiro é rotulado `ALL DAY` e não oferece ações de mover/atraso.
+- Testes novos cobrem fala natural, thread com resposta enviada pelo próprio usuário, filtragem de destinatários e mapeamento de evento all-day. `node --test server/test/*.test.mjs`: 19/19.
+- Validação final após a última edição: `OMP_NUM_THREADS=4 npm run build` OK; `OMP_NUM_THREADS=4 npm run smoke` PASSOU 11/11; `OMP_NUM_THREADS=4 npm run pack` gerou `app/out.ehpk` (37.305 bytes); `npm audit --audit-level=moderate` 0 vulnerabilidades; `git diff --check` limpo.
+- Métrica/rubrica avançada: reduz risco de envio incorreto de e-mail, restaura a intenção de reply por voz e impede ação de horário inválida em eventos all-day. Isso não mede a acurácia do STT nem valida OAuth/escritas Google reais.
+- Assunto Gmail com caracteres não ASCII agora usa encoded-word RFC 2047; status de pareamento autorizado é idempotente até expirar; worker STT inicializa o request antes do parse de cada linha. Testes cobrem assunto e helper de status; o worker não foi iniciado para evitar download/carregamento do modelo.
+- D3 ainda depende das 20 falas humanas (10 late, 5 move, 5 reply) para reportar acurácia e p50/p95. Próximo passo: coletar a bateria humana; revisão completa N3 também continua com pendências documentais.
+
 
 ## Sessão 24/11/2026 20:40 BRT — parser de intenção por voz
 

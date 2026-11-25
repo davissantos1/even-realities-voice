@@ -37,6 +37,12 @@ export function createPairingCode(randomInt = crypto.randomInt) {
   return String(randomInt(0, 1_000_000)).padStart(6, '0')
 }
 
+export function pairingStatus(entry, now = Date.now()) {
+  if (!entry || entry.expiresAt <= now) return { paired: false, expired: true }
+  if (entry.authorized) return { paired: true }
+  return { paired: false, expiresIn: Math.max(0, Math.ceil((entry.expiresAt - now) / 1000)) }
+}
+
 function cleanExpiredPairings(now = Date.now()) {
   for (const [code, entry] of pairingCodes) if (entry.expiresAt <= now) pairingCodes.delete(code)
   for (const [state, entry] of oauthStates) if (entry.expiresAt <= now) oauthStates.delete(state)
@@ -109,7 +115,8 @@ export function mapGoogleState(eventsResponse, messagesResponse, threadsById = {
     id: event.id,
     title: event.summary || '(untitled event)',
     inMin: Math.round((new Date(event.start?.dateTime || event.start?.date).getTime() - Date.now()) / 60000),
-    time: (event.start?.dateTime || event.start?.date || '').slice(11, 16),
+    time: event.start?.dateTime ? event.start.dateTime.slice(11, 16) : event.start?.date ? 'All Day' : '',
+    allDay: Boolean(event.start?.date && !event.start?.dateTime),
     location: event.location || '',
     joinUrl: event.hangoutLink || event.conferenceData?.entryPoints?.find(p => p.entryPointType === 'video')?.uri || '',
     people: (event.attendees || []).map(a => (a.displayName || a.email || '').split(/[ @]/)[0]).filter(Boolean),
@@ -180,7 +187,8 @@ export function gmailRaw({ to, subject, text, threadId, inReplyTo, references })
   for (const [name, value] of Object.entries({ to, subject, inReplyTo, references })) {
     if (value != null && /[\r\n]/.test(String(value))) throw new Error(`Invalid email ${name} header`)
   }
-  const headers = [`To: ${to}`, `Subject: ${subject}`]
+  const safeSubject = /[^\x20-\x7e]/.test(String(subject)) ? `=?UTF-8?B?${Buffer.from(String(subject), 'utf8').toString('base64')}?=` : String(subject)
+  const headers = [`To: ${to}`, `Subject: ${safeSubject}`]
   if (inReplyTo) headers.push(`In-Reply-To: ${inReplyTo}`)
   if (references) headers.push(`References: ${references}`)
   // Gmail expects a valid MIME transfer encoding. STT and typed replies may
@@ -233,7 +241,7 @@ export function parseVoiceIntent(raw, { eventId, eventTime, mailId } = {}) {
     return deltaMin ? { type: 'move', eventId, deltaMin, targetTime: `${String(hour).padStart(2, '0')}:${String(minute).padStart(2, '0')}` } : null
   }
   // Keep spoken replies short enough to show in full on the confirmation card.
-  const reply = text.match(/^\s*reply\s*:\s*(.{1,65})$/i)
+  const reply = text.match(/^\s*reply(?:\s*:\s*|\s+)(.{1,65})$/i)
   if (reply && mailId && reply[1].trim()) return { type: 'reply', id: mailId, text: reply[1].trim() }
   return null
 }
@@ -280,7 +288,13 @@ export async function executeGoogleAction(body, token, fetchImpl = fetch) {
   if (body.type === 'reply') {
     const thread = await api(`https://gmail.googleapis.com/gmail/v1/users/me/threads/${encodeURIComponent(body.id)}?format=full`)
     const messages = thread.messages || []
-    const headers = messages.at(-1)?.payload?.headers || thread.payload?.headers || []
+    const profile = await api('https://gmail.googleapis.com/gmail/v1/users/me/profile')
+    const ownAddress = String(profile.emailAddress || '').toLowerCase()
+    const inbound = [...messages].reverse().find(message => {
+      const from = (message.payload?.headers || []).find(h => h.name?.toLowerCase() === 'from')?.value || ''
+      return !ownAddress || !from.toLowerCase().includes(ownAddress)
+    })
+    const headers = inbound?.payload?.headers || messages.at(-1)?.payload?.headers || thread.payload?.headers || []
     const header = name => headers.find(h => h.name?.toLowerCase() === name.toLowerCase())?.value || ''
     const to = header('Reply-To') || header('From')
     if (!to) throw new Error('Could not find a reply address')
@@ -296,7 +310,7 @@ export async function executeGoogleAction(body, token, fetchImpl = fetch) {
   }
   if (body.type === 'late') {
     const event = await api(`https://www.googleapis.com/calendar/v3/calendars/primary/events/${encodeURIComponent(body.eventId)}`)
-    const to = (event.attendees || []).map(a => a.email).filter(Boolean).join(', ')
+    const to = (event.attendees || []).filter(a => !a.self && !a.resource).map(a => a.email).filter(Boolean).join(', ')
     if (!to) throw new Error('No meeting attendees found')
     await api('https://gmail.googleapis.com/gmail/v1/users/me/messages/send', 'POST', gmailRaw({ to, subject: `Running ${body.minutes || 5} min late: ${event.summary || 'our meeting'}`, text: `I am running ${body.minutes || 5} min late. Please start without me.` }))
     return 'Delay message sent'
@@ -387,9 +401,9 @@ export const server = http.createServer(async (req, res) => {
       cleanExpiredPairings()
       const code = new URL(req.url, `http://localhost:${PORT}`).searchParams.get('code')
       const entry = pairingCodes.get(code)
-      if (!entry) return send(res, 404, { paired: false, expired: true })
-      if (entry.authorized) { pairingCodes.delete(code); return send(res, 200, { paired: true }) }
-      return send(res, 200, { paired: false, expiresIn: Math.max(0, Math.ceil((entry.expiresAt - Date.now()) / 1000)) })
+      const status = pairingStatus(entry)
+      if (status.expired) return send(res, 404, status)
+      return send(res, 200, status)
     }
     if (req.method === 'GET' && new URL(req.url, `http://localhost:${PORT}`).pathname === '/oauth/start') {
       if (!GOOGLE_CLIENT_ID || !GOOGLE_CLIENT_SECRET) return html(res, 503, 'Google OAuth is not configured.')

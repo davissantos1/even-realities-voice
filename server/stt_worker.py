@@ -24,6 +24,7 @@ except Exception as exc:
 
 for line in sys.stdin:
     started = time.monotonic()
+    request = {}
     try:
         request = json.loads(line)
         pcm = base64.b64decode(request["pcm"], validate=True)
