@@ -1,6 +1,13 @@
 MELHOR_SCORE: testes app+backend 22/22; smoke PASSOU 11/11; make security PASSOU; gate N3 0 falhas/1 aviso; voz sem métrica humana
 PROXIMO_PASSO: Davi fornecer endpoint HTTPS e medir 20 falas humanas (10 late, 5 move, 5 reply) com intenção e latência até CONFIRM
 
+## Sessão 25/11/2026 01:02 BRT — revalidação D1–D5
+
+- ALT_FEITO: D1–D5 seguem implementados conforme registros anteriores; nenhuma alteração funcional nova teve evidência para justificar mudança nesta rodada.
+- Evidência em 25/11/2026 01:02 BRT: `OMP_NUM_THREADS=4 node --test app/test/*.test.mjs server/test/*.test.mjs` — 22/22; `cd app && OMP_NUM_THREADS=4 npm run build` — OK; `cd app && OMP_NUM_THREADS=4 npm run smoke` — PASSOU 11/11; `OMP_NUM_THREADS=4 make security` — gitleaks sem leaks em 55 commits, audit 0 vulnerabilidades e Semgrep sem achados; `NEXTUP_API_URL=https://nextup.example.com OMP_NUM_THREADS=4 npm run pack` — 37.319 bytes; gate N3 — 0 falhas/1 aviso (retrospectiva ausente); `git diff --check` limpo.
+- O smoke atualizou `sim_shots/REPORT.md`. O pacote usa domínio reservado apenas para verificar empacotamento. Sem endpoint HTTPS, 20 falas humanas, OAuth/escritas Google reais ou G2 físico; não há nova métrica de voz nem score externo.
+- Próximo passo concreto: Davi fornecer endpoint HTTPS e executar 10 falas late, 5 move e 5 reply, registrando intenção correta e latência até CONFIRM.
+
 ## Sessão 24/11/2026 23:47 BRT — pinagem de Actions e QA
 
 - Corrigi o achado real de supply chain: `checkout`, `gitleaks-action` e `upload-artifact` agora usam SHAs completos dos commits oficiais. Teste de regressão da política falhou antes das mudanças e passou depois.
