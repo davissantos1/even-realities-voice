@@ -1,4 +1,4 @@
-MELHOR_SCORE: QA local 22/22 testes + build OK + smoke oficial 11/11 + make security sem achados (25/11/2026 14:23 BRT); métricas humanas/externas não medidas
+MELHOR_SCORE: QA local 22/22 testes + build OK + smoke oficial 11/11 + make security sem achados (25/11/2026 14:57 BRT); métricas humanas/externas não medidas
 PROXIMO_PASSO: Davi fornecer endpoint HTTPS de teste e registrar 20 falas humanas (10 late, 5 move, 5 reply) com intenção e latência até CONFIRM
 
 ## Sessão 25/11/2026 14:23 BRT — revalidação local D1–D5
@@ -613,3 +613,10 @@ PROXIMO_PASSO: Davi fornecer endpoint HTTPS de teste e registrar 20 falas humana
 - Revisei fluxos de ação, confirmação/Undo, parser de voz, OAuth, limites e tratamento de dados externos. Não encontrei defeito novo reproduzível que justificasse mudança segura e mensurável na rubrica. A inspeção confirmou que o próximo ganho comprovável em voz depende de 20 falas humanas; não há arquivos de áudio locais. OAuth/escritas Google também dependem de endpoint e conta de teste, e G2 físico não está disponível.
 - Evidência desta retomada: `python3 scripts/gate_check.py --full` — 0 falhas/1 aviso (retrospectiva ausente). A QA funcional registrada anteriormente segue 22/22 testes, build OK e smoke 11/11 (25/11 13:16 BRT); não rerodei testes/build/smoke, pois não houve alteração de comportamento. Sem métrica humana/externa nova e sem submissão, login, OAuth ou envio.
 - Próximo passo concreto: Davi fornecer endpoint HTTPS e registrar 20 falas (10 late, 5 move, 5 reply), com intenção esperada/confirmada e latência até CONFIRM; gravar também no G2/simulador a cena Undo para o vídeo.
+
+## Sessão 25/11/2026 14:57 BRT — revalidação local D1–D5
+
+- Consultei o status, PLANO.md, o plano Forja disponível e a memória do projeto; D1–D5 já estão implementados. A pasta de validação não contém `EvenRealities.md`; acrescentei o resultado ao registro existente `DoraHacks_EvenRealities.md`.
+- Evidência: `OMP_NUM_THREADS=4 TMPDIR="$PWD/.tmp" python3 scripts/gate_check.py --full` — 0 falhas/1 aviso (retrospectiva ausente); `OMP_NUM_THREADS=4 TMPDIR="$PWD/.tmp" node --test app/test/*.test.mjs server/test/*.test.mjs` — 22/22; `cd app && OMP_NUM_THREADS=4 TMPDIR="../.tmp" npm run build` — OK; `cd app && OMP_NUM_THREADS=4 TMPDIR="../.tmp" npm run smoke` — PASSOU 11/11, 0 erros de console; `OMP_NUM_THREADS=4 TMPDIR="$PWD/.tmp" make security` — gitleaks sem achados em 80 commits, `npm audit` 0 vulnerabilidades e Semgrep sem achados; `git diff --check` — limpo.
+- O smoke atualizou `sim_shots/REPORT.md`; os testes de ação confirmaram execução após a janela de desfazer no provider demo. Não deixei processos de aplicação do smoke ativos. Isso não mede OAuth ou escrita Google real, acerto/latência em falas humanas nem comportamento em G2 físico; nenhuma métrica de juiz foi inferida. Nenhuma conta, inscrição, login, envio ou submissão ocorreu.
+- Próximo passo concreto: Davi fornecer endpoint HTTPS e registrar intenção esperada/confirmada e latência até CONFIRM nas 20 falas (10 late, 5 move, 5 reply); gravar ao vivo a cena Undo para o vídeo.
