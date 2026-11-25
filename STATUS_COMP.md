@@ -1,5 +1,5 @@
-MELHOR_SCORE: QA local 22/22 testes + build OK + smoke oficial 11/11 + make security sem achados (25/11/2026 16:03 BRT); métricas humanas/externas não medidas
-PROXIMO_PASSO: Davi fornecer endpoint HTTPS de teste e registrar 20 falas humanas (10 late, 5 move, 5 reply) com intenção e latência até CONFIRM
+MELHOR_SCORE: QA local 22/22 testes + build OK + smoke oficial 11/11 + make security sem achados (25/11/2026 16:36 BRT); métricas humanas/externas não medidas
+PROXIMO_PASSO: Davi fornecer endpoint HTTPS de teste e registrar 20 falas humanas (10 late, 5 move, 5 reply) com intenção e latência até CONFIRM; gravar Undo ao vivo para o vídeo
 
 ## Sessão 25/11/2026 15:31 BRT — retomada e revalidação local
 
@@ -634,3 +634,10 @@ PROXIMO_PASSO: Davi fornecer endpoint HTTPS de teste e registrar 20 falas humana
 - Evidência: `OMP_NUM_THREADS=4 TMPDIR="$PWD/.tmp" python3 scripts/gate_check.py --full` — 0 falhas/1 aviso (retrospectiva ausente); `node --test app/test/*.test.mjs server/test/*.test.mjs` — 22/22; `npm run build` — OK; `npm run smoke` — PASSOU 11/11, 0 erros de console; `make security` — gitleaks sem achados em 82 commits, `npm audit` 0 vulnerabilidades, Semgrep sem achados; `git diff --check` — limpo.
 - O smoke atualizou `sim_shots/REPORT.md`; não ficaram processos do app/simulador/backend ativos. Nenhuma mudança de comportamento foi feita. OAuth/escritas Google reais, STT em 20 falas humanas e G2 físico seguem sem medição; não inferi score humano ou externo. Nenhuma inscrição, login, envio ou submissão ocorreu.
 - Próximo passo concreto: Davi fornecer endpoint HTTPS de teste e registrar intenção esperada/confirmada e latência até CONFIRM nas 20 falas (10 late, 5 move, 5 reply), além de gravar ao vivo a cena Undo.
+
+## Sessão 25/11/2026 16:36 BRT — revalidação D1–D5
+
+- ALT_FEITO: D1–D5 permanecem concluídos segundo PLANO.md. A revisão direcionada não encontrou falha reproduzível ou nova melhoria local que produzisse evidência válida da rubrica sem integração real, amostras humanas ou G2.
+- Evidências: `OMP_NUM_THREADS=4 TMPDIR="$PWD/.tmp" python3 scripts/gate_check.py --full` — 0 falhas/1 aviso (retrospectiva ausente); testes app+backend — 22/22; `npm run build` — OK; `npm run smoke` — PASSOU 11/11, 0 erros no console; `make security` — gitleaks sem achados em 83 commits, `npm audit` 0 vulnerabilidades e Semgrep sem achados; `git diff --check` — limpo. Smoke reportado em `sim_shots/REPORT.md` às 19:36:07 UTC.
+- O smoke cobriu fluxo demo de late e reply, não OAuth nem escrita Google real. Sem endpoint HTTPS, conta Google de teste autorizada, 20 falas humanas e G2, não há métrica válida de execução real/voz/hardware; nenhuma foi inferida. Não houve inscrição, login, envio ou submissão. Nenhum processo do app/simulador/backend ficou ativo.
+- Próximo passo: Davi fornecer endpoint HTTPS de teste e registrar intenção esperada/confirmada e latência até CONFIRM nas 20 falas (10 late, 5 move, 5 reply); gravar ao vivo a cena Undo para o vídeo.

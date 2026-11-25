@@ -9,7 +9,7 @@ Prazo final do envio: **29/11/2026 16:59 BRT**. Nenhuma IA se inscreve, aceita t
 | Até 27/11 | Para concluir D3, falar 20 comandos curtos no simulador (10 late, 5 move, 5 reply) e registrar transcrição/intenção esperada e latência de fim da fala até CONFIRM. Não use silêncio como amostra nem dados de terceiros. |
 | Opcional | Chave do OpenRouter (modelos grátis), se quiser usar no lugar do LLM local. Nada pago sem o seu OK. |
 | Até 28/11 | **Autorizar o repositório PÚBLICO** no GitHub (a regra exige repo público com README), ex.: `davissantos1/nextup-g2`. Push só com o seu OK explícito. |
-| 28/11 | Assistir e aprovar o **vídeo demo (até 3 min)**; subir no YouTube como *não listado* (ou onde preferir) e mandar o link. |
+| 28/11 | Assistir e aprovar o **vídeo demo (até 3 min)**; subir no YouTube como *não listado* (ou onde preferir) e mandar o link. Inclua uma tomada ao vivo do botão Undo dentro da janela de 5 s; as capturas automatizadas só registram a ação concluída. |
 | 29/11 até ~12:00 BRT | **Enviar o BUIDL** na página: nome NextUp, link do repo, link do vídeo, descrição (pronta em `SUBMISSAO.md`), trilha *AI Assistants & Work*, opcionalmente o `.ehpk` e as feature requests. No campo "How did you hear about this hackathon?", a comunidade que quiser citar. |
 | Se for finalista | Demo Day **03/12, 07:00–11:00 BRT**, pode ser remoto. Prêmio pago em **USDT na rede TON** (sem KYC): você vai precisar de um endereço de carteira TON seu. |
 
