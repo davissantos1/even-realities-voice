@@ -1,5 +1,14 @@
-MELHOR_SCORE: testes app+backend 22/22; build OK; smoke PASSOU 11/11; make security PASSOU; gate N3 0 falhas/1 aviso; voz sem métrica humana
+MELHOR_SCORE: testes app+backend 22/22; build OK; smoke PASSOU 11/11; make security PASSOU (60 commits sem leaks, audit 0, Semgrep limpo); gate N3 0 falhas/1 aviso; voz sem métrica humana
 PROXIMO_PASSO: Davi fornecer endpoint HTTPS e medir 20 falas humanas (10 late, 5 move, 5 reply) com intenção e latência até CONFIRM
+
+## Sessão 25/11/2026 03:49 BRT — revalidação e revisão D3
+
+- ALT_FEITO: D1–D5 seguem implementados; revisão do parser de voz e do parecer cruzado não encontrou falha reproduzível nova que justificasse mudança. D3 continua sem métrica humana válida.
+- O arquivo `plano-forja_DoraHacks_EvenRealities.md` não existe na pasta de validação; foi seguido o `plano-forja_EvenRealities.md` existente e a ordem de `PLANO.md`. A revisão específica continua no histórico do próprio documento da competição.
+- Evidência: `OMP_NUM_THREADS=4 python3 scripts/gate_check.py --full` — 0 falhas/1 aviso (retrospectiva ausente); `OMP_NUM_THREADS=4 node --test app/test/*.test.mjs server/test/*.test.mjs` — 22/22; `cd app && OMP_NUM_THREADS=4 npm run build` — OK; `cd app && OMP_NUM_THREADS=4 npm run smoke` — PASSOU 11/11; `OMP_NUM_THREADS=4 make security` — gitleaks sem vazamentos em 60 commits, `npm audit` 0 vulnerabilidades e Semgrep sem achados; `git diff --check` — limpo.
+- O smoke atualizou `sim_shots/REPORT.md`. Nenhuma ação Google real, login, inscrição, envio ou submissão ocorreu; teste não reporta voz humana. Não ficaram processos da aplicação ativos.
+- Próximo passo concreto segue dependente do Davi: fornecer endpoint HTTPS e medir 20 falas (10 late, 5 move, 5 reply), registrando intenção esperada/confirmada e latência até CONFIRM. OAuth/escritas Google reais e G2 físico também seguem não medidos.
+
 
 ## Sessão 25/11/2026 01:36 BRT — revalidação D1–D5
 
