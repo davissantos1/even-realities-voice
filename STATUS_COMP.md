@@ -1,5 +1,12 @@
-MELHOR_SCORE: testes app+backend 22/22; build OK; smoke PASSOU 11/11 em 2 execuções; voz sem métrica humana
+MELHOR_SCORE: testes app+backend 22/22; smoke PASSOU 11/11; make security PASSOU; gate N3 0 falhas/1 aviso; voz sem métrica humana
 PROXIMO_PASSO: Davi fornecer endpoint HTTPS e medir 20 falas humanas (10 late, 5 move, 5 reply) com intenção e latência até CONFIRM
+
+## Sessão 24/11/2026 23:47 BRT — pinagem de Actions e QA
+
+- Corrigi o achado real de supply chain: `checkout`, `gitleaks-action` e `upload-artifact` agora usam SHAs completos dos commits oficiais. Teste de regressão da política falhou antes das mudanças e passou depois.
+- Semgrep apontou CORS apesar da checagem de allowlist; ajustei a resposta para usar o origin extraído de `CORS_ORIGINS`, sem supressão. `make security` passou: gitleaks sem vazamentos em 52 commits, `npm audit` 0 vulnerabilidades e Semgrep sem achados.
+- QA final após essa mudança: suíte app+backend 22/22; `make test lint` passou (20 backend + 2 testes do gate); build OK; smoke PASSOU 11/11 em 3 execuções; gate N3 0 falhas/1 aviso (retrospectiva ausente); `git diff --check` limpo. Nenhum processo do app ficou ativo.
+- Sem novo score externo ou humano: OAuth/escritas Google, STT (20 falas) e hardware G2 continuam sem medição. Próximo passo depende do endpoint HTTPS e das falas do Davi.
 
 ## Sessão 24/11/2026 23:38 BRT — revalidação e segurança
 

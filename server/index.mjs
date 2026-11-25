@@ -376,13 +376,14 @@ function act(body) {
 
 export const server = http.createServer(async (req, res) => {
   const origin = req.headers.origin
+  const allowedOrigin = origin ? [...CORS_ORIGINS].find(candidate => candidate === origin) : undefined
   // Browser requests from unknown sites must not be able to enqueue confirmed
   // external writes against a backend running on the user's machine.
-  if (origin && !CORS_ORIGINS.has(origin)) {
+  if (origin && !allowedOrigin) {
     console.warn(`[nextup] blocked browser origin ${origin}`)
     return send(res, 403, { error: 'origin not allowed' })
   }
-  if (origin) res.setHeader('Access-Control-Allow-Origin', origin)
+  if (allowedOrigin) res.setHeader('Access-Control-Allow-Origin', allowedOrigin)
   res.setHeader('Vary', 'Origin')
   res.setHeader('Access-Control-Allow-Headers', 'Content-Type')
   res.setHeader('Access-Control-Allow-Methods', 'GET, POST, OPTIONS')

@@ -1,4 +1,5 @@
 import importlib.util
+import re
 import sys
 import tempfile
 import unittest
@@ -24,6 +25,21 @@ class CheckTestsExistTests(unittest.TestCase):
 
         self.assertEqual(result.status, "PASS")
         self.assertEqual(result.detalhe, "server/test")
+
+
+class WorkflowActionPinTests(unittest.TestCase):
+    def test_all_external_actions_use_full_commit_shas(self):
+        root = Path(__file__).resolve().parents[1]
+        workflows = root / ".github" / "workflows"
+        mutable = []
+        for path in workflows.glob("*.yml"):
+            for line_number, line in enumerate(path.read_text().splitlines(), start=1):
+                if line.lstrip().startswith("#"):
+                    continue
+                match = re.search(r"\buses:\s*([^\s#]+)", line)
+                if match and not re.fullmatch(r"[^@]+@[0-9a-fA-F]{40}", match.group(1)):
+                    mutable.append(f"{path.relative_to(root)}:{line_number}")
+        self.assertEqual(mutable, [], f"Actions must be pinned to full SHAs: {mutable}")
 
 
 if __name__ == "__main__":
