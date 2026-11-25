@@ -1,5 +1,12 @@
-MELHOR_SCORE: suíte app+backend 22/22; build OK; smoke oficial 11/11; gate N3 0 falhas/1 aviso; segurança sem leaks/achados (25/11/2026 06:02 BRT)
-PROXIMO_PASSO: Davi fornecer endpoint HTTPS e 20 falas (10 late, 5 move, 5 reply) para medir intenção e latência até CONFIRM
+MELHOR_SCORE: suite app+backend 22/22; build OK; smoke oficial 11/11; gate N3 0 falhas/1 aviso; seguranca sem leaks/achados (25/11/2026 06:34 BRT)
+PROXIMO_PASSO: Davi fornecer endpoint HTTPS e registrar 20 falas humanas para medir intencao e latencia ate CONFIRM
+
+## Sessao 25/11/2026 06:34 BRT — revalidacao local D1-D5
+
+- ALT_FEITO: D1-D5 continuam implementados; nenhuma alteracao funcional ou nova metrica humana/externa foi justificada nesta rodada.
+- Evidencia: `OMP_NUM_THREADS=4 node --test app/test/*.test.mjs server/test/*.test.mjs` — 22/22; `cd app && OMP_NUM_THREADS=4 npm run build` — OK; `cd app && OMP_NUM_THREADS=4 npm run smoke` — PASSOU 11/11; `OMP_NUM_THREADS=4 python3 scripts/gate_check.py --full` — 0 falhas/1 aviso (retrospectiva ausente); `OMP_NUM_THREADS=4 make security` — gitleaks sem vazamentos em 65 commits, npm audit 0 vulnerabilidades e Semgrep sem achados; `git diff --check` — limpo.
+- Tentativa sem avancar rubrica: sem endpoint HTTPS, 20 falas humanas ou G2 fisico, mocks/build/smoke nao medem OAuth, escrita Google real nem acuracia/latencia de STT; nao atribui score externo. Nenhuma inscricao, login, envio ou submissao ocorreu.
+- Proximo passo concreto: Davi fornecer endpoint HTTPS de teste e registrar 20 falas (10 late, 5 move, 5 reply), anotando intencao esperada/confirmada e latencia ate CONFIRM.
 
 ## Sessão 25/11/2026 06:02 BRT — revalidação local
 
