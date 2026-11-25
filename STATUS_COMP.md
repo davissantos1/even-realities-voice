@@ -1,5 +1,13 @@
-MELHOR_SCORE: smoke PASSOU 11/11; testes app+backend 22/22; build OK; pacote 37.319 bytes; voz sem métrica humana
+MELHOR_SCORE: testes app+backend 22/22; build OK; smoke PASSOU 11/11 em 2 execuções; voz sem métrica humana
 PROXIMO_PASSO: Davi fornecer endpoint HTTPS e medir 20 falas humanas (10 late, 5 move, 5 reply) com intenção e latência até CONFIRM
+
+## Sessão 24/11/2026 23:38 BRT — revalidação e segurança
+
+- D1–D5 já constam como implementados; revisão dos fluxos não encontrou defeito novo reproduzível. Não houve melhoria de score externo ou métrica humana.
+- `OMP_NUM_THREADS=4 node --test app/test/*.test.mjs server/test/*.test.mjs`: 22/22; `cd app && OMP_NUM_THREADS=4 npm run build`: OK. Duas execuções recentes de `npm run smoke` passaram 11/11; houve uma falha transitória anterior com `ECONNRESET` durante reply, que não se repetiu nas duas passagens seguintes. Smoke atualizou `sim_shots/REPORT.md`.
+- `python3 scripts/gate_check.py --full`: 0 falhas, 1 aviso (retrospectiva ausente). `make security`: gitleaks sem vazamentos em 51 commits, npm audit com 0 vulnerabilidades; Semgrep bloqueou com 8 achados em referências mutáveis de GitHub Actions e reflexão de CORS após validação de allowlist. Não alterei esses itens nesta rodada.
+- `git diff --check` limpo; a verificação final não encontrou processos Vite, simulador ou backend ativos. A primeira tentativa de build na raiz falhou por ausência de `package.json` e foi repetida corretamente dentro de `app/`.
+- Mocks e smoke não medem OAuth real, envio Google, reconhecimento/latência STT ou hardware G2. Próximo passo: Davi fornecer endpoint HTTPS e executar 10 falas late, 5 move e 5 reply, registrando intenção e latência até CONFIRM.
 
 ## Sessão 24/11/2026 23:25 BRT — governança e QA
 
