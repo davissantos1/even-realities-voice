@@ -423,3 +423,11 @@ PROXIMO_PASSO: Davi fornecer endpoint HTTPS e medir 20 falas humanas (10 late, 5
 - Validação: `OMP_NUM_THREADS=4 node --test app/test/*.test.mjs server/test/*.test.mjs` — 22/22; em `app/`, `OMP_NUM_THREADS=4 npm run build` — OK; `OMP_NUM_THREADS=4 npm run smoke` — PASSOU 11/11; `npm audit --audit-level=moderate` — 0 vulnerabilidades; `OMP_NUM_THREADS=4 make security` — gitleaks sem leaks em 53 commits, audit 0 e Semgrep sem achados; `python3 scripts/gate_check.py --full` — 0 falhas/1 aviso (retrospectiva ausente); `git diff --check` — limpo.
 - O smoke atualizou `sim_shots/REPORT.md`; nenhum processo Vite, simulador ou backend ficou ativo. Sem avanço de score humano/externo: endpoint HTTPS, 20 falas humanas, OAuth/escritas Google e G2 físico continuam sem medição.
 - Próximo passo concreto: Davi fornecer endpoint HTTPS real e executar 10 falas late, 5 move e 5 reply, anotando intenção e latência até CONFIRM.
+
+
+## Sessão 25/11/2026 00:28 BRT — QA e segurança
+
+- D1–D5 já estavam registrados como concluídos. Sem endpoint HTTPS e sem as 20 falas humanas, não há nova métrica de OAuth, voz ou hardware; não inventei score.
+- Revisão curta `seguranca`: escopo do último commit (somente relatórios) sem achado novo. `OMP_NUM_THREADS=4 make security` passou: gitleaks sem vazamentos em 54 commits, `npm audit` 0 vulnerabilidades e Semgrep sem achados.
+- Evidência em 25/11/2026 00:28 BRT: suíte app+backend 22/22; build OK; smoke oficial PASSOU 11/11; gate N3 0 falhas/1 aviso (retrospectiva ausente). Smoke atualizou `sim_shots/REPORT.md`.
+- Próximo passo: Davi fornecer endpoint HTTPS e fazer 10 falas late, 5 move e 5 reply, anotando intenção exibida e latência até CONFIRM.

@@ -17,3 +17,12 @@ Regra: toda afirmação de resultado traz o comando e a data entre crases, ou o 
 
 - Fornecer endpoint HTTPS e executar 10 falas late, 5 move e 5 reply; registrar intenção confirmada e latência até CONFIRM.
 - Verificar fonte primária e decidir inscrição/aceite das regras, OAuth real, publicação de backend/repositório e envio. O agente não executa esses portões.
+
+
+## Revalidação — 2026-11-25 00:28 BRT
+
+- Suíte: `OMP_NUM_THREADS=4 node --test app/test/*.test.mjs server/test/*.test.mjs` em `2026-11-25`: 22/22.
+- Build: `cd app && OMP_NUM_THREADS=4 npm run build` em `2026-11-25`: OK.
+- Smoke: `cd app && OMP_NUM_THREADS=4 npm run smoke` em `2026-11-25`: PASSOU 11/11; simulador oficial e dados fictícios.
+- Segurança: `OMP_NUM_THREADS=4 make security` em `2026-11-25`: gitleaks sem vazamentos em 54 commits, npm audit 0 vulnerabilidades e Semgrep sem achados.
+- Gate: `python3 scripts/gate_check.py --full` em `2026-11-25`: 0 falhas e 1 aviso (retrospectiva ausente). Voz humana, OAuth/escritas reais e G2 seguem `[NÃO MEDIDO]`.
