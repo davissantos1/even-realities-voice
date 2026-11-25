@@ -1,5 +1,12 @@
-MELHOR_SCORE: QA local 22/22 testes + build OK + smoke oficial 11/11 + segurança N3 sem falhas (25/11/2026 11:05 BRT); métrica humana/externa não medida
+MELHOR_SCORE: QA local 22/22 testes + build OK + smoke oficial 11/11 + segurança N3 sem falhas (25/11/2026 11:36 BRT); métrica humana/externa não medida
 PROXIMO_PASSO: Davi fornecer endpoint HTTPS de teste e registrar 20 falas humanas (10 late, 5 move, 5 reply) com intenção e latência até CONFIRM
+
+## Sessão 25/11/2026 11:36 BRT — revisão do roteiro e QA
+
+- D1–D5 seguem implementados. O roteiro D5 agora pede captura ao vivo do Undo dentro da janela de cinco segundos; a imagem automatizada `03_sent_late.png` registra conclusão, não desfazer.
+- Evidência: `OMP_NUM_THREADS=4 TMPDIR="$PWD/.tmp" node --test app/test/*.test.mjs server/test/*.test.mjs` — 22/22; `cd app && OMP_NUM_THREADS=4 TMPDIR="../.tmp" npm run build` — OK; `cd app && OMP_NUM_THREADS=4 TMPDIR="../.tmp" npm run smoke` — PASSOU 11/11 sem erros de console; `OMP_NUM_THREADS=4 TMPDIR="$PWD/.tmp" make security` — gitleaks sem achados em 74 commits, `npm audit` 0 vulnerabilidades, Semgrep sem achados; `OMP_NUM_THREADS=4 TMPDIR="$PWD/.tmp" python3 scripts/gate_check.py --full` — 0 falhas/1 aviso (retrospectiva ausente); `git diff --check` — limpo.
+- O smoke atualizou `sim_shots/REPORT.md`. Smoke, mocks e build não medem OAuth/escritas Google reais, acurácia/latência das 20 falas humanas nem comportamento no G2. Nenhuma métrica externa foi inferida; nenhuma inscrição, login, envio ou submissão ocorreu. A verificação de processos encontrou apenas o próprio comando de inspeção, sem processos da aplicação.
+- Próximo passo concreto: Davi fornecer endpoint HTTPS e gravar 20 falas (10 late, 5 move, 5 reply), registrando intenção esperada/confirmada e latência até CONFIRM; gravar a cena de Undo ao vivo para o vídeo.
 
 ## Sessão 25/11/2026 09:20 BRT — QA local D1–D5
 
