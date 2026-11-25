@@ -1,5 +1,13 @@
-MELHOR_SCORE: suite app+backend 22/22; build OK; smoke oficial 11/11; gate N3 0 falhas/1 aviso; seguranca sem leaks/achados (25/11/2026 07:08 BRT)
+MELHOR_SCORE: suite app+backend 22/22; build OK; smoke oficial 11/11; pack 37.319 bytes; seguranca sem leaks/achados; gate N3 0 falhas/1 aviso (25/11/2026 07:42 BRT)
 PROXIMO_PASSO: Davi fornecer endpoint HTTPS e registrar 20 falas humanas para medir intencao e latencia ate CONFIRM
+
+## Sessao 25/11/2026 07:42 BRT — entrega D4 e revalidacao
+
+- D4: criei `FEATURE_REQUESTS.md` independente com cinco pedidos futuros, consistentes com a lista do README e identificados como nao implementados/nao validados.
+- Evidencia: `OMP_NUM_THREADS=4 node --test app/test/*.test.mjs server/test/*.test.mjs` — 22/22; `cd app && OMP_NUM_THREADS=4 npm run build` — OK; `cd app && OMP_NUM_THREADS=4 npm run smoke` — PASSOU 11/11; `cd app && NEXTUP_API_URL=https://nextup.example.com OMP_NUM_THREADS=4 npm run pack` — 37.319 bytes; `OMP_NUM_THREADS=4 make security` — gitleaks sem vazamentos em 67 commits, npm audit 0 vulnerabilidades, Semgrep sem achados; `OMP_NUM_THREADS=4 python3 scripts/gate_check.py --full` — 0 falhas/1 aviso (retrospectiva ausente); `git diff --check` — limpo.
+- Duas tentativas iniciais foram feitas no diretório errado (pack na raiz; `make security` em `app/`) e falharam por comando indisponível; ambas foram repetidas no diretório correto e passaram. O smoke atualizou `sim_shots/REPORT.md`; a checagem de processos encontrou apenas os próprios comandos de inspeção.
+- Nenhuma métrica externa/humana foi inferida: continuam pendentes endpoint HTTPS, OAuth/escritas Google reais, 20 falas humanas e G2 físico. Nenhuma inscrição, login, envio ou submissão ocorreu.
+- Proximo passo concreto: Davi fornecer endpoint HTTPS de teste e registrar 20 falas (10 late, 5 move, 5 reply), com intencao esperada/confirmada e latencia ate CONFIRM.
 
 ## Sessao 25/11/2026 06:34 BRT — revalidacao local D1-D5
 
