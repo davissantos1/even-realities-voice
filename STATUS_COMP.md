@@ -416,3 +416,10 @@ PROXIMO_PASSO: Davi fornecer endpoint HTTPS e medir 20 falas humanas (10 late, 5
 - Revisão de segurança do escopo atual: árvore sem diff de código; último commit só atualizou relatórios. Inspeção do backend não reproduziu novo defeito. Gate N3: 5 falhas e 1 aviso (ADRs, placeholders de threat model/risk register, data de revisão, achado cruzado aberto e retrospectiva ausente).
 - Validação: `OMP_NUM_THREADS=4 node --test app/test/*.test.mjs server/test/*.test.mjs` — 22/22; build OK; smoke PASSOU 11/11; `NEXTUP_API_URL=https://nextup.example.com OMP_NUM_THREADS=4 npm run pack` — 37.319 bytes; `npm audit --audit-level=moderate` — 0 vulnerabilidades. A primeira chamada de testes usou glob relativo em `app/` e encontrou zero; repetida da raiz com 22/22.
 - Sem novo score humano: `example.com` só valida empacotamento; STT humano, OAuth/escritas Google e G2 físico continuam sem evidência. Nenhuma alteração funcional nesta sessão. Próximo passo: Davi provisionar endpoint HTTPS e rodar a bateria de 20 falas.
+
+## Sessão 24/11/2026 23:53 BRT — revalidação D1–D5
+
+- ALT_FEITO: D1–D5 permanecem concluídos conforme registros anteriores; não alterei código nem inventei métrica de rubrica.
+- Validação: `OMP_NUM_THREADS=4 node --test app/test/*.test.mjs server/test/*.test.mjs` — 22/22; em `app/`, `OMP_NUM_THREADS=4 npm run build` — OK; `OMP_NUM_THREADS=4 npm run smoke` — PASSOU 11/11; `npm audit --audit-level=moderate` — 0 vulnerabilidades; `OMP_NUM_THREADS=4 make security` — gitleaks sem leaks em 53 commits, audit 0 e Semgrep sem achados; `python3 scripts/gate_check.py --full` — 0 falhas/1 aviso (retrospectiva ausente); `git diff --check` — limpo.
+- O smoke atualizou `sim_shots/REPORT.md`; nenhum processo Vite, simulador ou backend ficou ativo. Sem avanço de score humano/externo: endpoint HTTPS, 20 falas humanas, OAuth/escritas Google e G2 físico continuam sem medição.
+- Próximo passo concreto: Davi fornecer endpoint HTTPS real e executar 10 falas late, 5 move e 5 reply, anotando intenção e latência até CONFIRM.
