@@ -1,5 +1,12 @@
-MELHOR_SCORE: QA local 22/22 testes + build OK + smoke oficial 11/11 + make security sem achados (25/11/2026 17:43 BRT); métricas humanas/externas não medidas
+MELHOR_SCORE: QA local 22/22 testes + build OK + smoke oficial 11/11 + segurança sem achados (25/11/2026 18:15 BRT); métricas humanas/externas não medidas
 PROXIMO_PASSO: Davi fornecer endpoint HTTPS e registrar 20 falas humanas (10 late, 5 move, 5 reply) com intenção e latência até CONFIRM; gravar Undo ao vivo para o vídeo
+
+## Sessão 25/11/2026 18:15 BRT — revalidação e status de D3
+
+- ALT_FEITO: revalidei D1–D5 locais sem declarar D3 concluído; plano Forja seguido. `EvenRealities.md` não existe na pasta validacao; usei `DoraHacks_EvenRealities.md` para registrar a sessão.
+- Evidência: `OMP_NUM_THREADS=4 TMPDIR="$PWD/.tmp" node --test app/test/*.test.mjs server/test/*.test.mjs` — 22/22; `cd app && OMP_NUM_THREADS=4 TMPDIR="../.tmp" npm run build` — OK; `cd app && OMP_NUM_THREADS=4 TMPDIR="../.tmp" npm run smoke` — PASSOU 11/11, 0 erros no console, relatório `sim_shots/REPORT.md` às 21:15:14 UTC (18:15 BRT); `make security` — gitleaks sem achados em 86 commits, `npm audit` 0 vulnerabilidades e Semgrep sem achados; `python3 scripts/gate_check.py --full` — 0 falhas/1 aviso (retrospectiva ausente); `git diff --check` — limpo.
+- D3 permanece sem métrica: não há 20 falas humanas; testes do parser, build e smoke não contam como acurácia/latência. OAuth e escritas Google reais e G2 físico seguem sem validação. O teste de processos encontrou somente o próprio comando de inspeção; nenhuma aplicação ficou ativa. Nenhuma conta, inscrição, login, envio ou submissão ocorreu.
+- Próximo passo concreto: Davi falar 20 comandos (10 late, 5 move, 5 reply), anotando intenção esperada/confirmada e latência até CONFIRM; depois registrar a cena Undo ao vivo para o vídeo.
 
 ## Sessão 25/11/2026 17:43 BRT — revalidação de fechamento
 
