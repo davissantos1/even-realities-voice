@@ -1,5 +1,13 @@
-MELHOR_SCORE: smoke 11/11; testes app+backend 22/22; empacotamento configurável verificado (host de exemplo, não produção); voz sem métrica humana
+MELHOR_SCORE: smoke 11/11; testes app+backend 22/22; build OK; pacote 37.319 bytes; voz sem métrica humana
 PROXIMO_PASSO: Davi fornecer endpoint HTTPS real e medir 20 falas humanas para validar G2 e STT
+
+## Sessão 24/11/2026 — QA D1–D5
+
+- ALT_FEITO: D1–D5 continuam implementados conforme os registros anteriores; revisão e QA repetidos sem mudança de código. D3 não tem métrica humana porque as 20 falas não foram fornecidas.
+- Validação: da raiz, `OMP_NUM_THREADS=4 node --test app/test/*.test.mjs server/test/*.test.mjs` — 22/22; em `app/`, `OMP_NUM_THREADS=4 npm run build` — OK; `OMP_NUM_THREADS=4 npm run smoke` — PASSOU 11/11; pacote com URL reservada `https://nextup.example.com` — 37.319 bytes; `npm audit --audit-level=moderate` — 0 vulnerabilidades; `git diff --check` — limpo.
+- Uma primeira invocação dos testes foi feita no diretório `app/` com glob incorreto e encontrou 0; a repetição na raiz correta executou 22/22. O smoke atualizou `sim_shots/REPORT.md`; nenhum processo Vite, simulador ou backend ficou ativo.
+- Tentativas sem avanço de score: não há endpoint HTTPS real nem 20 falas humanas; OAuth/escritas Google e hardware G2 seguem sem evidência real. A URL `example.com` serve apenas para verificar geração do pacote. Gate N3 mantém 5 falhas e 1 aviso de governança documentados.
+- Próximo passo concreto: Davi fornecer endpoint real e executar 10 comandos late, 5 move e 5 reply, anotando intenção esperada/confirmada e latência até CONFIRM.
 
 ## Sessão 24/11/2026 22:08 BRT — limite no endpoint Undo
 
