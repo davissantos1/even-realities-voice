@@ -1,4 +1,4 @@
-MELHOR_SCORE: testes app+backend 22/22; smoke PASSOU 11/11; make security PASSOU; gate N3 0 falhas/1 aviso; voz sem métrica humana
+MELHOR_SCORE: testes app+backend 22/22; build OK; smoke PASSOU 11/11; make security PASSOU; gate N3 0 falhas/1 aviso; voz sem métrica humana
 PROXIMO_PASSO: Davi fornecer endpoint HTTPS e medir 20 falas humanas (10 late, 5 move, 5 reply) com intenção e latência até CONFIRM
 
 ## Sessão 25/11/2026 01:36 BRT — revalidação D1–D5
@@ -459,3 +459,10 @@ PROXIMO_PASSO: Davi fornecer endpoint HTTPS e medir 20 falas humanas (10 late, 5
 - Evidência: `OMP_NUM_THREADS=4 node --test app/test/*.test.mjs server/test/*.test.mjs` — 22/22; `cd app && OMP_NUM_THREADS=4 npm run build` — OK; `cd app && OMP_NUM_THREADS=4 npm run smoke` — PASSOU 11/11; `OMP_NUM_THREADS=4 make security` — gitleaks sem vazamentos em 58 commits, npm audit 0 vulnerabilidades e Semgrep sem achados; `python3 scripts/gate_check.py --full` — 0 falhas/1 aviso (retrospectiva ausente); `git diff --check` — limpo.
 - O smoke atualizou `sim_shots/REPORT.md`; verificação de processos não encontrou Vite, simulador ou backend ativos. OAuth/escritas Google reais, 20 falas humanas e G2 físico continuam sem medição. Nenhuma conta, inscrição ou submissão foi feita.
 - Próximo passo concreto: Davi fornecer endpoint HTTPS de teste e gravar 20 falas (10 late, 5 move, 5 reply), medindo intenção confirmada e latência até CONFIRM.
+
+## Sessão 25/11/2026 03:15 BRT — revalidação Forja D1–D5
+
+- ALT_FEITO: D1–D5 continuam implementados; nenhum item do plano permanece em aberto no checkout, e não surgiram dados para medir OAuth real, STT humano ou hardware G2.
+- Evidência: `OMP_NUM_THREADS=4 python3 scripts/gate_check.py --full` — 0 falhas/1 aviso (retrospectiva ausente); `OMP_NUM_THREADS=4 node --test app/test/*.test.mjs server/test/*.test.mjs` — 22/22; `cd app && OMP_NUM_THREADS=4 npm run build` — OK; `cd app && OMP_NUM_THREADS=4 npm run smoke` — PASSOU 11/11; `OMP_NUM_THREADS=4 make security` — gitleaks sem vazamentos em 59 commits, `npm audit` 0 vulnerabilidades e Semgrep sem achados; `git diff --check` — limpo.
+- Tentativas sem avanço de métrica: não há endpoint HTTPS, amostras das 20 falas ou dispositivo G2 disponível; por isso não foi atribuída pontuação de voz/integracão real. Smoke, mocks e bundle não substituem essas medidas.
+- O smoke atualizou `sim_shots/REPORT.md`. Nenhuma inscrição, login, OAuth, envio Google ou submissão ocorreu. Próximo passo concreto depende do Davi: fornecer endpoint HTTPS e medir 10 falas late, 5 move e 5 reply, incluindo intenção esperada/confirmada e latência até CONFIRM.
