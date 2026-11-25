@@ -1,5 +1,13 @@
-MELHOR_SCORE: suíte app+backend 22/22; build OK; smoke oficial 11/11; gate N3 0 falhas/1 aviso; segurança sem leaks/achados (25/11/2026 04:56 BRT)
-PROXIMO_PASSO: Davi fornecer endpoint HTTPS e 20 falas; SDK 0.0.16 não documenta abertura de URL, então join link permanece texto
+MELHOR_SCORE: suíte app+backend 22/22; build OK; smoke oficial 11/11; gate N3 0 falhas/1 aviso; segurança sem leaks/achados (25/11/2026 05:30 BRT)
+PROXIMO_PASSO: Davi fornecer endpoint HTTPS e 20 falas (10 late, 5 move, 5 reply) para medir intenção e latência até CONFIRM
+
+## Sessão 25/11/2026 05:30 BRT — revalidação local D1–D5
+
+- ALT_FEITO: D1–D5 continuam implementados; nenhuma falha nova reproduzível apareceu na revisão do fluxo. O próximo ganho de rubrica depende de endpoint HTTPS, amostras de fala humanas e/ou conta de teste Google, ainda não fornecidos.
+- Evidência: `OMP_NUM_THREADS=4 node --test app/test/*.test.mjs server/test/*.test.mjs` — 22/22; `cd app && OMP_NUM_THREADS=4 npm run build` — OK; `cd app && OMP_NUM_THREADS=4 npm run smoke` — PASSOU 11/11; `OMP_NUM_THREADS=4 make security` — gitleaks sem leaks em 63 commits, npm audit 0 vulnerabilidades e Semgrep sem achados; `OMP_NUM_THREADS=4 python3 scripts/gate_check.py --full` — 0 falhas/1 aviso (retrospectiva ausente); `git diff --check` — limpo.
+- Tentativa sem avanço de métrica: smoke, mocks e build não medem OAuth/escritas Google reais nem acurácia/latência de STT; não atribuí score humano/externo. A inspeção anterior do SDK permanece válida: não há API declarada para abrir URL.
+- Smoke atualizou `sim_shots/REPORT.md`. `pgrep` não encontrou processo de app; a saída foi apenas do próprio comando de inspeção. Nenhuma conta, inscrição, envio ou submissão ocorreu.
+- Próximo passo concreto: Davi fornecer endpoint HTTPS de teste e registrar 20 falas (10 late, 5 move, 5 reply), com intenção esperada/confirmada e latência até CONFIRM.
 
 ## Sessão 25/11/2026 04:56 BRT — capacidade de abrir link
 
