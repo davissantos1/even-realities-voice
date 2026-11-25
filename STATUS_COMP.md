@@ -1,4 +1,4 @@
-MELHOR_SCORE: suite app+backend 22/22; build OK; smoke oficial 11/11; pack 37.319 bytes; seguranca sem leaks/achados; gate N3 0 falhas/1 aviso (25/11/2026 07:42 BRT)
+MELHOR_SCORE: testes app+backend 22/22; build OK; smoke oficial 11/11; pack 37.319 bytes; seguranca sem leaks/achados; gate N3 0 falhas/1 aviso (25/11/2026 08:15 BRT)
 PROXIMO_PASSO: Davi fornecer endpoint HTTPS e registrar 20 falas humanas para medir intencao e latencia ate CONFIRM
 
 ## Sessao 25/11/2026 07:42 BRT — entrega D4 e revalidacao
@@ -526,3 +526,10 @@ PROXIMO_PASSO: Davi fornecer endpoint HTTPS e registrar 20 falas humanas para me
 - Evidencia: `OMP_NUM_THREADS=4 node --test app/test/*.test.mjs server/test/*.test.mjs` — 22/22; `cd app && OMP_NUM_THREADS=4 npm run build` — OK; `cd app && OMP_NUM_THREADS=4 npm run smoke` — PASSOU 11/11; `OMP_NUM_THREADS=4 python3 scripts/gate_check.py --full` — 0 falhas/1 aviso (retrospectiva ausente); `OMP_NUM_THREADS=4 make security` — gitleaks sem vazamentos em 66 commits, npm audit 0 vulnerabilidades e Semgrep sem achados; `git diff --check` — limpo.
 - Smoke atualizou `sim_shots/REPORT.md`. Busca local nao encontrou audio humano. Mock, build e smoke nao medem OAuth/escrita Google real nem acuracia/latencia STT; nenhum score externo foi inferido. A verificacao de processos nao encontrou servicos do app ativos (as unicas correspondencias foram os comandos de inspecao).
 - Nenhuma inscricao, login, envio ou submissao ocorreu. Proximo passo concreto: Davi fornecer endpoint HTTPS de teste e registrar 20 falas (10 late, 5 move, 5 reply), anotando intencao esperada/confirmada e latencia ate CONFIRM.
+
+## Sessao 25/11/2026 08:15 BRT — revalidacao local D1-D5
+
+- ALT_FEITO: D1-D5 continuam implementados; nenhum novo insumo humano, endpoint HTTPS ou conta de teste Google foi encontrado para medir a integracao real ou voz. Nenhuma metrica humana/externa foi inferida.
+- Evidencia: `OMP_NUM_THREADS=4 node --test app/test/*.test.mjs server/test/*.test.mjs` — 22/22; `cd app && OMP_NUM_THREADS=4 npm run build` — OK; `cd app && OMP_NUM_THREADS=4 npm run smoke` — PASSOU 11/11; `cd app && NEXTUP_API_URL=https://nextup.example.com OMP_NUM_THREADS=4 npm run pack` — 37.319 bytes; `OMP_NUM_THREADS=4 make security` — gitleaks sem vazamentos em 68 commits, npm audit 0 vulnerabilidades e Semgrep sem achados; `OMP_NUM_THREADS=4 python3 scripts/gate_check.py --full` — 0 falhas/1 aviso (retrospectiva ausente); `git diff --check` — limpo.
+- O smoke atualizou `sim_shots/REPORT.md`; nenhuma aplicacao ou simulador ficou ativo (a busca `pgrep` encontrou somente o proprio comando de verificacao). O dominio reservado valida somente empacotamento. OAuth/escritas Google reais, 20 falas humanas, endpoint HTTPS acessivel e G2 fisico seguem sem validacao. Nenhuma inscricao, login, envio ou submissao ocorreu.
+- Proximo passo concreto: Davi fornecer endpoint HTTPS de teste e registrar 20 falas (10 late, 5 move, 5 reply), com intencao esperada/confirmada e latencia ate CONFIRM.
