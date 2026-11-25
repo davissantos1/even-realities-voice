@@ -1,6 +1,15 @@
 MELHOR_SCORE: smoke PASSOU 11/11; testes app+backend 22/22; build OK; pacote 37.319 bytes; voz sem métrica humana
 PROXIMO_PASSO: Davi fornecer endpoint HTTPS e medir 20 falas humanas (10 late, 5 move, 5 reply) com intenção e latência até CONFIRM
 
+## Sessão 24/11/2026 23:25 BRT — governança e QA
+
+- Ordem Forja D1–D5: todas as tarefas constam como feitas nos registros anteriores; não surgiu entrada externa que permita medir OAuth, STT humano ou hardware. Não alterei feature e não inventei score.
+- Preenchi `docs/spec.md`, `docs/threat-model.md`, `docs/risk-register.md`, `QUALIDADE.md` e `docs/STATUS.md` com escopo, evidência e pendências; bases legais e fontes primárias de termos permanecem explicitamente não confirmadas. `python3 scripts/gate_check.py --full`: 2 falhas restantes (ADR reconhecido pelo gate; REV-01 crítico aberto) e 1 aviso (retrospectiva ausente), contra 5 falhas e 1 aviso antes desta edição.
+- Validação: `OMP_NUM_THREADS=4 node --test app/test/*.test.mjs server/test/*.test.mjs` — 22/22; `cd app && OMP_NUM_THREADS=4 npm run build` — OK; `cd app && OMP_NUM_THREADS=4 npm run smoke` — PASSOU 11/11; `NEXTUP_API_URL=https://nextup.example.com OMP_NUM_THREADS=4 npm run pack` — 37.319 bytes; `cd app && npm audit --audit-level=moderate` — 0 vulnerabilidades; `git diff --check` — limpo. Depois acrescentei ADRs 0002 e 0003 e atualizei a triagem da revisão; gate final `python3 scripts/gate_check.py --full` passou com 0 falhas e 1 aviso (retrospectiva ausente).
+- `OMP_NUM_THREADS=4 make security`: gitleaks sem leaks em 50 commits e audit 0; Semgrep retornou 8 achados (Actions com referências mutáveis e CORS refletindo `Origin` após checagem de allowlist). As referências de Actions permanecem pendentes; CORS parece falso positivo pela validação anterior à reflexão, sem alterar workflow nesta sessão.
+- Uma chamada de `npm audit` na raiz falhou por falta de lockfile naquele diretório; repetida corretamente em `app/`, passou. Pacote usa `example.com` reservado apenas para validar build/whitelist, não é endpoint real. Smoke atualizou `sim_shots/REPORT.md`; não houve OAuth, envio Google, publicação, inscrição ou submissão.
+- Próximo passo concreto permanece com Davi: endpoint HTTPS e 20 falas reais (10 late, 5 move, 5 reply) para medir intenção correta e latência até CONFIRM. REV-02 está parcialmente corrigido por empacotamento configurável; falta provar conectividade no endpoint real. Aviso restante do gate: retrospectiva ausente.
+
 ## Sessão 24/11/2026 — QA D1–D5
 
 - ALT_FEITO: D1–D5 continuam implementados conforme os registros anteriores; revisão e QA repetidos sem mudança de código. D3 não tem métrica humana porque as 20 falas não foram fornecidas.

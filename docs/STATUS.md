@@ -1,11 +1,19 @@
 # STATUS
 
-Regra: toda afirmação de resultado traz o comando e a data entre crases, ou o rótulo `[SIMULADO]` / `[NÃO MEDIDO]`. O gate reprova linha com "passou", "validado", "aprovado", "pronto" ou "100%" sem isso.
+Regra: toda afirmação de resultado traz o comando e a data entre crases, ou o rótulo `[SIMULADO]` / `[NÃO MEDIDO]`.
 
-## Estado
-- Suíte: `make test` em <data>: <resultado>
-- Segurança: `make security` em <data>: <resultado>
-- Gate de aceite: [NÃO MEDIDO]
+## Estado — 2026-11-24 BRT
+
+- Suíte: `OMP_NUM_THREADS=4 node --test app/test/*.test.mjs server/test/*.test.mjs` em `2026-11-24`: 22/22.
+- Build: `cd app && OMP_NUM_THREADS=4 npm run build` em `2026-11-24`: OK.
+- Smoke: `cd app && OMP_NUM_THREADS=4 npm run smoke` em `2026-11-24`: 11/11; simulador oficial, dados fictícios.
+- Pacote: `NEXTUP_API_URL=https://nextup.example.com OMP_NUM_THREADS=4 npm run pack` em `2026-11-24`: `.ehpk` 37.319 bytes. `[SIMULADO]` host reservado; não comprova backend implantado.
+- Dependências: `cd app && npm audit --audit-level=moderate` em `2026-11-24`: 0 vulnerabilidades.
+- Segurança: `OMP_NUM_THREADS=4 make security` em `2026-11-24`: gitleaks sem leaks e audit 0; Semgrep bloqueou por tags mutáveis nas Actions e achado CORS em linha protegida por allowlist, ainda requer correção/revisão.
+- Gate: `python3 scripts/gate_check.py --full` em `2026-11-24`: 0 falhas e 1 aviso (retrospectiva ausente); REV-02 continua parcialmente corrigido até existir endpoint HTTPS e validação de conectividade.
+- Voz: `[NÃO MEDIDO]` acurácia e p50/p95; faltam endpoint HTTPS e 20 falas humanas. OAuth/escritas Google reais e G2 físico também `[NÃO MEDIDO]`.
 
 ## Pendências e portões do Davi
-<listar>
+
+- Fornecer endpoint HTTPS e executar 10 falas late, 5 move e 5 reply; registrar intenção confirmada e latência até CONFIRM.
+- Verificar fonte primária e decidir inscrição/aceite das regras, OAuth real, publicação de backend/repositório e envio. O agente não executa esses portões.
