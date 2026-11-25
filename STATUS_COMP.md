@@ -1,4 +1,4 @@
-MELHOR_SCORE: QA local 22/22 testes + build OK + smoke oficial 11/11 + segurança N3 sem falhas (25/11/2026 11:36 BRT); métrica humana/externa não medida
+MELHOR_SCORE: QA local 22/22 testes + build OK + smoke oficial 11/11 + segurança N3 sem falhas (25/11/2026 12:09 BRT); métrica humana/externa não medida
 PROXIMO_PASSO: Davi fornecer endpoint HTTPS de teste e registrar 20 falas humanas (10 late, 5 move, 5 reply) com intenção e latência até CONFIRM
 
 ## Sessão 25/11/2026 11:36 BRT — revisão do roteiro e QA
@@ -577,3 +577,10 @@ PROXIMO_PASSO: Davi fornecer endpoint HTTPS de teste e registrar 20 falas humana
 - Evidências: `OMP_NUM_THREADS=4 python3 scripts/gate_check.py --full` — 0 falhas/1 aviso (retrospectiva ausente); `OMP_NUM_THREADS=4 node --test app/test/*.test.mjs server/test/*.test.mjs` — 22/22; `cd app && OMP_NUM_THREADS=4 npm run build` — OK; `cd app && OMP_NUM_THREADS=4 npm run smoke` — SMOKE OK, 11 passos; `OMP_NUM_THREADS=4 make security` — gitleaks sem vazamentos em 73 commits, npm audit 0 vulnerabilidades, Semgrep sem achados; `git diff --check` — limpo.
 - O smoke atualizou `app/sim_shots/REPORT.md`; inspeção de processos não encontrou processos do app (apenas o comando de inspeção). Nenhuma conta, inscrição, login, envio ou submissão ocorreu.
 - Próximo passo concreto depende do Davi: fornecer endpoint HTTPS de teste e registrar 20 falas (10 late, 5 move, 5 reply), anotando intenção esperada/confirmada e latência até CONFIRM.
+
+## Sessão 25/11/2026 12:09 BRT — revalidação D1–D5
+
+- ALT_FEITO: D1–D5 seguem implementados; revisão sem endpoint, conta de teste Google, dispositivo G2 ou novas falas humanas não encontrou ação local capaz de medir outra rubrica.
+- Evidência: `OMP_NUM_THREADS=4 TMPDIR="$PWD/.tmp" node --test app/test/*.test.mjs server/test/*.test.mjs` — 22/22; `cd app && OMP_NUM_THREADS=4 TMPDIR="../.tmp" npm run build` — OK; `cd app && OMP_NUM_THREADS=4 TMPDIR="../.tmp" npm run smoke` — PASSOU 11/11; `OMP_NUM_THREADS=4 TMPDIR="$PWD/.tmp" make security` — gitleaks sem achados em 75 commits, `npm audit` 0 vulnerabilidades e Semgrep sem achados; gate N3 — 0 falhas/1 aviso (retrospectiva ausente); `git diff --check` — limpo.
+- O smoke atualizou `app/sim_shots/REPORT.md`; a inspeção final encontrou apenas o próprio comando de checagem, sem processos da aplicação. OAuth/escritas Google reais, STT com 20 falas humanas, endpoint HTTPS e G2 físico continuam sem validação; nenhum score externo foi inferido. Nenhuma conta, inscrição, login, envio ou submissão ocorreu.
+- Próximo passo concreto: Davi fornecer endpoint HTTPS de teste e registrar 20 falas (10 late, 5 move, 5 reply), anotando intenção esperada/confirmada e latência até CONFIRM.
