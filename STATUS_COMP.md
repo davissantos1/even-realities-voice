@@ -1,4 +1,4 @@
-MELHOR_SCORE: QA local 22/22 testes + build OK + smoke oficial 11/11 + make security sem achados (25/11/2026 16:36 BRT); métricas humanas/externas não medidas
+MELHOR_SCORE: QA local 22/22 testes + build OK + smoke oficial 11/11 + make security sem achados (25/11/2026 17:10 BRT); métricas humanas/externas não medidas
 PROXIMO_PASSO: Davi fornecer endpoint HTTPS de teste e registrar 20 falas humanas (10 late, 5 move, 5 reply) com intenção e latência até CONFIRM; gravar Undo ao vivo para o vídeo
 
 ## Sessão 25/11/2026 15:31 BRT — retomada e revalidação local
@@ -641,3 +641,10 @@ PROXIMO_PASSO: Davi fornecer endpoint HTTPS de teste e registrar 20 falas humana
 - Evidências: `OMP_NUM_THREADS=4 TMPDIR="$PWD/.tmp" python3 scripts/gate_check.py --full` — 0 falhas/1 aviso (retrospectiva ausente); testes app+backend — 22/22; `npm run build` — OK; `npm run smoke` — PASSOU 11/11, 0 erros no console; `make security` — gitleaks sem achados em 83 commits, `npm audit` 0 vulnerabilidades e Semgrep sem achados; `git diff --check` — limpo. Smoke reportado em `sim_shots/REPORT.md` às 19:36:07 UTC.
 - O smoke cobriu fluxo demo de late e reply, não OAuth nem escrita Google real. Sem endpoint HTTPS, conta Google de teste autorizada, 20 falas humanas e G2, não há métrica válida de execução real/voz/hardware; nenhuma foi inferida. Não houve inscrição, login, envio ou submissão. Nenhum processo do app/simulador/backend ficou ativo.
 - Próximo passo: Davi fornecer endpoint HTTPS de teste e registrar intenção esperada/confirmada e latência até CONFIRM nas 20 falas (10 late, 5 move, 5 reply); gravar ao vivo a cena Undo para o vídeo.
+
+## Sessão 25/11/2026 17:10 BRT — revalidação QA e segurança
+
+- ALT_FEITO: D1–D5 seguem concluídos; revalidei gates locais conforme o plano Forja.
+- Evidências: `OMP_NUM_THREADS=4 TMPDIR="$PWD/.tmp" python3 scripts/gate_check.py --full` — 0 falhas/1 aviso (retrospectiva ausente); `node --test app/test/*.test.mjs server/test/*.test.mjs` — 22/22; `npm run build` — OK; `npm run smoke` — PASSOU 11/11; `make security` — gitleaks sem achados em 84 commits, `npm audit` 0 vulnerabilidades e Semgrep sem achados; `git diff --check` limpo. Smoke atualizou `app/sim_shots/REPORT.md`.
+- A busca de processos encontrou apenas os próprios comandos de inspeção, sem Vite, simulador ou backend da aplicação ativos. Não surgiu fonte para medir OAuth/escrita Google real, 20 falas humanas ou G2; não inferi score humano/externo. Nenhuma inscrição, login, envio ou submissão ocorreu.
+- Próximo passo: Davi fornecer endpoint HTTPS de teste e registrar intenção esperada/confirmada e latência até CONFIRM nas 20 falas; gravar ao vivo a cena Undo.
