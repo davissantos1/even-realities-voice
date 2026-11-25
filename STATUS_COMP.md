@@ -1,5 +1,14 @@
-MELHOR_SCORE: smoke 11/11; backend 19/19; empacotamento configurável verificado (host de exemplo, não produção); voz sem métrica humana
+MELHOR_SCORE: smoke 11/11; testes app+backend 22/22; empacotamento configurável verificado (host de exemplo, não produção); voz sem métrica humana
 PROXIMO_PASSO: Davi fornecer endpoint HTTPS real e medir 20 falas humanas para validar G2 e STT
+
+## Sessão 24/11/2026 22:08 BRT — limite no endpoint Undo
+
+- REV-07: `/api/action/undo` agora rejeita corpo acima de 10 KB com HTTP 413 antes de fazer parse; limite impede crescimento indefinido de memória por requisições grandes.
+- TDD: novo teste de integração primeiro falhou (respondeu 409 ao corpo de 10 KB+), depois passou com `{ error: 'Action payload too large' }`.
+- Validação: `OMP_NUM_THREADS=4 node --test server/test/*.test.mjs` — 20/20; `OMP_NUM_THREADS=4 npm run build` — OK; `npm audit --audit-level=moderate` — 0 vulnerabilidades; `OMP_NUM_THREADS=4 npm run smoke` — PASSOU 11/11; `NEXTUP_API_URL=https://nextup.example.com OMP_NUM_THREADS=4 npm run pack` — `.ehpk` 37.319 bytes; `git diff --check` — limpo. Nenhum serviço do smoke permaneceu ativo.
+- Suíte conjunta app+backend: 22/22. `python3 scripts/gate_check.py --full`: 5 falhas e 1 aviso ainda por governança N3 (ADRs, placeholders e revisão cruzada); REV-07 foi fechado no reteste, mas REV-01 permanece aberto.
+- O pacote usou `example.com` reservado apenas para validar build/whitelist; não comprova backend real. STT permanece sem métrica humana. Tentativas que não avançaram: endpoint real, OAuth/escritas Google reais, hardware G2 e bateria de 20 falas ainda dependem do Davi.
+- Próximo passo: Davi provisionar/fornecer endpoint HTTPS e coletar as 20 falas humanas (10 late, 5 move, 5 reply); depois recalcular acurácia e latências p50/p95.
 
 ## Sessão 24/11/2026 21:26 BRT — gate e execução reproduzível
 

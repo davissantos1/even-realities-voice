@@ -209,6 +209,17 @@ test('queued action can be undone before execution', async () => {
   assert.equal((await status.json()).status, 'undone')
 })
 
+test('undo rejects oversized request bodies before parsing them', async () => {
+  const base = `http://127.0.0.1:${server.address().port}`
+  const response = await fetch(`${base}/api/action/undo`, {
+    method: 'POST',
+    headers: { 'content-type': 'application/json' },
+    body: JSON.stringify({ actionId: 'missing', padding: 'x'.repeat(10000) }),
+  })
+  assert.equal(response.status, 413)
+  assert.deepEqual(await response.json(), { error: 'Action payload too large' })
+})
+
 test('confirmed demo action executes after the five-second undo window', async () => {
   const base = `http://127.0.0.1:${server.address().port}`
   const queued = await fetch(`${base}/api/action`, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ type: 'late', eventId: 'evt-1', minutes: 5 }) }).then(r => r.json())

@@ -455,7 +455,7 @@ export const server = http.createServer(async (req, res) => {
       return send(res, pending ? 200 : 404, pending ? { status: pending.status, toast: pending.toast } : { error: 'action not found' })
     }
     if (req.method === 'POST' && req.url === '/api/action/undo') {
-      let raw = ''; for await (const c of req) raw += c
+      let raw = ''; for await (const c of req) { raw += c; if (raw.length > 10000) return send(res, 413, { error: 'Action payload too large' }) }
       const { actionId } = JSON.parse(raw || '{}'), pending = pendingActions.get(actionId)
       if (!pending || pending.status !== 'pending') return send(res, 409, { ok: false, toast: pending?.status === 'executing' ? 'Action already in progress' : 'Undo window expired' })
       clearTimeout(pending.timer); pending.status = 'undone'; pending.toast = 'Action undone'
