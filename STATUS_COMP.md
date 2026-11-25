@@ -1,5 +1,12 @@
-MELHOR_SCORE: suíte app+backend 22/22; build OK; smoke oficial 11/11; gate N3 0 falhas/1 aviso; segurança sem leaks/achados (25/11/2026 04:22 BRT)
-PROXIMO_PASSO: verificar se o SDK permite abrir o join link e obter do Davi endpoint HTTPS + 20 falas para medir intenção/latência
+MELHOR_SCORE: suíte app+backend 22/22; build OK; smoke oficial 11/11; gate N3 0 falhas/1 aviso; segurança sem leaks/achados (25/11/2026 04:56 BRT)
+PROXIMO_PASSO: Davi fornecer endpoint HTTPS e 20 falas; SDK 0.0.16 não documenta abertura de URL, então join link permanece texto
+
+## Sessão 25/11/2026 04:56 BRT — capacidade de abrir link
+
+- Segui `plano-forja_EvenRealities.md` e a ordem D1–D5 de `PLANO.md`; o item da sessão era verificar a API do SDK para ação no link da reunião.
+- Leitura completa de `app/node_modules/@evenrealities/even_hub_sdk/dist/index.d.ts`: `EvenAppMethod` e `EvenAppBridge` não declaram abertura de URL, navegador ou deep link. O cartão mantém `Join: <URL>` como texto; não acrescentei comportamento sem API suportada.
+- O resultado e a limitação foram acrescentados ao fim de `validacao/DoraHacks_EvenRealities.md`. D1–D5 continuam implementados; rubrica humana/externa não avançou nesta rodada. Próximo passo: Davi fornecer endpoint HTTPS e executar 20 falas (10 late, 5 move, 5 reply), anotando intenção e latência até CONFIRM.
+- Evidência desta rodada: `OMP_NUM_THREADS=4 python3 scripts/gate_check.py --full` — 0 falhas/1 aviso (retrospectiva ausente); `OMP_NUM_THREADS=4 node --test app/test/*.test.mjs server/test/*.test.mjs` — 22/22; `cd app && OMP_NUM_THREADS=4 npm run build` — OK; `cd app && OMP_NUM_THREADS=4 npm run smoke` — PASSOU 11/11; `OMP_NUM_THREADS=4 make security` — gitleaks sem leaks em 62 commits, audit 0 vulnerabilidades e Semgrep sem achados; `git diff --check` — limpo. Smoke atualizou `sim_shots/REPORT.md`; nenhum processo Vite/simulador/backend ficou ativo.
 
 ## Sessão 25/11/2026 03:49 BRT — revalidação e revisão D3
 
