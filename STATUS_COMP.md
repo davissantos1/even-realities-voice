@@ -1,4 +1,4 @@
-MELHOR_SCORE: suite app+backend 22/22; build OK; smoke oficial 11/11; gate N3 0 falhas/1 aviso; seguranca sem leaks/achados (25/11/2026 06:34 BRT)
+MELHOR_SCORE: suite app+backend 22/22; build OK; smoke oficial 11/11; gate N3 0 falhas/1 aviso; seguranca sem leaks/achados (25/11/2026 07:08 BRT)
 PROXIMO_PASSO: Davi fornecer endpoint HTTPS e registrar 20 falas humanas para medir intencao e latencia ate CONFIRM
 
 ## Sessao 25/11/2026 06:34 BRT — revalidacao local D1-D5
@@ -511,3 +511,10 @@ PROXIMO_PASSO: Davi fornecer endpoint HTTPS e registrar 20 falas humanas para me
 - Evidência: `OMP_NUM_THREADS=4 python3 scripts/gate_check.py --full` — 0 falhas/1 aviso; testes app+backend 22/22; build OK; smoke oficial PASSOU 11/11, 0 erros de console; `make security` — gitleaks sem vazamentos em 61 commits, audit 0 vulnerabilidades, Semgrep sem achados.
 - Sem nova métrica externa/humana: OAuth/escritas Google reais, 20 falas humanas e hardware G2 continuam não medidos. Smoke atualizou `sim_shots/REPORT.md`; nenhum processo do app ficou ativo. Nenhuma inscrição, login, envio ou submissão ocorreu.
 - Próximo passo concreto: confirmar suporte de abertura de link no SDK e, para pontuar STT real, Davi fornecer endpoint HTTPS e registrar 10 late, 5 move e 5 reply com intenção e latência até CONFIRM.
+
+## Sessao 25/11/2026 07:08 BRT — revalidacao final
+
+- ALT_FEITO: D1-D5 permanecem concluidos; revalidacao sem mudanca funcional, pois a proxima medida de rubrica depende de endpoint HTTPS e amostras humanas indisponiveis no checkout.
+- Evidencia: `OMP_NUM_THREADS=4 node --test app/test/*.test.mjs server/test/*.test.mjs` — 22/22; `cd app && OMP_NUM_THREADS=4 npm run build` — OK; `cd app && OMP_NUM_THREADS=4 npm run smoke` — PASSOU 11/11; `OMP_NUM_THREADS=4 python3 scripts/gate_check.py --full` — 0 falhas/1 aviso (retrospectiva ausente); `OMP_NUM_THREADS=4 make security` — gitleaks sem vazamentos em 66 commits, npm audit 0 vulnerabilidades e Semgrep sem achados; `git diff --check` — limpo.
+- Smoke atualizou `sim_shots/REPORT.md`. Busca local nao encontrou audio humano. Mock, build e smoke nao medem OAuth/escrita Google real nem acuracia/latencia STT; nenhum score externo foi inferido. A verificacao de processos nao encontrou servicos do app ativos (as unicas correspondencias foram os comandos de inspecao).
+- Nenhuma inscricao, login, envio ou submissao ocorreu. Proximo passo concreto: Davi fornecer endpoint HTTPS de teste e registrar 20 falas (10 late, 5 move, 5 reply), anotando intencao esperada/confirmada e latencia ate CONFIRM.
