@@ -1,4 +1,4 @@
-MELHOR_SCORE: QA local 22/22 testes + build OK + smoke oficial 11/11 (25/11/2026 09:20 BRT); métrica humana/externa não medida
+MELHOR_SCORE: QA local 22/22 testes + build OK + smoke oficial 11/11 + segurança N3 sem falhas (25/11/2026 09:55 BRT); métrica humana/externa não medida
 PROXIMO_PASSO: Davi fornecer endpoint HTTPS de teste e registrar 20 falas humanas (10 late, 5 move, 5 reply) com intenção e latência até CONFIRM
 
 ## Sessão 25/11/2026 09:20 BRT — QA local D1–D5
@@ -548,3 +548,10 @@ PROXIMO_PASSO: Davi fornecer endpoint HTTPS de teste e registrar 20 falas humana
 - Tentativa sem avanço de métrica da rubrica: sem endpoint HTTPS, 20 falas humanas, OAuth/escritas reais ou G2 físico, não há evidência nova de intenção/latência humana, integração Google real ou uso no hardware. Testes e smoke medem regressão e execução local, não nota do juiz; não atribuí score externo.
 - O smoke atualizou `sim_shots/REPORT.md` com o resultado 11/11. Nenhuma inscrição, conta, login, envio ou submissão foi feita.
 - Próximo passo concreto: Davi fornecer endpoint HTTPS de teste e registrar 20 falas (10 late, 5 move, 5 reply), anotando intenção esperada/confirmada e latência até CONFIRM.
+
+## Sessão 25/11/2026 09:55 BRT — QA local D1–D5
+
+- D1–D5 continuam implementados; revisão não encontrou defeito reproduzível adicional com impacto demonstrável na rubrica. Nenhuma mudança de código nesta rodada.
+- Evidência: `OMP_NUM_THREADS=4 node --test app/test/*.test.mjs server/test/*.test.mjs` — 22/22; `cd app && OMP_NUM_THREADS=4 npm run build` — OK; `cd app && OMP_NUM_THREADS=4 npm run smoke` — PASSOU 11/11; `OMP_NUM_THREADS=4 make security` — gitleaks sem achados em 71 commits, `npm audit` 0 vulnerabilidades e Semgrep sem achados; `OMP_NUM_THREADS=4 python3 scripts/gate_check.py --full` — 0 falhas/1 aviso (retrospectiva ausente); `git diff --check` — limpo.
+- Smoke atualizou `app/sim_shots/REPORT.md`; verificação não encontrou processo da aplicação ativo (apenas o próprio comando de inspeção). Testes com mocks, build e smoke não medem OAuth/escrita Google real, STT humano ou hardware G2; não atribuí score externo. Nenhuma inscrição, login, envio ou submissão ocorreu.
+- Próximo passo concreto: Davi fornecer endpoint HTTPS e registrar 20 falas (10 late, 5 move, 5 reply), com intenção esperada/confirmada e latência até CONFIRM.
