@@ -1,5 +1,5 @@
-MELHOR_SCORE: smoke 11/11; testes app+backend 22/22; build OK; pacote 37.319 bytes; voz sem métrica humana
-PROXIMO_PASSO: Davi fornecer endpoint HTTPS real e medir 20 falas humanas para validar G2 e STT
+MELHOR_SCORE: smoke PASSOU 11/11; testes app+backend 22/22; build OK; pacote 37.319 bytes; voz sem métrica humana
+PROXIMO_PASSO: Davi fornecer endpoint HTTPS e medir 20 falas humanas (10 late, 5 move, 5 reply) com intenção e latência até CONFIRM
 
 ## Sessão 24/11/2026 — QA D1–D5
 
@@ -385,3 +385,10 @@ PROXIMO_PASSO: Davi fornecer endpoint HTTPS real e medir 20 falas humanas para v
 - TDD: o teste de binding falhou antes da implementação; depois `node --test app/test/package-config.test.mjs` passou 2/2. Pacote gerado com `NEXTUP_API_URL=https://nextup.example.com` (37.319 bytes), apenas para validar a injeção; host reservado não comprova serviço real.
 - Validação: backend 19/19; build/pack OK; smoke 11/11; `npm audit --audit-level=moderate` 0 vulnerabilidades; `git diff --check` limpo. Não restaram serviços/simulador.
 - `ALT_FEITO: D4 — empacotamento parametrizado pela URL de backend (infra real ainda pendente).` Sem métrica nova de STT ou mudança em OAuth real. Próximo passo: Davi provisionar/fornecer endpoint e executar bateria de 20 falas humanas.
+
+## Sessão 24/11/2026 22:50 BRT — QA e rodada de segurança
+
+- ALT_FEITO: D1 — provider Google e pareamento; D2 — IA, escrita confirmada e Undo; D3 — voz/parser/menu (implementado; métrica humana pendente); D4 — UX/pacote/README; D5 — roteiro e submissão preparados. Nenhum envio/login externo realizado.
+- Revisão de segurança do escopo atual: árvore sem diff de código; último commit só atualizou relatórios. Inspeção do backend não reproduziu novo defeito. Gate N3: 5 falhas e 1 aviso (ADRs, placeholders de threat model/risk register, data de revisão, achado cruzado aberto e retrospectiva ausente).
+- Validação: `OMP_NUM_THREADS=4 node --test app/test/*.test.mjs server/test/*.test.mjs` — 22/22; build OK; smoke PASSOU 11/11; `NEXTUP_API_URL=https://nextup.example.com OMP_NUM_THREADS=4 npm run pack` — 37.319 bytes; `npm audit --audit-level=moderate` — 0 vulnerabilidades. A primeira chamada de testes usou glob relativo em `app/` e encontrou zero; repetida da raiz com 22/22.
+- Sem novo score humano: `example.com` só valida empacotamento; STT humano, OAuth/escritas Google e G2 físico continuam sem evidência. Nenhuma alteração funcional nesta sessão. Próximo passo: Davi provisionar endpoint HTTPS e rodar a bateria de 20 falas.
