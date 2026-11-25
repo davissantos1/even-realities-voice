@@ -1,5 +1,5 @@
-MELHOR_SCORE: QA local 2/2 STT + 22/22 testes app/backend + build OK + smoke oficial 11/11 + segurança sem achados (25/11/2026 19:59 BRT); métricas humanas/externas não medidas
-PROXIMO_PASSO: Davi fornecer endpoint HTTPS e registrar 20 falas humanas (10 late, 5 move, 5 reply) com intenção e latência até CONFIRM; gravar Undo ao vivo para o vídeo
+MELHOR_SCORE: QA local: 22/22 testes + build OK + smoke oficial 11/11 + gate N3 0 falhas/0 avisos + make security sem achados (25/11/2026 20:31 BRT); métricas humanas/externas não medidas
+PROXIMO_PASSO: Davi registrar 20 falas humanas com intenção/latência até CONFIRM e gravar Undo ao vivo; fornecer endpoint HTTPS e conta Google de teste se quiser validar integrações reais
 
 ## Sessão 25/11/2026 18:15 BRT — revalidação e status de D3
 
@@ -684,3 +684,10 @@ PROXIMO_PASSO: Davi fornecer endpoint HTTPS e registrar 20 falas humanas (10 lat
 - Evidência: `OMP_NUM_THREADS=4 TMPDIR="$PWD/.tmp" python3 scripts/test_stt_worker.py` — 2/2; `node --test app/test/*.test.mjs server/test/*.test.mjs` — 22/22; `cd app && npm run build` — OK; `cd app && npm run smoke` — PASSOU 11/11; `python3 scripts/gate_check.py --full` — 0 falhas/0 avisos; `make security` — gitleaks sem achados em 89 commits, `npm audit` 0 vulnerabilidades, Semgrep sem achados; `git diff --check` — limpo.
 - O smoke exercitou o provider demo. Não mediu OAuth/escrita Google real, acurácia/latência STT com 20 falas humanas nem G2 físico. Não inferi métrica humana ou score do júri; não houve inscrição, login, envio ou submissão. Nenhum processo da aplicação permaneceu ativo.
 - Próximo passo concreto: Davi fornecer endpoint HTTPS de teste e registrar intenção esperada/confirmada e latência até CONFIRM nas 20 falas (10 late, 5 move, 5 reply); gravar a cena Undo ao vivo.
+
+## Sessão 25/11/2026 20:31 BRT — retomada, QA e bloqueios de métrica
+
+- ALT_FEITO: D1–D5 seguem implementados conforme `PLANO.md`; segui `plano-forja_EvenRealities.md`. A pasta de validação não contém `EvenRealities.md`; acrescentei o resultado ao registro existente `DoraHacks_EvenRealities.md`.
+- Evidência local: `python3 scripts/gate_check.py --full` — 0 falhas/0 avisos; `node --test app/test/*.test.mjs server/test/*.test.mjs` — 22/22; `cd app && npm run build` — OK; `cd app && npm run smoke` — PASSOU 11/11, 0 erros no console (`sim_shots/REPORT.md`, 2026-11-25T23:31:02.400Z); `make security` — gitleaks sem achados em 90 commits, `npm audit` 0 vulnerabilidades, Semgrep sem achados.
+- Smoke e testes exercitam o provider demo/mocks; não medem OAuth/escrita Google real, acurácia/latência de fala humana nem G2. Busca local não encontrou áudio. Não inferi score externo/humano. Nenhuma conta, inscrição, login, envio ou submissão ocorreu.
+- Próximo passo concreto: Davi registrar 20 falas (10 late, 5 move, 5 reply), anotando intenção correta e latência até CONFIRM; fornecer endpoint HTTPS e conta Google de teste para integração real; gravar Undo ao vivo.
