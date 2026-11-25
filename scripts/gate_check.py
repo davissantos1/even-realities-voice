@@ -273,11 +273,11 @@ def check_retro(root: Path, level: str) -> Result:
 
 
 def check_tests_exist(root: Path) -> Result:
-    for d in ("tests", "test", "__tests__", "spec"):
+    for d in ("tests", "test", "__tests__", "spec", "server/test"):
         p = root / d
         if p.exists() and any(f.is_file() and f.name.lower() not in ("readme.md", ".gitkeep") for f in p.rglob("*")):
             return Result("TESTES", "existem testes", "PASS", d)
-    for pat in ("test_*.py", "*_test.py", "*.test.ts", "*.test.js", "*.spec.ts", "*_test.go"):
+    for pat in ("test_*.py", "*_test.py", "*.test.ts", "*.test.js", "*.test.mjs", "*.spec.ts", "*_test.go"):
         for f in root.rglob(pat):
             if not any(x in f.parts for x in (".venv", "venv", "node_modules", ".git", "site-packages")):
                 return Result("TESTES", "existem testes", "PASS", str(f.relative_to(root)))

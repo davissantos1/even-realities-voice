@@ -10,16 +10,17 @@ setup: ## Install dependencies / tooling
 	@echo "TODO: install deps"
 
 test: ## Run the test suite
-	@echo "TODO: run tests"
+	python3 scripts/test_gate_check.py
+	node --test server/test/*.test.mjs
 
 lint: ## Run linters / type checks
-	@echo "TODO: run linters"
+	cd app && npm run build
 
 fmt: ## Auto-format the code
 	@echo "TODO: run formatter"
 
 audit: ## Audit dependencies for known vulnerabilities
-	@echo "TODO: run dependency audit"
+	cd app && npm audit --audit-level=moderate
 
 # dist/PLACEHOLDER below makes upload-artifact/download-artifact round-trip in
 # cd.yml work out of the box; delete it once build produces a real artifact.

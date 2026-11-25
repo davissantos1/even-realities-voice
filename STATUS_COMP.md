@@ -1,5 +1,13 @@
-MELHOR_SCORE: smoke PASSOU 11/11; backend 19/19; build e pack OK (37.305 bytes); voz sem métrica humana
-PROXIMO_PASSO: Davi medir 20 falas humanas (10 late, 5 move, 5 reply), registrando intenção confirmada e p50/p95 até CONFIRM
+MELHOR_SCORE: smoke PASSOU 11/11; backend 19/19; Make test/lint/audit OK; pack 37.305 bytes; voz sem métrica humana
+PROXIMO_PASSO: Davi medir 20 falas humanas e decidir/provisionar backend HTTPS para substituir o endpoint fictício do pacote
+
+## Sessão 24/11/2026 21:26 BRT — gate e execução reproduzível
+
+- Mantive a ordem D1–D5: todos estão registrados como implementados; D3 continua sem avaliação humana. Corrigi a descoberta de testes N3 para encontrar `server/test/*.test.mjs` e removi os stubs de `make test`, `make lint` e `make audit`. Teste regressivo falhou antes da correção e passou depois.
+- Validação: `OMP_NUM_THREADS=4 make test lint audit` — teste do gate 1/1, backend 19/19, build OK, audit 0 vulnerabilidades; `OMP_NUM_THREADS=4 npm run smoke` — PASSOU 11/11; `OMP_NUM_THREADS=4 npm run pack` — `app/out.ehpk` 37.305 bytes; `git diff --check` limpo.
+- `make security`: gitleaks varreu 45 commits sem leaks; npm audit 0 vulnerabilidades; semgrep bloqueou por referências de Actions com tags mutáveis nos workflows. O achado de CORS parece falso positivo: a origem é comparada com `CORS_ORIGINS` antes do cabeçalho refletir o valor. Gate N3: 5 falhas e 1 aviso restantes (ADRs, placeholders de governança, data de revisão, achado crítico REV-02 aberto; retro ausente).
+- REV-02 permanece aberto: `app.json` ainda usa `nextup.example.com` e o pacote não pode falar com backend real sem URL/domínio provisionado. Não inventei endpoint nem publiquei infraestrutura; ação adicionada a `DAVI_ACAO.md`.
+- Smoke/mocks não medem STT real. Continuam pendentes 20 falas humanas, OAuth/escritas Google reais e teste em G2 físico; nenhuma submissão/login/escrita externa ocorreu.
 
 ## Sessão 24/11/2026 21:17 BRT — correções da revisão cruzada
 
