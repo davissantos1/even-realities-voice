@@ -445,3 +445,10 @@ PROXIMO_PASSO: Davi fornecer endpoint HTTPS e medir 20 falas humanas (10 late, 5
 - Revisão curta `seguranca`: escopo do último commit (somente relatórios) sem achado novo. `OMP_NUM_THREADS=4 make security` passou: gitleaks sem vazamentos em 54 commits, `npm audit` 0 vulnerabilidades e Semgrep sem achados.
 - Evidência em 25/11/2026 00:28 BRT: suíte app+backend 22/22; build OK; smoke oficial PASSOU 11/11; gate N3 0 falhas/1 aviso (retrospectiva ausente). Smoke atualizou `sim_shots/REPORT.md`.
 - Próximo passo: Davi fornecer endpoint HTTPS e fazer 10 falas late, 5 move e 5 reply, anotando intenção exibida e latência até CONFIRM.
+
+## Sessão 25/11/2026 02:09 BRT — validação Forja e segurança
+
+- ALT_FEITO: D1–D5 seguem implementados; nova rodada não revelou defeito reproduzível nem dado externo que permita medir OAuth, voz humana ou hardware.
+- Evidência: `OMP_NUM_THREADS=4 node --test app/test/*.test.mjs server/test/*.test.mjs` — 22/22; `cd app && OMP_NUM_THREADS=4 npm run build` — OK; `cd app && OMP_NUM_THREADS=4 npm run smoke` — PASSOU 11/11; `OMP_NUM_THREADS=4 make security` — gitleaks sem vazamentos em 57 commits, `npm audit` 0 vulnerabilidades e Semgrep sem achados; `python3 scripts/gate_check.py --full` — 0 falhas/1 aviso (retrospectiva ausente); `git diff --check` — limpo.
+- Smoke atualizou `sim_shots/REPORT.md`; verificação final não encontrou processos Vite, simulador ou backend ativos. Nenhum OAuth/escrita Google real, fala humana ou G2 físico foi testado. Nenhuma submissão ou ação externa ocorreu.
+- Próximo passo concreto: Davi fornecer endpoint HTTPS de teste e executar 20 falas (10 late, 5 move, 5 reply), registrando intenção confirmada e latência até CONFIRM.
