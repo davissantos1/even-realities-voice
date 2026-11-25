@@ -11,7 +11,8 @@ setup: ## Install dependencies / tooling
 
 test: ## Run the test suite
 	python3 scripts/test_gate_check.py
-	node --test server/test/*.test.mjs
+	python3 scripts/test_stt_worker.py
+	OMP_NUM_THREADS=4 TMPDIR="$$PWD/.tmp" node --test app/test/*.test.mjs server/test/*.test.mjs
 
 lint: ## Run linters / type checks
 	cd app && npm run build

@@ -1,4 +1,4 @@
-MELHOR_SCORE: QA local 22/22 testes + build OK + smoke oficial 11/11 + segurança sem achados (25/11/2026 19:24 BRT); métricas humanas/externas não medidas
+MELHOR_SCORE: QA local 2/2 STT + 22/22 testes app/backend + build OK + smoke oficial 11/11 + segurança sem achados (25/11/2026 19:59 BRT); métricas humanas/externas não medidas
 PROXIMO_PASSO: Davi fornecer endpoint HTTPS e registrar 20 falas humanas (10 late, 5 move, 5 reply) com intenção e latência até CONFIRM; gravar Undo ao vivo para o vídeo
 
 ## Sessão 25/11/2026 18:15 BRT — revalidação e status de D3
@@ -677,3 +677,10 @@ PROXIMO_PASSO: Davi fornecer endpoint HTTPS e registrar 20 falas humanas (10 lat
 - Evidência em 25/11/2026: gate N3 `python3 scripts/gate_check.py --full` — 0 falhas/1 aviso (retrospectiva ausente); testes app+backend — 22/22; build — OK; smoke oficial — PASSOU 11/11, 0 erros de console (`sim_shots/REPORT.md`, 2026-11-25T22:24:47.645Z); `make security` — gitleaks sem achados em 88 commits, `npm audit` 0 vulnerabilidades e Semgrep sem achados; `git diff --check` — limpo.
 - Tentativa sem avanço de métrica: o fluxo demo exercitado pelo smoke não comprova OAuth/escrita Google real, STT humano, latência de confirmação ou hardware. Sem endpoint e 20 falas humanas, não atribuí ganho na rubrica. Nenhuma conta, inscrição, login, envio ou submissão ocorreu.
 - Próximo passo: Davi fornecer endpoint HTTPS e registrar intenção esperada/confirmada e latência até CONFIRM nas 20 falas; gravar Undo ao vivo.
+
+## Sessão 25/11/2026 19:59 BRT — robustez do worker STT e QA
+
+- ALT_FEITO: revisão da alteração local em `server/stt_worker.py`; `process_stream` mantém o worker vivo após JSON inválido e rejeita PCM com tamanho ímpar/base64 inválido, coberto por `scripts/test_stt_worker.py` (2/2). Isso valida robustez de entrada, não acurácia de fala.
+- Evidência: `OMP_NUM_THREADS=4 TMPDIR="$PWD/.tmp" python3 scripts/test_stt_worker.py` — 2/2; `node --test app/test/*.test.mjs server/test/*.test.mjs` — 22/22; `cd app && npm run build` — OK; `cd app && npm run smoke` — PASSOU 11/11; `python3 scripts/gate_check.py --full` — 0 falhas/0 avisos; `make security` — gitleaks sem achados em 89 commits, `npm audit` 0 vulnerabilidades, Semgrep sem achados; `git diff --check` — limpo.
+- O smoke exercitou o provider demo. Não mediu OAuth/escrita Google real, acurácia/latência STT com 20 falas humanas nem G2 físico. Não inferi métrica humana ou score do júri; não houve inscrição, login, envio ou submissão. Nenhum processo da aplicação permaneceu ativo.
+- Próximo passo concreto: Davi fornecer endpoint HTTPS de teste e registrar intenção esperada/confirmada e latência até CONFIRM nas 20 falas (10 late, 5 move, 5 reply); gravar a cena Undo ao vivo.
