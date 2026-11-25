@@ -1,5 +1,12 @@
-MELHOR_SCORE: suíte app+backend 22/22; build OK; smoke oficial 11/11; gate N3 0 falhas/1 aviso; segurança sem leaks/achados (25/11/2026 05:30 BRT)
+MELHOR_SCORE: suíte app+backend 22/22; build OK; smoke oficial 11/11; gate N3 0 falhas/1 aviso; segurança sem leaks/achados (25/11/2026 06:02 BRT)
 PROXIMO_PASSO: Davi fornecer endpoint HTTPS e 20 falas (10 late, 5 move, 5 reply) para medir intenção e latência até CONFIRM
+
+## Sessão 25/11/2026 06:02 BRT — revalidação local
+
+- ALT_FEITO: D1–D5 seguem implementados; nenhum novo insumo humano ou endpoint estava disponível para medir intenção/latência de voz ou integração real. Não atribuí score de voz.
+- Evidência: `OMP_NUM_THREADS=4 node --test app/test/*.test.mjs server/test/*.test.mjs` — 22/22; `cd app && OMP_NUM_THREADS=4 npm run build` — OK; `cd app && OMP_NUM_THREADS=4 npm run smoke` — PASSOU 11/11; `OMP_NUM_THREADS=4 make security` — gitleaks sem leaks em 64 commits, npm audit 0 vulnerabilidades e Semgrep sem achados; `OMP_NUM_THREADS=4 python3 scripts/gate_check.py --full` — 0 falhas/1 aviso (retrospectiva ausente); `git diff --check` — limpo.
+- O smoke atualizou `sim_shots/REPORT.md`. A inspeção não encontrou gravações de áudio locais; endpoint HTTPS, 20 falas humanas, OAuth/escritas Google reais e G2 físico seguem sem validação. Nenhum processo da aplicação ficou ativo. Nenhuma inscrição, login, envio ou submissão ocorreu.
+- Próximo passo concreto: Davi fornecer endpoint HTTPS e registrar 20 falas (10 late, 5 move, 5 reply), anotando intenção esperada/confirmada e latência até CONFIRM.
 
 ## Sessão 25/11/2026 05:30 BRT — revalidação local D1–D5
 
