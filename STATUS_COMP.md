@@ -1,5 +1,5 @@
-MELHOR_SCORE: QA local: 22/22 testes + STT 2/2 + build OK + smoke oficial 11/11 + gate N3 0 falhas/0 avisos + segurança sem achados (26/11/2026 01:36 BRT); métricas humanas/externas não medidas
-PROXIMO_PASSO: Davi registrar 20 falas humanas com intenção/latência até CONFIRM e gravar Undo ao vivo; fornecer endpoint HTTPS e conta Google de teste se quiser validar integrações reais
+MELHOR_SCORE: smoke local 11/11 (último PASSOU em 26/11 01:36 BRT); tentativa 02:11 BRT falhou ao iniciar automação; métricas humanas/externas não medidas
+PROXIMO_PASSO: restaurar um display X ativo e repetir smoke; Davi medir 20 falas humanas (10 late, 5 move, 5 reply) e gravar Undo ao vivo
 
 ## Sessão 26/11/2026 01:36 BRT — revalidação local D1–D5
 
@@ -698,3 +698,10 @@ PROXIMO_PASSO: Davi registrar 20 falas humanas com intenção/latência até CON
 - Evidência local: `python3 scripts/gate_check.py --full` — 0 falhas/0 avisos; `node --test app/test/*.test.mjs server/test/*.test.mjs` — 22/22; `cd app && npm run build` — OK; `cd app && npm run smoke` — PASSOU 11/11, 0 erros no console (`sim_shots/REPORT.md`, 2026-11-25T23:31:02.400Z); `make security` — gitleaks sem achados em 90 commits, `npm audit` 0 vulnerabilidades, Semgrep sem achados.
 - Smoke e testes exercitam o provider demo/mocks; não medem OAuth/escrita Google real, acurácia/latência de fala humana nem G2. Busca local não encontrou áudio. Não inferi score externo/humano. Nenhuma conta, inscrição, login, envio ou submissão ocorreu.
 - Próximo passo concreto: Davi registrar 20 falas (10 late, 5 move, 5 reply), anotando intenção correta e latência até CONFIRM; fornecer endpoint HTTPS e conta Google de teste para integração real; gravar Undo ao vivo.
+
+## Sessão 26/11/2026 02:11 BRT — retomada e falha de ambiente no smoke
+
+- Segui `plano-forja_EvenRealities.md` e `PLANO.md`; D1–D5 já constam concluídos. Não alterei código nem apaguei o bytecode preexistente modificado `server/__pycache__/stt_worker.cpython-314.pyc`.
+- Tentativa: `cd app && OMP_NUM_THREADS=4 TMPDIR="$PWD/../.tmp" npm run smoke` — falhou após timeout esperando `http://127.0.0.1:9898/api/ping` (exit 2). A sessão não tem servidor X disponível (`DISPLAY=:0`, `xdpyinfo` falha); o simulador GUI não expôs a API de automação. `sim_shots/REPORT.md` permaneceu intacto; não registrei falha de ambiente como resultado funcional do app.
+- Última evidência válida permanece o smoke PASSOU 11/11 de 26/11 01:36 BRT; este resultado anterior não substitui nova execução. A tentativa falha não altera o score histórico. Não há dados novos de 20 falas, OAuth/escrita real ou G2; não inferi métrica humana/externa. Nenhuma inscrição, login, envio ou submissão ocorreu.
+- Próximo passo concreto: rodar em sessão com display X ativo e repetir smoke; Davi registrar as 20 falas e Undo ao vivo.
