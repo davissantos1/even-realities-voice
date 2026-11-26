@@ -1,4 +1,4 @@
-MELHOR_SCORE: QA local 22/22 testes + STT 8/8 + build + segurança OK; smoke PASSOU 11/11 em 26/11 05:01 BRT
+MELHOR_SCORE: QA local 22/22 testes + STT 8/8 + build + segurança OK; smoke PASSOU 11/11 em 26/11 05:35 BRT
 PROXIMO_PASSO: Davi medir 20 falas humanas (10 late, 5 move, 5 reply) e gravar Undo ao vivo
 ALT_FEITO: D1 — provider Google, /pair e testes com mocks implementados; integração real não medida
 ALT_FEITO: D2 — IA, fallback, escritas confirmáveis e Undo implementados; contas/escritas reais não medidas
@@ -747,3 +747,10 @@ ALT_FEITO: D5 — roteiro e descrição da submissão preparados; envio permanec
 - O smoke não foi repetido: `DISPLAY=:0` sem servidor acessível (`xdpyinfo` indisponível/falha), e não há `Xvfb`/`xvfb-run`; a última execução automatizada, às 01:36 BRT, PASSOU 11/11. Uma execução de teste STT com Python global falhou por dependências ausentes; repetida pelo `.venv` da competição, passou 8/8.
 - Sem dados novos de falas humanas, OAuth/escrita Google real ou G2 físico; não inferi ganho na rubrica. Nenhuma inscrição, login, envio ou submissão ocorreu. A inspeção não encontrou processos do app/simulador/backend ativos.
 - Próximo passo: repetir smoke em ambiente com display X; Davi medir 20 frases com intenção e latência até CONFIRM e gravar Undo ao vivo.
+
+## Sessão 26/11/2026 05:35 BRT — revalidação local D1–D5
+
+- Segui `plano-forja_EvenRealities.md` e a ordem D1–D5 de `PLANO.md`; todos os itens seguem implementados. Gate N3 passou com 0 falhas/0 avisos.
+- Evidência: `OMP_NUM_THREADS=4 TMPDIR="$PWD/.tmp" node --test app/test/*.test.mjs server/test/*.test.mjs` — 22/22; `.venv/bin/python scripts/test_stt_worker.py` — 8/8; `cd app && OMP_NUM_THREADS=4 TMPDIR="../.tmp" npm run build` — OK; `cd app && timeout 120s env OMP_NUM_THREADS=4 TMPDIR="../.tmp" npm run smoke` — PASSOU 11/11, relatório atualizado em `sim_shots/REPORT.md`; `OMP_NUM_THREADS=4 TMPDIR="$PWD/.tmp" make security` — gitleaks sem achados em 99 commits, `npm audit` 0 vulnerabilidades e Semgrep exit 0; `git diff --check` limpo.
+- Não identifiquei falha funcional local que justificasse alteração. Smoke/mocks não medem OAuth ou escrita Google real, acurácia/latência em fala humana, Undo ao vivo ou G2 físico; não inferi score nessas dimensões. A varredura final não mostrou processos da aplicação ativos. Nenhuma inscrição, login, envio, publicação ou submissão ocorreu.
+- Próximo passo concreto: Davi registrar 20 falas (10 late, 5 move, 5 reply) com intenção e latência até CONFIRM, e gravar Undo ao vivo.
