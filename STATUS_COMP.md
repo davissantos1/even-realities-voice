@@ -1,10 +1,17 @@
-MELHOR_SCORE: QA local 22/22 testes + STT 8/8 + build + segurança OK; smoke PASSOU 11/11 em 26/11 06:09 BRT
+MELHOR_SCORE: QA local 22/22 testes + STT 8/8 + build + segurança OK; smoke PASSOU 14/14 com Undo UI/backend em 26/11 06:46 BRT
 PROXIMO_PASSO: Davi medir 20 falas humanas (10 late, 5 move, 5 reply) e gravar Undo ao vivo
 ALT_FEITO: D1 — provider Google, /pair e testes com mocks implementados; integração real não medida
 ALT_FEITO: D2 — IA, fallback, escritas confirmáveis e Undo implementados; contas/escritas reais não medidas
 ALT_FEITO: D3 — captura/transcrição, parser e menu implementados; acurácia/latência humana aguardam 20 falas
 ALT_FEITO: D4 — UX, pacote, README e FEATURE_REQUESTS implementados; build local validado
 ALT_FEITO: D5 — roteiro e descrição da submissão preparados; envio permanece a cargo do Davi
+
+## Sessão 26/11/2026 06:46 BRT — smoke cobre Undo na interface
+
+- Melhoria concreta de evidência da rubrica de execução/segurança: o smoke agora toca em Undo dentro da janela, verifica `status=undone` no backend e depois executa os fluxos demo de atraso e reply. `SUBMISSAO.md`, roteiro e README descrevem o novo limite da evidência.
+- Evidência: `OMP_NUM_THREADS=4 TMPDIR="$PWD/.tmp" node --test app/test/*.test.mjs server/test/*.test.mjs` — 22/22; `cd app && OMP_NUM_THREADS=4 TMPDIR="../.tmp" npm run build` — OK; `cd app && timeout 120s env OMP_NUM_THREADS=4 TMPDIR="../.tmp" npm run smoke` — PASSOU 14/14, incluindo Undo UI/backend, 0 erros de console (`sim_shots/REPORT.md`, 2026-11-26T09:45:44Z); `.venv/bin/python scripts/test_stt_worker.py` — 8/8; `make security` — gitleaks sem achados em 101 commits, `npm audit` 0 vulnerabilidades, Semgrep exit 0; `python3 scripts/gate_check.py --full` — N3, 0 falhas/0 avisos.
+- Smoke e testes medem somente comportamento demo/local. Sem OAuth ou escritas Google reais, 20 falas humanas, Undo manual ao vivo ou G2 físico; não inferi métrica humana nem pontuação do júri. Nenhuma inscrição, login, envio, publicação ou submissão ocorreu.
+- Próximo passo concreto: Davi registrar 20 falas (10 late, 5 move, 5 reply), intenção correta e latência até CONFIRM; gravar Undo ao vivo para o vídeo.
 
 ## Sessão 26/11/2026 06:09 BRT — revalidação D1–D5
 

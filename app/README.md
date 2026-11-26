@@ -24,7 +24,7 @@ npm run build
 npm run smoke
 ```
 
-`npm run smoke` starts the demo backend, Vite, and simulator, then saves screenshots and a report to `../sim_shots/`. It shuts down the processes it starts when it exits.
+`npm run smoke` starts the demo backend, Vite, and simulator, then saves screenshots and a report to `../sim_shots/`. It exercises Undo in the UI and checks that the backend marks the queued action as undone, then tests completed demo writes. It shuts down the processes it starts when it exits.
 
 To run the interactive simulator instead, start the backend in the repository root with `PROVIDER=demo node server/index.mjs`, then run `npm run dev` here. Open the Vite URL printed in the terminal with `npm run simulate` or the Even Hub simulator.
 

@@ -19,7 +19,7 @@ NextUp mostra no Even G2 um cartão com a próxima reunião e um brief curto, ou
 ## Evidências e limites conhecidos
 
 - Build TypeScript/Vite e empacotamento `.ehpk` disponíveis no projeto.
-- Smoke automatizado no simulador oficial: 11/11 passos, sem erros no console, incluindo confirmação e conclusão das ações demo de atraso e reply (`sim_shots/REPORT.md`).
+- Smoke automatizado no simulador oficial: 14/14 passos, sem erros no console; percorre Undo na interface e confirma `status=undone` no backend, além de confirmação e conclusão das ações demo de atraso e reply (`sim_shots/REPORT.md`).
 - Testes do backend cobrem formatos de API com mocks; não houve OAuth ou escrita real em conta Google.
 - Captura de voz e STT local estão implementados, mas não há ainda avaliação com 20 falas reais nem métrica de precisão/latência.
 - Validado no simulador, sem teste em hardware G2 físico.

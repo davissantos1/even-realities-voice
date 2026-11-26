@@ -14,7 +14,7 @@
 
 ## Captura e edição
 
-1. Executar `cd app && npm run smoke`; usar `sim_shots/REPORT.md` para reproduzir o caminho e as imagens acima como referência.
+1. Executar `cd app && npm run smoke`; o caminho inclui Undo automatizado e valida `status=undone` no backend. Usar `sim_shots/REPORT.md` para reproduzir o fluxo e as imagens como referência.
 2. Para a gravação, abrir o simulador interativo com `PROVIDER=demo`; percorrer as telas devagar, deixando cada confirmação legível por alguns segundos. Não usar o roteiro automatizado como se fosse uma gravação de fala.
 3. Gravar narração em inglês, cortar pausas, manter resolução do simulador e duração abaixo de 3:00. Capture a tela de Undo numa interação ao vivo; `03_sent_late.png` mostra a conclusão da ação, não o desfazer. Legendas curtas podem reforçar “Review → Confirm → Undo”.
 4. Antes de publicar, conferir duração, legibilidade em 576×288 e que não aparecem dados pessoais, URLs locais ou credenciais.
