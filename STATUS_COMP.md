@@ -1,5 +1,11 @@
-MELHOR_SCORE: QA local 27/27 testes + STT 8/8 + build + segurança OK; gate N3 0 falhas/0 avisos; smoke PASSOU 14/14 (26/11 10:24 BRT)
+MELHOR_SCORE: QA local 27/27 testes + STT 8/8 + build + segurança OK; gate N3 0 falhas/0 avisos; smoke PASSOU 14/14 (26/11 10:29 BRT)
 PROXIMO_PASSO: Davi medir 20 falas humanas PT/EN (10 late, 5 move, 5 reply), anotando intenção e latência até CONFIRM, e gravar Undo ao vivo
+## Sessão 26/11/2026 10:29 BRT — revalidação D1–D5
+
+- D1–D5 já concluídos; sem nova falha local reproduzível nesta rodada. Revalidei o pacote sem alterar comportamento.
+- Evidência: `OMP_NUM_THREADS=4 TMPDIR="$PWD/.tmp" node --test app/test/*.test.mjs server/test/*.test.mjs` — 27/27; `.venv/bin/python scripts/test_stt_worker.py` — 8/8; `npm --prefix app run build` — OK; smoke oficial — PASSOU 14/14, incluindo Undo UI/backend (relatório `sim_shots/REPORT.md`); `make security` — gitleaks sem achados em 110 commits, `npm audit` 0 vulnerabilidades, Semgrep exit 0; `python3 scripts/gate_check.py --full` — N3, 0 falhas/0 avisos; `git diff --check` limpo.
+- Não medi acurácia/latência humana, OAuth/escritas Google reais, Undo manual ao vivo ou G2 físico; testes automatizados não substituem essas medidas e não inferi score do júri. Smoke encerrou seus processos; nenhuma inscrição, login, envio, publicação, submissão, commit ou push ocorreu.
+- Próximo passo concreto: Davi medir as 20 falas humanas previstas (10 late, 5 move, 5 reply), registrar intenção e latência até CONFIRM, e gravar Undo ao vivo.
 ALT_FEITO: D1 — provider Google, /pair e testes com mocks implementados; integração real não medida
 ALT_FEITO: D2 — IA, fallback, escritas confirmáveis e Undo implementados; contas/escritas reais não medidas
 ALT_FEITO: D3 — captura/transcrição, parser e menu implementados; acurácia/latência humana aguardam 20 falas
