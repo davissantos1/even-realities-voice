@@ -1,5 +1,12 @@
-MELHOR_SCORE: QA local 27/27 testes + STT 8/8 + build OK; smoke PASSOU 14/14 (26/11 13:17 BRT)
+MELHOR_SCORE: QA local 27/27 testes + STT 8/8 + build OK; smoke PASSOU 14/14 (26/11 13:52 BRT)
 PROXIMO_PASSO: Davi medir 20 falas humanas PT/EN e Undo ao vivo; sem essa amostra não há métrica válida nova de D3
+
+## Sessão 26/11/2026 13:52 BRT — revalidação D1–D5
+
+- D1–D5 seguem concluídos. Revisão focal de voz/CONFIRM/Undo não encontrou defeito reproduzível nem oportunidade de melhoria local que produzisse métrica real adicional; não usei falas sintéticas como resultado humano.
+- Evidência: `OMP_NUM_THREADS=4 TMPDIR="$PWD/.tmp" node --test app/test/*.test.mjs server/test/*.test.mjs` — 27/27; `.venv/bin/python scripts/test_stt_worker.py` — 8/8; `npm --prefix app run build` — OK; `timeout 150s env OMP_NUM_THREADS=4 TMPDIR="$PWD/.tmp" npm --prefix app run smoke` — PASSOU 14/14, Undo confirmado pelo backend e 0 erros de console (`sim_shots/REPORT.md`, 2026-11-26T16:52:21Z); `python3 scripts/gate_check.py --full` — N3, 0 falhas/0 avisos; `make security` — gitleaks sem achados em 116 commits, `npm audit` 0 vulnerabilidades, Semgrep exit 0; `git diff --check` — limpo.
+- Smoke confirma apenas os fluxos demo/local. Voz humana, OAuth/escritas Google reais, Undo manual ao vivo, hardware G2 e pontuação do júri seguem sem medida; nenhum score foi inferido. Nenhuma inscrição, login, envio, publicação, submissão, commit ou push ocorreu. Os processos do smoke foram encerrados.
+- Próximo passo: Davi registrar 20 falas (10 late, 5 move, 5 reply), idioma, intenção esperada/confirmada e latência até CONFIRM; gravar Undo ao vivo.
 
 ## Sessão 26/11/2026 12:43 BRT — revalidação e fechamento
 
