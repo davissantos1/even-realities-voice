@@ -1,5 +1,13 @@
-MELHOR_SCORE: QA local 27/27 testes + STT 8/8 + build OK; smoke PASSOU 14/14 (26/11 14:26 BRT)
+MELHOR_SCORE: QA local 27/27 testes + STT 8/8 + build OK; smoke PASSOU 14/14 (26/11 15:01 BRT)
 PROXIMO_PASSO: Davi medir 20 falas humanas PT/EN e Undo ao vivo; sem essa amostra não há métrica válida nova de D3
+
+## Sessão 26/11/2026 15:01 BRT — revalidação e revisão focal
+
+- D1–D5 permanecem concluídos. Checkout estava limpo; a revisão do último commit (somente STATUS_COMP.md e relatório do smoke) não apontou alteração funcional para corrigir ou ganho adicional mensurável sem falas humanas, OAuth Google de teste ou G2.
+- Evidência: `OMP_NUM_THREADS=4 TMPDIR="$PWD/.tmp" node --test app/test/*.test.mjs server/test/*.test.mjs` — 27/27; `.venv/bin/python scripts/test_stt_worker.py` — 8/8; `npm --prefix app run build` — OK; `timeout 150s env OMP_NUM_THREADS=4 TMPDIR="$PWD/.tmp" npm --prefix app run smoke` — PASSOU 14/14, Undo confirmado pelo backend e 0 erros de console (`sim_shots/REPORT.md`, atualizado nesta rodada); `python3 scripts/gate_check.py --full` — N3, 0 falhas/0 avisos; `SEMGREP_SETTINGS_FILE="$PWD/.tmp/semgrep/settings.yaml" OMP_NUM_THREADS=4 TMPDIR="$PWD/.tmp" make security` — gitleaks sem achados em 118 commits, `npm audit` 0 vulnerabilidades, Semgrep exit 0; `git diff --check` — limpo.
+- Skill `seguranca`, rodada sobre o último commit: limpa, sem achados aplicáveis às mudanças documentais revisadas. Revisão completa do repositório e testes dinâmicos contra contas reais não foram feitos nesta rodada. Smoke/mocks validam somente o demo local; não medem acurácia/latência humana, OAuth/escritas Google reais, Undo manual ao vivo, G2 físico ou pontos do júri.
+- Nenhuma inscrição, login, envio, publicação, submissão, commit ou push ocorreu; smoke encerrou os processos que lançou. Próximo passo: Davi medir 20 falas humanas (10 late, 5 move, 5 reply), anotando idioma, intenção esperada/confirmada e latência até CONFIRM, e gravar Undo ao vivo.
+
 
 ## Sessão 26/11/2026 14:26 BRT — QA local atualizado
 
