@@ -1,5 +1,13 @@
-MELHOR_SCORE: Node 27/27 + STT 8/8 + build OK + gate N3 0 falhas/0 avisos + smoke 14/14 (26/11 18:58 BRT; simulador/demo)
-PROXIMO_PASSO: Davi fornecer endpoint HTTPS e medir 20 falas humanas PT/EN com intenção e latência até CONFIRM
+MELHOR_SCORE: testes Node 27/27 + STT 8/8 + build OK + gate N3 0 falhas/0 avisos + smoke 14/14 (26/11 19:31 BRT; QA local/simulador)
+PROXIMO_PASSO: Davi fornecer endpoint HTTPS, medir 20 falas humanas até CONFIRM e gravar Undo ao vivo
+
+## Sessão 26/11/2026 19:31 BRT — revalidação local
+
+- ALT_FEITO: D1–D5 — seguem concluídos; mantive a ordem do `PLANO.md` e validei a entrega local sem atribuir score externo.
+- Evidência: `OMP_NUM_THREADS=4 TMPDIR="$PWD/.tmp" node --test app/test/*.test.mjs server/test/*.test.mjs` — 27/27; `.venv/bin/python scripts/test_stt_worker.py` — 8/8; `npm --prefix app run build` — OK; `timeout 150s env OMP_NUM_THREADS=4 TMPDIR="$PWD/.tmp" npm --prefix app run smoke` — PASSOU 14/14, Undo confirmado no backend, 0 erros de console (`sim_shots/REPORT.md`); `python3 scripts/gate_check.py --full` — N3, 0 falhas/0 avisos; `git diff --check` — limpo.
+- Smoke, fixtures e testes são QA local; não medem fala humana, OAuth/escritas Google reais, Undo manual ao vivo, G2 físico ou pontuação do júri. Não houve submissão, inscrição, login, envio, publicação, commit ou push. Smoke encerrou os processos lançados.
+- Próximo passo concreto: Davi fornecer endpoint HTTPS implantado, medir 20 falas humanas (10 late, 5 move, 5 reply) com idioma, intenção esperada/confirmada e latência até CONFIRM, e gravar Undo ao vivo.
+
 
 
 ## Sessão 26/11/2026 18:58 BRT — revalidação local
