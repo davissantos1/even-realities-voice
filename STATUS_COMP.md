@@ -1,5 +1,5 @@
-MELHOR_SCORE: QA local 27/27 testes + STT 8/8 + build OK; smoke PASSOU 14/14 (26/11 15:01 BRT)
-PROXIMO_PASSO: Davi medir 20 falas humanas PT/EN e Undo ao vivo; sem essa amostra não há métrica válida nova de D3
+MELHOR_SCORE: QA local 27/27 testes + STT 8/8 + build OK; smoke PASSOU 14/14 (26/11 15:35 BRT)
+PROXIMO_PASSO: Davi medir 20 falas humanas PT/EN e Undo ao vivo; sem amostra não há métrica nova válida de voz
 
 ## Sessão 26/11/2026 15:01 BRT — revalidação e revisão focal
 
@@ -884,3 +884,10 @@ Após incluir bloqueio para frases corrigidas em português, repeti a suíte: 27
 - Evidência: `OMP_NUM_THREADS=4 TMPDIR="$PWD/.tmp" node --test app/test/*.test.mjs server/test/*.test.mjs` — 27/27; `.venv/bin/python scripts/test_stt_worker.py` — 8/8; `OMP_NUM_THREADS=4 TMPDIR="$PWD/.tmp" npm --prefix app run build` — OK; `timeout 150s env OMP_NUM_THREADS=4 TMPDIR="$PWD/.tmp" npm --prefix app run smoke` — PASSOU 14/14, Undo confirmado pelo backend, 0 erros de console (`sim_shots/REPORT.md`, atualizado nesta rodada).
 - Testes, mocks e simulador medem apenas o comportamento local; não medem acurácia/latência de voz humana, OAuth/escritas Google reais, Undo manual ao vivo, hardware G2 ou pontuação do júri. Nenhuma inscrição, login, envio, publicação, submissão, commit ou push ocorreu.
 - Próximo passo concreto: Davi registrar 20 falas (10 late, 5 move, 5 reply), idioma, intenção esperada/confirmada e latência até CONFIRM; gravar Undo ao vivo.
+
+## Sessão 26/11/2026 15:35 BRT — revalidação final
+
+- D1–D5 seguem concluídos no checkout. Conferi `PLANO.md` e o plano Forja (`validacao/plano-forja_EvenRealities.md`); o caminho alternativo `plano-forja_DoraHacks_EvenRealities.md` não existe. O registro aplicável é `validacao/DoraHacks_EvenRealities.md`. Nenhuma alteração funcional foi justificada sem fala humana, conta Google de teste ou G2; não inventei medida da rubrica.
+- Evidência desta sessão: `OMP_NUM_THREADS=4 TMPDIR="$PWD/.tmp" python3 scripts/gate_check.py --full` — N3, 0 falhas/0 avisos; `OMP_NUM_THREADS=4 TMPDIR="$PWD/.tmp" node --test app/test/*.test.mjs server/test/*.test.mjs` — 27/27; `.venv/bin/python scripts/test_stt_worker.py` — 8/8; `npm --prefix app run build` — OK; `timeout 150s env OMP_NUM_THREADS=4 TMPDIR="$PWD/.tmp" npm --prefix app run smoke` — PASSOU 14/14, Undo confirmado pelo backend e 0 erros de console (`sim_shots/REPORT.md`, 2026-11-26T18:35Z); `SEMGREP_SETTINGS_FILE="$PWD/.tmp/semgrep/settings.yaml" OMP_NUM_THREADS=4 TMPDIR="$PWD/.tmp" make security` — gitleaks sem achados em 119 commits, `npm audit` 0 vulnerabilidades, Semgrep exit 0; `git diff --check` — limpo.
+- A revisão da skill `seguranca` nesta rodada foi focal ao material alterado (relatório do smoke); nenhum achado de segurança. O teste atual valida o demo local, não acurácia/latência humana, OAuth/escritas Google reais, Undo manual ao vivo, G2 físico ou pontuação do júri. Nenhuma inscrição, login, envio, publicação, submissão, commit ou push ocorreu. O smoke terminou normalmente.
+- Próximo passo concreto: Davi medir 20 falas (10 late, 5 move, 5 reply), com idioma, intenção esperada/confirmada e latência até CONFIRM, e gravar Undo ao vivo.
