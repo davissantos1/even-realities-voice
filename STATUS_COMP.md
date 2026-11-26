@@ -1,5 +1,14 @@
-MELHOR_SCORE: Node 27/27 + STT 8/8 + build OK + gate N3 0 falhas/0 avisos + smoke 14/14 (26/11 18:26 BRT; simulador/demo)
+MELHOR_SCORE: Node 27/27 + STT 8/8 + build OK + gate N3 0 falhas/0 avisos + smoke 14/14 (26/11 18:58 BRT; simulador/demo)
 PROXIMO_PASSO: Davi fornecer endpoint HTTPS e medir 20 falas humanas PT/EN com intenção e latência até CONFIRM
+
+
+## Sessão 26/11/2026 18:58 BRT — revalidação local
+
+- ALT_FEITO: D1–D5 — mantidos concluídos; revisão não identificou correção local que melhore item mensurável da rubrica sem insumos externos necessários.
+- Evidência: `OMP_NUM_THREADS=4 TMPDIR="$PWD/.tmp" node --test app/test/*.test.mjs server/test/*.test.mjs` — 27/27; `.venv/bin/python scripts/test_stt_worker.py` — 8/8; `npm --prefix app run build` — OK; `timeout 150s env OMP_NUM_THREADS=4 TMPDIR="$PWD/.tmp" npm --prefix app run smoke` — PASSOU 14/14, incluindo Undo; `python3 scripts/gate_check.py --full` — N3, 0 falhas/0 avisos; `git diff --check` — limpo.
+- Smoke/mocks não medem voz humana, OAuth/escritas Google reais, Undo manual ao vivo, G2 físico ou pontuação do júri; nenhum score externo foi inferido. Nenhuma inscrição, login, envio, publicação, submissão, commit ou push ocorreu. Smoke terminou sem deixar processos iniciados ativos.
+- Próximo passo concreto: Davi fornecer endpoint HTTPS implantado, medir 20 falas humanas (10 late, 5 move, 5 reply) com idioma, intenção esperada/confirmada e latência até CONFIRM, e gravar Undo ao vivo.
+
 
 ## Sessão 26/11/2026 18:26 BRT — revalidação local
 
