@@ -1,5 +1,5 @@
-MELHOR_SCORE: QA local 22/22 testes + STT 8/8 + build + segurança OK; smoke PASSOU 14/14 com Undo UI/backend em 26/11 06:46 BRT
-PROXIMO_PASSO: Davi medir 20 falas humanas (10 late, 5 move, 5 reply) e gravar Undo ao vivo
+MELHOR_SCORE: QA local 22/22 testes + STT 8/8 + build + segurança OK; gate N3 0 falhas/0 avisos; smoke PASSOU 14/14 em 26/11 06:52 BRT
+PROXIMO_PASSO: Davi medir 20 falas humanas (10 late, 5 move, 5 reply) com intenção e latência até CONFIRM e gravar Undo ao vivo
 ALT_FEITO: D1 — provider Google, /pair e testes com mocks implementados; integração real não medida
 ALT_FEITO: D2 — IA, fallback, escritas confirmáveis e Undo implementados; contas/escritas reais não medidas
 ALT_FEITO: D3 — captura/transcrição, parser e menu implementados; acurácia/latência humana aguardam 20 falas
@@ -768,3 +768,10 @@ ALT_FEITO: D5 — roteiro e descrição da submissão preparados; envio permanec
 - Evidência: `OMP_NUM_THREADS=4 TMPDIR="$PWD/.tmp" node --test app/test/*.test.mjs server/test/*.test.mjs` — 22/22; `.venv/bin/python scripts/test_stt_worker.py` — 8/8; `cd app && OMP_NUM_THREADS=4 TMPDIR="../.tmp" npm run build` — OK; `cd app && timeout 120s env OMP_NUM_THREADS=4 TMPDIR="../.tmp" npm run smoke` — PASSOU 11/11, relatório atualizado em `sim_shots/REPORT.md`; `OMP_NUM_THREADS=4 TMPDIR="$PWD/.tmp" make security` — gitleaks sem achados em 99 commits, `npm audit` 0 vulnerabilidades e Semgrep exit 0; `git diff --check` limpo.
 - Não identifiquei falha funcional local que justificasse alteração. Smoke/mocks não medem OAuth ou escrita Google real, acurácia/latência em fala humana, Undo ao vivo ou G2 físico; não inferi score nessas dimensões. A varredura final não mostrou processos da aplicação ativos. Nenhuma inscrição, login, envio, publicação ou submissão ocorreu.
 - Próximo passo concreto: Davi registrar 20 falas (10 late, 5 move, 5 reply) com intenção e latência até CONFIRM, e gravar Undo ao vivo.
+
+## Sessão 26/11/2026 06:52 BRT — revalidação e smoke com Undo
+
+- Segui `plano-forja_EvenRealities.md` e `PLANO.md`; D1–D5 continuam concluídos. Revisei voz/CONFIRM/Undo; sem defeito reproduzível nem insumo para uma nova medição local de acurácia humana ou integração externa.
+- Evidência: `OMP_NUM_THREADS=4 TMPDIR="$PWD/.tmp" node --test app/test/*.test.mjs server/test/*.test.mjs` — 22/22; `OMP_NUM_THREADS=4 TMPDIR="$PWD/.tmp" npm --prefix app run build` — OK; `python3 scripts/gate_check.py --full` — N3, 0 falhas/0 avisos; `make security` — gitleaks sem achados em 102 commits, `npm audit` 0 vulnerabilidades e Semgrep exit 0; `cd app && timeout 120s env OMP_NUM_THREADS=4 TMPDIR="../.tmp" npm run smoke` — PASSOU 14/14, Undo UI/backend confirmado, 0 erros de console (`sim_shots/REPORT.md`, 2026-11-26T09:52:14Z); `git diff --check` — limpo.
+- Isso valida o demo automatizado; não mede OAuth/escritas Google reais, 20 falas humanas, latência/acurácia de voz em uso humano, Undo ao vivo nem G2 físico. Não inferi score do júri. Nenhuma inscrição, login, envio, publicação ou submissão ocorreu. O `pgrep` final mostrou somente o próprio comando de inspeção; nenhum processo da aplicação permaneceu.
+- Próximo passo concreto: Davi medir 20 falas (10 late, 5 move, 5 reply), registrar intenção esperada/confirmada e latência até CONFIRM, e gravar Undo ao vivo.
