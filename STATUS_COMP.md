@@ -1,10 +1,17 @@
-MELHOR_SCORE: QA local 22/22 testes + STT 8/8 + build + segurança OK; gate N3 0 falhas/0 avisos; smoke PASSOU 14/14 em 26/11 06:52 BRT
+MELHOR_SCORE: QA local 22/22 testes + build + segurança OK; gate N3 0 falhas/0 avisos; smoke PASSOU 14/14 em 26/11 07:27 BRT; cartão home sem corte do brief/aviso de voz
 PROXIMO_PASSO: Davi medir 20 falas humanas (10 late, 5 move, 5 reply) com intenção e latência até CONFIRM e gravar Undo ao vivo
 ALT_FEITO: D1 — provider Google, /pair e testes com mocks implementados; integração real não medida
 ALT_FEITO: D2 — IA, fallback, escritas confirmáveis e Undo implementados; contas/escritas reais não medidas
 ALT_FEITO: D3 — captura/transcrição, parser e menu implementados; acurácia/latência humana aguardam 20 falas
 ALT_FEITO: D4 — UX, pacote, README e FEATURE_REQUESTS implementados; build local validado
 ALT_FEITO: D5 — roteiro e descrição da submissão preparados; envio permanece a cargo do Davi
+
+## Sessão 26/11/2026 07:27 BRT — ajuste do cartão home e validação
+
+- Melhoria concreta de UX/display: corrigi o corte inferior do cartão da reunião em 576×288, aumentei a área do cartão de 150 para 168 px, limitei o brief a 54 caracteres visuais e movi `HOLD: VOICE` para o cabeçalho. A captura confirma que título, participantes, link, brief e affordance de voz ficam legíveis sem invadir a lista.
+- Evidência: `OMP_NUM_THREADS=4 TMPDIR="$PWD/.tmp" npm --prefix app run build` — OK; `OMP_NUM_THREADS=4 TMPDIR="$PWD/.tmp" node --test app/test/*.test.mjs server/test/*.test.mjs` — 22/22; `timeout 120s env OMP_NUM_THREADS=4 TMPDIR="$PWD/.tmp" npm --prefix app run smoke` — PASSOU 14/14, 0 erros de console, Undo confirmado pelo backend (`sim_shots/REPORT.md`, 2026-11-26T10:27Z); `make security` — gitleaks sem achados em 103 commits, `npm audit` 0 vulnerabilidades, Semgrep exit 0; `python3 scripts/gate_check.py --full` — N3, 0 falhas/0 avisos; `git diff --check` — limpo.
+- A inspeção estática da skill `seguranca` sobre o diff de layout encontrou 0 achados de segurança aplicáveis; nenhuma entrada, integração ou escrita foi alterada. Evidência continua sendo simulador/demo, não mede voz humana, Google real, Undo ao vivo ou G2; sem score de júri inferido. Nenhuma inscrição, login, envio, publicação, submissão ou commit ocorreu.
+- Próximo passo concreto: Davi medir 20 falas humanas (10 late, 5 move, 5 reply), registrar intenção esperada/confirmada e latência até CONFIRM, além de gravar Undo ao vivo.
 
 ## Sessão 26/11/2026 06:46 BRT — smoke cobre Undo na interface
 

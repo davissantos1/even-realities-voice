@@ -21,7 +21,9 @@ type Item = { label: string; run: () => void | Promise<void> }
 type Screen = { card: string; items: Item[]; root?: boolean; back?: () => void }
 
 const API = (import.meta.env.VITE_API_BASE as string | undefined) ?? '' // '' = same origin (Vite proxy in dev)
-const W = 576, H = 288, CARD_H = 150
+// Give the meeting card enough height for its five compact lines (including
+// the join link, brief, and voice hint) while leaving the action list usable.
+const W = 576, H = 288, CARD_H = 168
 const MAX_VOICE_BYTES = 640000 // 20 s of mono 16 kHz signed 16-bit PCM
 const bridge = await waitForEvenAppBridge()
 
@@ -96,7 +98,7 @@ function homeScreen(): Screen {
   const card = stateError
     ? `CONNECTION ISSUE\n${clip(stateError, 72)}\nTap Refresh to try again.`
     : n
-      ? `${n.allDay ? 'ALL DAY' : n.inMin <= 0 ? 'MEETING STARTED' : `NEXT in ${n.inMin} min`}  ${n.time}\n${clip(n.title, 34)}\n${clip(n.people.join(', '), 24)} / ${clip(place || '', 12)}\n${n.joinUrl ? `Join: ${clip(n.joinUrl, 38)}\n` : ''}> ${clip(n.brief, 70)}\nHold to speak`
+      ? `${n.allDay ? 'ALL DAY' : n.inMin <= 0 ? 'MEETING STARTED' : `NEXT in ${n.inMin} min`}  ${n.time}  HOLD: VOICE\n${clip(n.title, 34)}\n${clip(n.people.join(', '), 24)} / ${clip(place || '', 12)}\n${n.joinUrl ? `Join: ${clip(n.joinUrl, 38)}\n` : ''}> ${clip(n.brief, 54)}`
       : 'No upcoming meetings.\nInbox is ready below.'
   const items: Item[] = []
   if (n && !stateError && !n.allDay) {
