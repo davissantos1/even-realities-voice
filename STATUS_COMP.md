@@ -1,5 +1,14 @@
-MELHOR_SCORE: testes Node 27/27 + STT 8/8 + build OK + gate N3 0 falhas/0 avisos + smoke 14/14 (26/11 19:31 BRT; QA local/simulador)
+MELHOR_SCORE: testes Node 27/27 + STT 8/8 + build OK + gate N3 0 falhas/0 avisos + smoke 14/14 (26/11 20:05 BRT; QA local/simulador)
 PROXIMO_PASSO: Davi fornecer endpoint HTTPS, medir 20 falas humanas até CONFIRM e gravar Undo ao vivo
+
+## Sessão 26/11/2026 20:05 BRT — revalidação local
+
+- ALT_FEITO: D1–D5 — seguem concluídos; segui `plano-forja_EvenRealities.md` e a ordem de `PLANO.md` sem refazer tarefas.
+- Evidência: `OMP_NUM_THREADS=4 TMPDIR="$PWD/.tmp" node --test app/test/*.test.mjs server/test/*.test.mjs` — 27/27; `OMP_NUM_THREADS=4 TMPDIR="$PWD/.tmp" .venv/bin/python scripts/test_stt_worker.py` — 8/8; build — OK; smoke — PASSOU 14/14, Undo confirmado, 0 erros no console (`sim_shots/REPORT.md`, 2026-11-26T23:05:25Z); `python3 scripts/gate_check.py --full` — N3, 0 falhas/0 avisos; `git diff --check` — limpo.
+- Inspecionei `sim_shots/01_home.png`: cartão legível no framebuffer 576×288; isso mede somente a demo do simulador. Testes, mocks e smoke não medem voz humana, OAuth/escritas Google reais, Undo manual ao vivo, G2 físico nem pontuação do júri. Nenhum score externo foi inferido.
+- Skill `seguranca` (rodada focal): o diff desta sessão contém apenas documentação e evidência do smoke, sem código executável alterado; nenhum achado de segurança aplicável. Auditoria completa do repositório não foi realizada nesta rodada.
+- A consulta ao plano no caminho exato `plano-forja_DoraHacks_EvenRealities.md` não o encontrou; usei o plano existente `plano-forja_EvenRealities.md` e o registro aplicável `DoraHacks_EvenRealities.md`. Nenhuma inscrição, login, envio, publicação, submissão, commit ou push ocorreu; o smoke encerrou seus processos.
+- Próximo passo: Davi fornecer endpoint HTTPS implantado, medir 20 falas humanas (10 late, 5 move, 5 reply) com idioma, intenção esperada/confirmada e latência até CONFIRM, e gravar Undo ao vivo.
 
 ## Sessão 26/11/2026 19:31 BRT — revalidação local
 
