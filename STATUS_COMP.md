@@ -1,10 +1,17 @@
-MELHOR_SCORE: QA local 22/22 testes + worker STT 8/8 + build OK; smoke mais recente PASSOU 11/11 em 26/11 01:36 BRT; smoke novo bloqueado por falta de servidor X/Xvfb
-PROXIMO_PASSO: repetir smoke em sessão com display X ativo; Davi medir 20 falas humanas (10 late, 5 move, 5 reply) e gravar Undo ao vivo
+MELHOR_SCORE: QA local 22/22 testes + worker STT 8/8 + build e segurança OK em 26/11 03:19 BRT; smoke válido mais recente PASSOU 11/11 às 01:36 BRT
+PROXIMO_PASSO: repetir smoke com display X ativo; Davi medir 20 falas humanas (10 late, 5 move, 5 reply) e gravar Undo ao vivo
 ALT_FEITO: D1 — provider Google, /pair e testes com mocks implementados; integração real não medida
 ALT_FEITO: D2 — IA, fallback, escritas confirmáveis e Undo implementados; contas/escritas reais não medidas
 ALT_FEITO: D3 — captura/transcrição, parser e menu implementados; acurácia/latência humana aguardam 20 falas
 ALT_FEITO: D4 — UX, pacote, README e FEATURE_REQUESTS implementados; build local validado
 ALT_FEITO: D5 — roteiro e descrição da submissão preparados; envio permanece a cargo do Davi
+
+## Sessão 26/11/2026 03:19 BRT — QA local e retomada
+
+- D1–D5 permanecem implementados; a revisão direcionada não encontrou defeito reproduzível novo que justificasse mudança com ganho de rubrica. Nenhum score humano ou externo foi inferido.
+- Evidência: `OMP_NUM_THREADS=4 TMPDIR="$PWD/.tmp" python3 scripts/gate_check.py --full` — N3, 0 falhas/0 avisos; `node --test app/test/*.test.mjs server/test/*.test.mjs` — 22/22; `.venv/bin/python scripts/test_stt_worker.py` — 8/8; `cd app && npm run build` — OK; `make security` — gitleaks sem achados em 95 commits, `npm audit` 0 vulnerabilidades e Semgrep sem achados; `git diff --check` — limpo.
+- Smoke GUI não repetido: a sessão permanece sem servidor X/Xvfb segundo a tentativa de 02:11 BRT; último smoke válido é PASSOU 11/11 às 01:36 BRT. Verificação de processos não encontrou app ativo (apenas o comando de inspeção). Nenhuma conta, inscrição, login, envio ou submissão ocorreu.
+- Próximo passo concreto: rodar smoke quando houver display X ativo; Davi registrar 20 falas e latência até CONFIRM e gravar Undo ao vivo.
 
 ## Sessão 26/11/2026 01:36 BRT — revalidação local D1–D5
 
