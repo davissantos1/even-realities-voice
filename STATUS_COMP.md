@@ -1,5 +1,13 @@
-MELHOR_SCORE: QA local 27/27 testes + STT 8/8 + build OK; smoke PASSOU 14/14 (26/11 13:52 BRT)
+MELHOR_SCORE: QA local 27/27 testes + STT 8/8 + build OK; smoke PASSOU 14/14 (26/11 14:26 BRT)
 PROXIMO_PASSO: Davi medir 20 falas humanas PT/EN e Undo ao vivo; sem essa amostra não há métrica válida nova de D3
+
+## Sessão 26/11/2026 14:26 BRT — QA local atualizado
+
+- D1–D5 seguem concluídos. Revalidação não encontrou mudança que melhore métrica da rubrica sem dados humanos, conta Google de teste ou G2; nenhum resultado simulado foi apresentado como acurácia humana.
+- Evidência: `OMP_NUM_THREADS=4 TMPDIR="$PWD/.tmp" node --test app/test/*.test.mjs server/test/*.test.mjs` — 27/27; `.venv/bin/python scripts/test_stt_worker.py` — 8/8; build OK; smoke PASSOU 14/14, Undo confirmado pelo backend e 0 erros de console (`sim_shots/REPORT.md`, 2026-11-26T17:26:19Z); gate N3 — 0 falhas/0 avisos; `SEMGREP_SETTINGS_FILE="$PWD/.tmp/semgrep/settings.yaml" make security` — gitleaks sem achados em 117 commits, `npm audit` 0 vulnerabilidades, Semgrep exit 0; `git diff --check` limpo.
+- `make security` sem `SEMGREP_SETTINGS_FILE` falhou ao tentar gravar `~/.semgrep` em diretório somente leitura; repetido com configuração dentro de `.tmp/` e passou. Smoke encerrou os processos lançados.
+- Smoke e mocks medem apenas o demo local, não voz humana, OAuth/escritas Google reais, Undo manual ao vivo, hardware G2 ou pontuação do júri. Nenhuma conta, inscrição, login, envio, publicação, submissão, commit ou push ocorreu.
+- Próximo passo concreto: Davi registrar 20 falas (10 late, 5 move, 5 reply), idioma, intenção esperada/confirmada e latência até CONFIRM, além de gravar Undo ao vivo.
 
 ## Sessão 26/11/2026 13:52 BRT — revalidação D1–D5
 
