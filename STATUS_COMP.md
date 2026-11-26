@@ -1,5 +1,12 @@
-MELHOR_SCORE: QA local 27/27 testes + STT 8/8 + build OK; smoke PASSOU 14/14; gate N3 0 falhas/0 avisos; segurança sem achados (26/11 11:35 BRT)
+MELHOR_SCORE: QA local 27/27 testes + STT 8/8 + build OK; smoke PASSOU 14/14 (26/11 12:09 BRT)
 PROXIMO_PASSO: Davi medir 20 falas humanas PT/EN e Undo ao vivo; sem essa amostra não há métrica válida nova de D3
+
+## Sessão 26/11/2026 12:09 BRT — revalidação D1–D5
+
+- D1–D5 permanecem concluídos; revisão focal não encontrou falha reproduzível que justificasse mudança de código. Não usei frases sintéticas como métrica humana.
+- Evidência local: `OMP_NUM_THREADS=4 TMPDIR="$PWD/.tmp" node --test app/test/*.test.mjs server/test/*.test.mjs` — 27/27; `.venv/bin/python scripts/test_stt_worker.py` — 8/8; `npm --prefix app run build` — OK; smoke oficial — PASSOU 14/14, Undo UI/backend confirmado, sem erros de console (`sim_shots/REPORT.md`, gerado nesta rodada); `git diff --check` — limpo.
+- Smoke/testes não medem acurácia/latência de voz humana, OAuth/escritas Google reais, Undo manual ao vivo, hardware G2 ou pontuação do júri. Nenhuma inscrição, login, envio, publicação, submissão, commit ou push ocorreu.
+- Próximo passo: Davi registrar 20 falas (10 late, 5 move, 5 reply), idioma, intenção esperada/confirmada e latência até CONFIRM; gravar Undo ao vivo.
 
 ## Sessão 26/11/2026 11:02 BRT — revisão e revalidação local
 
