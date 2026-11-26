@@ -1,10 +1,17 @@
-MELHOR_SCORE: QA local 22/22 testes + STT 8/8 + build + segurança OK; smoke PASSOU 11/11 em 26/11 04:26 BRT
+MELHOR_SCORE: QA local 22/22 testes + STT 8/8 + build + segurança OK; smoke PASSOU 11/11 em 26/11 05:01 BRT
 PROXIMO_PASSO: Davi medir 20 falas humanas (10 late, 5 move, 5 reply) e gravar Undo ao vivo
 ALT_FEITO: D1 — provider Google, /pair e testes com mocks implementados; integração real não medida
 ALT_FEITO: D2 — IA, fallback, escritas confirmáveis e Undo implementados; contas/escritas reais não medidas
 ALT_FEITO: D3 — captura/transcrição, parser e menu implementados; acurácia/latência humana aguardam 20 falas
 ALT_FEITO: D4 — UX, pacote, README e FEATURE_REQUESTS implementados; build local validado
 ALT_FEITO: D5 — roteiro e descrição da submissão preparados; envio permanece a cargo do Davi
+
+## Sessão 26/11/2026 05:01 BRT — revalidação local e retomada
+
+- Segui `plano-forja_EvenRealities.md` e a ordem D1–D5 de `PLANO.md`; não alterei comportamento porque métricas de voz humana, Google real e G2 exigem insumos não disponíveis, e não identifiquei falha adicional nos fluxos locais.
+- Evidência: testes app/backend 22/22; worker STT pela `.venv` 8/8; build OK; `make security` sem achados (gitleaks 98 commits, `npm audit` 0 vulnerabilidades, Semgrep exit 0); gate N3 0 falhas/0 avisos; smoke oficial PASSOU 11/11, 0 erros de console (`sim_shots/REPORT.md`, 2026-11-26T08:01:13Z); `git diff --check` limpo.
+- Smoke confirmou o fluxo do simulador, inclusive confirmação e resultado de late/reply. Não mede OAuth/escritas Google reais, acurácia/latência humana, desfazer ao vivo ou uso no G2; não inferi essas métricas. Não houve inscrição, login, envio, publicação ou submissão. A varredura final não encontrou processos do app/simulador/backend ativos.
+- Próximo passo concreto: Davi medir as 20 falas (10 late, 5 move, 5 reply), registrar intenção e latência até CONFIRM e capturar Undo ao vivo.
 
 ## Sessão 26/11/2026 04:27 BRT — validação integral D1–D5
 
