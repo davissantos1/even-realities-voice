@@ -1,10 +1,18 @@
-MELHOR_SCORE: QA local 22/22 testes + worker STT 8/8 + build e segurança OK em 26/11 03:19 BRT; smoke válido mais recente PASSOU 11/11 às 01:36 BRT
-PROXIMO_PASSO: repetir smoke com display X ativo; Davi medir 20 falas humanas (10 late, 5 move, 5 reply) e gravar Undo ao vivo
+MELHOR_SCORE: QA local 22/22 testes + build e segurança OK em 26/11 03:52 BRT; smoke válido mais recente PASSOU 11/11 às 01:36 BRT
+PROXIMO_PASSO: repetir smoke com display X acessível; Davi medir 20 falas humanas (10 late, 5 move, 5 reply) e gravar Undo ao vivo
 ALT_FEITO: D1 — provider Google, /pair e testes com mocks implementados; integração real não medida
 ALT_FEITO: D2 — IA, fallback, escritas confirmáveis e Undo implementados; contas/escritas reais não medidas
 ALT_FEITO: D3 — captura/transcrição, parser e menu implementados; acurácia/latência humana aguardam 20 falas
 ALT_FEITO: D4 — UX, pacote, README e FEATURE_REQUESTS implementados; build local validado
 ALT_FEITO: D5 — roteiro e descrição da submissão preparados; envio permanece a cargo do Davi
+
+## Sessão 26/11/2026 03:52 BRT — QA local e smoke bloqueado pelo simulador
+
+- Segui `plano-forja_EvenRealities.md` e `PLANO.md`; D1–D5 já estavam implementados. Não identifiquei mudança que gerasse métrica válida sem falas humanas, endpoint/conta de teste ou G2.
+- Evidência: `python3 scripts/gate_check.py --full` — N3, 0 falhas/0 avisos; `node --test app/test/*.test.mjs server/test/*.test.mjs` — 22/22; `cd app && npm run build` — OK; `make security` — gitleaks sem achados em 96 commits, `npm audit` 0 vulnerabilidades, Semgrep sem achados; `git diff --check` — limpo.
+- Nova tentativa de `cd app && OMP_NUM_THREADS=4 TMPDIR="$PWD/.tmp" npm run smoke` expirou aguardando `http://127.0.0.1:9898/api/ping` (exit 2); sem servidor X acessível/Xvfb. Não atualizei `sim_shots/REPORT.md` nem contei isso como falha funcional. O último smoke válido permanece PASSOU 11/11 às 01:36 BRT.
+- A varredura final não identificou processos da aplicação. Não há evidência nova de voz humana, OAuth/escrita real ou G2; não inferi score nessas dimensões. Nenhuma conta, inscrição, login, envio ou submissão ocorreu.
+- Próximo passo concreto: repetir smoke quando o display X estiver acessível; Davi registrar 20 falas com intenção/latência e gravar Undo ao vivo.
 
 ## Sessão 26/11/2026 03:19 BRT — QA local e retomada
 
