@@ -1,5 +1,5 @@
-MELHOR_SCORE: testes Node 27/27 + STT 8/8 + build OK + gate N3 0 falhas/0 avisos + smoke 14/14 (26/11 20:05 BRT; QA local/simulador)
-PROXIMO_PASSO: Davi fornecer endpoint HTTPS, medir 20 falas humanas até CONFIRM e gravar Undo ao vivo
+MELHOR_SCORE: testes Node 27/27 + STT 8/8 + build OK + gate N3 0 falhas/0 avisos + smoke 14/14 (26/11 20:39 BRT; QA local/simulador)
+PROXIMO_PASSO: Davi fornecer endpoint HTTPS e medir 20 falas humanas até CONFIRM; gravar Undo ao vivo
 
 ## Sessão 26/11/2026 20:05 BRT — revalidação local
 
@@ -951,3 +951,9 @@ Após incluir bloqueio para frases corrigidas em português, repeti a suíte: 27
 - Smoke final: `OMP_NUM_THREADS=4 TMPDIR="$PWD/../.tmp" npm run smoke` em `app/` — PASSOU 14/14; Undo e fluxos demo executados, `sim_shots/REPORT.md` atualizado. A QA 27/27, STT 8/8 e build constam da evidência anterior desta data; esta sessão não repetiu essas suítes.
 - Isso mede empacotamento/build e demo local, não OAuth/escritas Google reais, voz humana, G2 físico ou pontuação do júri. Nenhum pacote candidato foi mantido; nenhum envio, publicação, inscrição, login, commit ou push ocorreu.
 - Próximo passo concreto: Davi fornecer o endpoint HTTPS implantado para produzir o `.ehpk` utilizável e medir 20 falas humanas (10 late, 5 move, 5 reply) com intenção e latência até CONFIRM.
+## Sessão 26/11/2026 20:39 BRT — revalidação local
+
+- ALT_FEITO: D1–D5 — seguem concluídos; segui a ordem de `PLANO.md` e o plano disponível `plano-forja_EvenRealities.md`.
+- Evidência: `OMP_NUM_THREADS=4 TMPDIR="$PWD/.tmp" node --test app/test/*.test.mjs server/test/*.test.mjs` — 27/27; `.venv/bin/python scripts/test_stt_worker.py` — 8/8; `OMP_NUM_THREADS=4 TMPDIR="$PWD/.tmp" npm --prefix app run build` — OK; `timeout 150s env OMP_NUM_THREADS=4 TMPDIR="$PWD/.tmp" npm --prefix app run smoke` — PASSOU 14/14, Undo confirmado (`sim_shots/REPORT.md`); `python3 scripts/gate_check.py --full` — N3, 0 falhas/0 avisos; `git diff --check` — limpo.
+- Esses resultados medem QA local e simulador; não medem fala humana, OAuth/escritas Google reais, Undo manual ao vivo, G2 físico nem pontuação do júri. Nenhum score externo foi inferido. Nenhuma inscrição, login, envio, publicação, submissão, commit ou push ocorreu; smoke encerrou seus processos.
+- Próximo passo: Davi fornecer endpoint HTTPS implantado e medir 20 falas humanas (10 late, 5 move, 5 reply), registrando idioma, intenção esperada/confirmada e latência até CONFIRM, além de gravar Undo ao vivo.
