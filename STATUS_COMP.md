@@ -1,5 +1,5 @@
-MELHOR_SCORE: QA local 22/22 testes + build + segurança OK; gate N3 0 falhas/0 avisos; smoke PASSOU 14/14 em 26/11 07:27 BRT; cartão home sem corte do brief/aviso de voz
-PROXIMO_PASSO: Davi medir 20 falas humanas (10 late, 5 move, 5 reply) com intenção e latência até CONFIRM e gravar Undo ao vivo
+MELHOR_SCORE: QA local 22/22 testes + build + segurança OK; gate N3 0 falhas/0 avisos; smoke PASSOU 14/14 em 26/11 07:32 BRT com Undo confirmado
+PROXIMO_PASSO: Davi medir 20 falas humanas (10 late, 5 move, 5 reply), anotando intenção e latência até CONFIRM, e gravar Undo ao vivo
 ALT_FEITO: D1 — provider Google, /pair e testes com mocks implementados; integração real não medida
 ALT_FEITO: D2 — IA, fallback, escritas confirmáveis e Undo implementados; contas/escritas reais não medidas
 ALT_FEITO: D3 — captura/transcrição, parser e menu implementados; acurácia/latência humana aguardam 20 falas
@@ -782,3 +782,10 @@ ALT_FEITO: D5 — roteiro e descrição da submissão preparados; envio permanec
 - Evidência: `OMP_NUM_THREADS=4 TMPDIR="$PWD/.tmp" node --test app/test/*.test.mjs server/test/*.test.mjs` — 22/22; `OMP_NUM_THREADS=4 TMPDIR="$PWD/.tmp" npm --prefix app run build` — OK; `python3 scripts/gate_check.py --full` — N3, 0 falhas/0 avisos; `make security` — gitleaks sem achados em 102 commits, `npm audit` 0 vulnerabilidades e Semgrep exit 0; `cd app && timeout 120s env OMP_NUM_THREADS=4 TMPDIR="../.tmp" npm run smoke` — PASSOU 14/14, Undo UI/backend confirmado, 0 erros de console (`sim_shots/REPORT.md`, 2026-11-26T09:52:14Z); `git diff --check` — limpo.
 - Isso valida o demo automatizado; não mede OAuth/escritas Google reais, 20 falas humanas, latência/acurácia de voz em uso humano, Undo ao vivo nem G2 físico. Não inferi score do júri. Nenhuma inscrição, login, envio, publicação ou submissão ocorreu. O `pgrep` final mostrou somente o próprio comando de inspeção; nenhum processo da aplicação permaneceu.
 - Próximo passo concreto: Davi medir 20 falas (10 late, 5 move, 5 reply), registrar intenção esperada/confirmada e latência até CONFIRM, e gravar Undo ao vivo.
+
+## Sessão 26/11/2026 07:32 BRT — revalidação e smoke de Undo
+
+- Segui `plano-forja_EvenRealities.md` e `PLANO.md`; D1–D5 continuam implementados. Inspeção direcionada da captura de voz, parser e fluxo de CONFIRM/Undo não apontou defeito reproduzível que gere ganho verificável sem dados humanos/conta de teste; não alterei comportamento nem inferi score de júri.
+- Evidências: `OMP_NUM_THREADS=4 TMPDIR="$PWD/.tmp" python3 scripts/gate_check.py --full` — N3, 0 falhas/0 avisos; `OMP_NUM_THREADS=4 TMPDIR="$PWD/.tmp" node --test app/test/*.test.mjs server/test/*.test.mjs` — 22/22; `OMP_NUM_THREADS=4 TMPDIR="$PWD/.tmp" npm --prefix app run build` — OK; `timeout 150s env OMP_NUM_THREADS=4 TMPDIR="$PWD/.tmp" npm --prefix app run smoke` — PASSOU 14/14, Undo confirmado pelo backend, 0 erros de console (`sim_shots/REPORT.md`, 2026-11-26T10:32Z); `make security` — gitleaks sem achados em 104 commits, npm audit 0 vulnerabilidades, Semgrep exit 0.
+- O smoke mede apenas o demo automatizado. Voz humana, Google/escritas reais, Undo ao vivo e hardware G2 seguem sem medição; não inferi pontuação nessas dimensões. Nenhuma conta, inscrição, login, envio ou submissão ocorreu. A busca de processos mostrou apenas o próprio comando de inspeção, sem processo da aplicação.
+- Próximo passo concreto: Davi medir as 20 falas (10 late, 5 move, 5 reply) com intenção esperada/confirmada e latência até CONFIRM, e gravar Undo ao vivo.
