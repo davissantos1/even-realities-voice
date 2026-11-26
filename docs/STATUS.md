@@ -34,3 +34,11 @@ Regra: toda afirmação de resultado traz o comando e a data entre crases, ou o 
 - Smoke: `cd app && OMP_NUM_THREADS=4 TMPDIR="../.tmp" npm run smoke`: 11/11, sem erros de console; simulador oficial e dados demo fictícios.
 - Segurança: `OMP_NUM_THREADS=4 TMPDIR="$PWD/.tmp" make security`: gitleaks sem achados em 74 commits, audit sem vulnerabilidades, Semgrep sem achados.
 - Gate: `OMP_NUM_THREADS=4 TMPDIR="$PWD/.tmp" python3 scripts/gate_check.py --full`: 0 falhas/1 aviso (retrospectiva ausente). OAuth/escritas Google reais, 20 falas humanas e G2 físico permanecem `[NÃO MEDIDO]`.
+
+## Revalidação — 2026-11-26 01:45 BRT
+
+- Testes Node: `node --test app/test/*.test.mjs server/test/*.test.mjs` em `2026-11-26`: 22/22 passando.
+- Testes STT: `python3 scripts/test_stt_worker.py` em `2026-11-26`: 8/8 passando.
+- Teste de Mutação N3: `python3 /home/davi/Work/Brain/Tools/Mutacao.py --cmd "python3 scripts/test_stt_worker.py" --files server/stt_worker.py --max 25 --report docs/mutacao/2026-11-25.md` em `2026-11-26`: 17/17 mortos (100.0%, meta 80%).
+- Gate N3: `python3 scripts/gate_check.py --full --report` em `2026-11-26`: 0 falhas, 0 avisos.
+

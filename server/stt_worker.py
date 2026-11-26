@@ -5,6 +5,20 @@ import os
 import sys
 import time
 
+try:
+    import numpy as np
+except ImportError:
+    np = None
+
+try:
+    from faster_whisper import WhisperModel
+except ImportError:
+    WhisperModel = None
+
+
+def emit_json(stdout, payload):
+    print(json.dumps(payload), file=stdout, flush=True)
+
 
 def process_stream(stdin, stdout, transcribe_fn):
     for line in stdin:
@@ -16,31 +30,26 @@ def process_stream(stdin, stdout, transcribe_fn):
             if len(pcm) % 2:
                 raise ValueError("PCM byte count must be even")
             text, language = transcribe_fn(pcm)
-            print(
-                json.dumps(
-                    {
-                        "id": request["id"],
-                        "text": text,
-                        "language": language,
-                        "elapsedMs": round((time.monotonic() - started) * 1000),
-                    }
-                ),
-                file=stdout,
-                flush=True,
+            emit_json(
+                stdout,
+                {
+                    "id": request["id"],
+                    "text": text,
+                    "language": language,
+                    "elapsedMs": round((time.monotonic() - started) * 1000),
+                },
             )
         except Exception as exc:
-            print(
-                json.dumps({"id": request.get("id"), "error": str(exc)}),
-                file=stdout,
-                flush=True,
-            )
+            emit_json(stdout, {"id": request.get("id"), "error": str(exc)})
 
 
 def main():
-    try:
-        import numpy as np
-        from faster_whisper import WhisperModel
+    if WhisperModel is None or np is None:
+        msg = "Could not load local STT model: faster_whisper or numpy is not installed"
+        emit_json(sys.stdout, {"id": 0, "error": msg})
+        raise RuntimeError(msg)
 
+    try:
         model = WhisperModel(
             os.environ.get("STT_MODEL", "base"),
             device="cpu",
@@ -49,9 +58,9 @@ def main():
             cpu_threads=4,
             num_workers=1,
         )
-        print(json.dumps({"ready": True}), flush=True)
+        emit_json(sys.stdout, {"ready": True})
     except Exception as exc:
-        print(json.dumps({"id": 0, "error": f"Could not load local STT model: {exc}"}), flush=True)
+        emit_json(sys.stdout, {"id": 0, "error": f"Could not load local STT model: {exc}"})
         raise
 
     def _transcribe(pcm_bytes):
