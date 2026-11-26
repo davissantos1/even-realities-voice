@@ -1,5 +1,5 @@
-MELHOR_SCORE: QA local 27/27 testes + STT 8/8 + build OK; smoke PASSOU 14/14 (26/11 11:02 BRT); segurança não reexecutada
-PROXIMO_PASSO: Davi medir 20 falas humanas PT/EN (10 late, 5 move, 5 reply), anotando intenção e latência até CONFIRM, e gravar Undo ao vivo
+MELHOR_SCORE: QA local 27/27 testes + STT 8/8 + build OK; smoke PASSOU 14/14; gate N3 0 falhas/0 avisos; segurança sem achados (26/11 11:35 BRT)
+PROXIMO_PASSO: Davi medir 20 falas humanas PT/EN e Undo ao vivo; sem essa amostra não há métrica válida nova de D3
 
 ## Sessão 26/11/2026 11:02 BRT — revisão e revalidação local
 
@@ -833,3 +833,10 @@ gravar Undo ao vivo.
 ## Revalidação final — 26/11/2026 10:24 BRT
 
 Após incluir bloqueio para frases corrigidas em português, repeti a suíte: 27/27 testes app/backend, worker STT 8/8, build OK, smoke PASSOU 14/14 (`sim_shots/REPORT.md`, 2026-11-26T13:24:19Z). Gate N3 0 falhas/0 avisos; `make security` sem achados (109 commits, npm audit 0 vulnerabilidades, Semgrep exit 0); `git diff --check` limpo.
+
+## Sessão 26/11/2026 11:35 BRT — QA de fechamento
+
+- D1–D5 seguem concluídos. Não surgiu defeito reproduzível ou medição local adicional que substitua a avaliação humana de voz; não alterei código nem tratei teste sintético como acurácia real.
+- Evidências: `OMP_NUM_THREADS=4 TMPDIR="$PWD/.tmp" node --test app/test/*.test.mjs server/test/*.test.mjs` — 27/27; `.venv/bin/python scripts/test_stt_worker.py` — 8/8; `npm --prefix app run build` — OK; `timeout 120s env OMP_NUM_THREADS=4 TMPDIR="$PWD/.tmp" npm --prefix app run smoke` — PASSOU 14/14, Undo UI/backend confirmado e 0 erros de console (`sim_shots/REPORT.md`); `python3 scripts/gate_check.py --full` — N3, 0 falhas/0 avisos; `make security` — gitleaks sem achados em 112 commits, `npm audit` 0 vulnerabilidades, Semgrep exit 0; `git diff --check` — limpo.
+- Testes e simulador não medem fala humana, OAuth/escrita Google real, Undo manual ao vivo ou G2 físico; não inferi pontuação da rubrica. Smoke encerrou os processos que lançou. Nenhuma inscrição, login, envio, publicação, submissão, commit ou push ocorreu.
+- Próximo passo concreto: Davi registrar 20 falas (10 late, 5 move, 5 reply), idioma, intenção esperada/confirmada e latência até CONFIRM, além de gravar Undo ao vivo.
