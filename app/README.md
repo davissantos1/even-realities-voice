@@ -39,10 +39,11 @@ Speech recognition uses the local faster-whisper worker. The backend reads its m
 ## Package
 
 ```bash
-NEXTUP_API_URL=https://your-backend.example.com npm run pack
+mkdir -p .tmp
+NEXTUP_API_URL=https://your-deployed-backend.example.com npm run pack
 ```
 
-Set `NEXTUP_API_URL` to the deployed HTTPS origin (no path). Packaging uses that same origin for the app API base and the generated `network` whitelist, then removes the generated manifest. The checked-in `app.json` remains a simulator/demo template; no production endpoint is configured in this repository.
+The packer requires the local `.tmp/` scratch directory; create it before the first package build. Use the deployed HTTPS backend origin, because it is embedded in the app and its network whitelist. Do not distribute a package built with the example hostname. Set `NEXTUP_API_URL` to the deployed HTTPS origin (no path). Packaging uses that same origin for the app API base and the generated `network` whitelist, then removes the generated manifest. The checked-in `app.json` remains a simulator/demo template; no production endpoint is configured in this repository.
 
 ## What existed before November 23, 2026
 

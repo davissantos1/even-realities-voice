@@ -1,5 +1,5 @@
-MELHOR_SCORE: QA local 27/27 testes + STT 8/8 + build OK; smoke PASSOU 14/14 (26/11 16:09 BRT)
-PROXIMO_PASSO: Davi medir 20 falas humanas PT/EN e Undo ao vivo; sem amostra não há métrica nova válida de voz
+MELHOR_SCORE: QA 27/27 + STT 8/8 + build OK; pack 37.391 B + smoke 14/14 (26/11 16:44 BRT; endpoint de teste)
+PROXIMO_PASSO: Davi definir endpoint HTTPS implantado para gerar o pacote final e medir 20 falas humanas PT/EN no G2 ou simulador
 
 ## Sessão 26/11/2026 16:09 BRT — revalidação e revisão focal
 
@@ -897,3 +897,10 @@ Após incluir bloqueio para frases corrigidas em português, repeti a suíte: 27
 - Evidência desta sessão: `OMP_NUM_THREADS=4 TMPDIR="$PWD/.tmp" python3 scripts/gate_check.py --full` — N3, 0 falhas/0 avisos; `OMP_NUM_THREADS=4 TMPDIR="$PWD/.tmp" node --test app/test/*.test.mjs server/test/*.test.mjs` — 27/27; `.venv/bin/python scripts/test_stt_worker.py` — 8/8; `npm --prefix app run build` — OK; `timeout 150s env OMP_NUM_THREADS=4 TMPDIR="$PWD/.tmp" npm --prefix app run smoke` — PASSOU 14/14, Undo confirmado pelo backend e 0 erros de console (`sim_shots/REPORT.md`, 2026-11-26T18:35Z); `SEMGREP_SETTINGS_FILE="$PWD/.tmp/semgrep/settings.yaml" OMP_NUM_THREADS=4 TMPDIR="$PWD/.tmp" make security` — gitleaks sem achados em 119 commits, `npm audit` 0 vulnerabilidades, Semgrep exit 0; `git diff --check` — limpo.
 - A revisão da skill `seguranca` nesta rodada foi focal ao material alterado (relatório do smoke); nenhum achado de segurança. O teste atual valida o demo local, não acurácia/latência humana, OAuth/escritas Google reais, Undo manual ao vivo, G2 físico ou pontuação do júri. Nenhuma inscrição, login, envio, publicação, submissão, commit ou push ocorreu. O smoke terminou normalmente.
 - Próximo passo concreto: Davi medir 20 falas (10 late, 5 move, 5 reply), com idioma, intenção esperada/confirmada e latência até CONFIRM, e gravar Undo ao vivo.
+
+## Sessão 26/11/2026 16:44 BRT — empacotamento e smoke
+
+- Verifiquei o caminho D4 de entrega: `npm run pack` só conclui quando `NEXTUP_API_URL` aponta para um HTTPS origin e o diretório `app/.tmp/` existe. Sem diretório, o CLI falhou com ENOENT; repetir após `mkdir -p .tmp` gerou `out.ehpk` de 37.391 bytes. Usei `https://nextup.example.com` apenas para validar build/empacotamento e apaguei o artefato, pois não é backend implantado. Atualizei `app/README.md` com o pré-requisito e o aviso sobre endpoint.
+- Smoke final: `OMP_NUM_THREADS=4 TMPDIR="$PWD/../.tmp" npm run smoke` em `app/` — PASSOU 14/14; Undo e fluxos demo executados, `sim_shots/REPORT.md` atualizado. A QA 27/27, STT 8/8 e build constam da evidência anterior desta data; esta sessão não repetiu essas suítes.
+- Isso mede empacotamento/build e demo local, não OAuth/escritas Google reais, voz humana, G2 físico ou pontuação do júri. Nenhum pacote candidato foi mantido; nenhum envio, publicação, inscrição, login, commit ou push ocorreu.
+- Próximo passo concreto: Davi fornecer o endpoint HTTPS implantado para produzir o `.ehpk` utilizável e medir 20 falas humanas (10 late, 5 move, 5 reply) com intenção e latência até CONFIRM.
