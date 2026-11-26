@@ -1,6 +1,12 @@
-MELHOR_SCORE: QA local 27/27 testes + STT 8/8 + build OK; smoke PASSOU 14/14 (26/11 15:35 BRT)
+MELHOR_SCORE: QA local 27/27 testes + STT 8/8 + build OK; smoke PASSOU 14/14 (26/11 16:09 BRT)
 PROXIMO_PASSO: Davi medir 20 falas humanas PT/EN e Undo ao vivo; sem amostra não há métrica nova válida de voz
 
+## Sessão 26/11/2026 16:09 BRT — revalidação e revisão focal
+
+- D1–D5 seguem concluídos. A rodada focal da skill `seguranca` cobriu o último commit, que só alterou `STATUS_COMP.md` e `sim_shots/REPORT.md`; nenhum achado de segurança aplicável. Inspecionei a tela inicial 576×288 e não encontrei defeito visual reproduzível. Sem falas humanas, conta Google de teste ou G2, não há medida nova válida da rubrica; não alterei comportamento.
+- Evidência: `OMP_NUM_THREADS=4 TMPDIR="$PWD/.tmp" node --test app/test/*.test.mjs server/test/*.test.mjs` — 27/27; `.venv/bin/python scripts/test_stt_worker.py` — 8/8; `npm --prefix app run build` — OK; `timeout 150s env OMP_NUM_THREADS=4 TMPDIR="$PWD/.tmp" npm --prefix app run smoke` — PASSOU 14/14, Undo confirmado no backend e 0 erros no console (`sim_shots/REPORT.md`, gerado nesta sessão); `python3 scripts/gate_check.py --full` — N3, 0 falhas/0 avisos; `SEMGREP_SETTINGS_FILE="$PWD/.tmp/semgrep/settings.yaml" OMP_NUM_THREADS=4 TMPDIR="$PWD/.tmp" make security` — gitleaks sem achados em 120 commits, `npm audit` 0 vulnerabilidades, Semgrep exit 0; `git diff --check` — limpo.
+- Smoke, mocks e testes medem somente o demo local; não medem acurácia/latência humana, OAuth/escritas Google reais, Undo manual ao vivo, G2 físico ou pontuação do júri. Nenhuma inscrição, login, envio, publicação, submissão, commit ou push ocorreu; os processos iniciados pelo smoke encerraram normalmente.
+- Próximo passo: Davi medir 20 falas (10 late, 5 move, 5 reply), registrar idioma, intenção esperada/confirmada e latência até CONFIRM, e gravar Undo ao vivo.
 ## Sessão 26/11/2026 15:01 BRT — revalidação e revisão focal
 
 - D1–D5 permanecem concluídos. Checkout estava limpo; a revisão do último commit (somente STATUS_COMP.md e relatório do smoke) não apontou alteração funcional para corrigir ou ganho adicional mensurável sem falas humanas, OAuth Google de teste ou G2.
