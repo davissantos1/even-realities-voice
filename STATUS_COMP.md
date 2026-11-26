@@ -1,10 +1,17 @@
-MELHOR_SCORE: QA local 22/22 testes + STT 8/8 + build + segurança OK; smoke PASSOU 11/11 em 26/11 05:35 BRT
+MELHOR_SCORE: QA local 22/22 testes + STT 8/8 + build + segurança OK; smoke PASSOU 11/11 em 26/11 06:09 BRT
 PROXIMO_PASSO: Davi medir 20 falas humanas (10 late, 5 move, 5 reply) e gravar Undo ao vivo
 ALT_FEITO: D1 — provider Google, /pair e testes com mocks implementados; integração real não medida
 ALT_FEITO: D2 — IA, fallback, escritas confirmáveis e Undo implementados; contas/escritas reais não medidas
 ALT_FEITO: D3 — captura/transcrição, parser e menu implementados; acurácia/latência humana aguardam 20 falas
 ALT_FEITO: D4 — UX, pacote, README e FEATURE_REQUESTS implementados; build local validado
 ALT_FEITO: D5 — roteiro e descrição da submissão preparados; envio permanece a cargo do Davi
+
+## Sessão 26/11/2026 06:09 BRT — revalidação D1–D5
+
+- Segui `plano-forja_EvenRealities.md` e `PLANO.md`; D1–D5 permanecem implementados. Revisão local não revelou defeito reproduzível que justificasse mudança funcional nesta rodada.
+- Evidência: `OMP_NUM_THREADS=4 TMPDIR="$PWD/.tmp" python3 scripts/gate_check.py --full` — N3, 0 falhas/0 avisos; `OMP_NUM_THREADS=4 TMPDIR="$PWD/.tmp" node --test app/test/*.test.mjs server/test/*.test.mjs` — 22/22; `.venv/bin/python scripts/test_stt_worker.py` — 8/8; `cd app && OMP_NUM_THREADS=4 TMPDIR="../.tmp" npm run build` — OK; `OMP_NUM_THREADS=4 TMPDIR="$PWD/.tmp" make security` — gitleaks sem achados em 100 commits, `npm audit` 0 vulnerabilidades, Semgrep exit 0; `cd app && timeout 120s env OMP_NUM_THREADS=4 TMPDIR="../.tmp" npm run smoke` — PASSOU 11/11, 0 erros no console (`sim_shots/REPORT.md`, 2026-11-26T09:09:44Z); `git diff --check` — limpo.
+- Smoke mede somente o fluxo demo no simulador; OAuth/escritas Google reais, 20 falas humanas, Undo ao vivo e G2 físico seguem sem medição. Não inferi pontos nessas dimensões. Nenhuma inscrição, login, envio, publicação ou submissão ocorreu; nenhuma aplicação foi deixada rodando.
+- Próximo passo concreto: Davi registrar intenção esperada/confirmada e latência até CONFIRM nas 20 falas (10 late, 5 move, 5 reply) e gravar Undo ao vivo.
 
 ## Sessão 26/11/2026 05:01 BRT — revalidação local e retomada
 
