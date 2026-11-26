@@ -1,10 +1,17 @@
-MELHOR_SCORE: QA local 24/24 testes + build + segurança OK; gate N3 0 falhas/0 avisos (26/11 09:12 BRT); smoke PASSOU 14/14 em 26/11 08:40 BRT
+MELHOR_SCORE: QA local 26/26 testes + build + segurança OK; gate N3 0 falhas/0 avisos (26/11 09:47 BRT); smoke PASSOU 14/14 em 26/11 09:47 BRT
 PROXIMO_PASSO: Davi medir 20 falas humanas (10 late, 5 move, 5 reply), anotando intenção e latência até CONFIRM, e gravar Undo ao vivo
 ALT_FEITO: D1 — provider Google, /pair e testes com mocks implementados; integração real não medida
 ALT_FEITO: D2 — IA, fallback, escritas confirmáveis e Undo implementados; contas/escritas reais não medidas
 ALT_FEITO: D3 — captura/transcrição, parser e menu implementados; acurácia/latência humana aguardam 20 falas
 ALT_FEITO: D4 — UX, pacote, README e FEATURE_REQUESTS implementados; build local validado
 ALT_FEITO: D5 — roteiro e descrição da submissão preparados; envio permanece a cargo do Davi
+
+## Sessão 26/11/2026 09:47 BRT — descarte de STT obsoleto e QA
+
+- Corrigi um caso de concorrência no D3: ao começar nova gravação, qualquer resposta STT ainda pendente da gravação anterior é invalidada e não pode trocar a tela atual por uma confirmação antiga. Testes novos cobrem nova tentativa e cancelamento; TDD: falha de import/export antes da implementação, depois passou.
+- Evidência: `OMP_NUM_THREADS=4 TMPDIR="$PWD/.tmp" node --test app/test/*.test.mjs server/test/*.test.mjs` — 26/26; `npm --prefix app run build` — OK; `timeout 120s env OMP_NUM_THREADS=4 TMPDIR="$PWD/.tmp" npm --prefix app run smoke` — PASSOU 14/14, Undo confirmado e 0 erros de console; `make security` — gitleaks sem achados em 108 commits, npm audit 0 vulnerabilidades, Semgrep exit 0; `python3 scripts/gate_check.py --full` — N3, 0 falhas/0 avisos; `git diff --check` limpo.
+- A revisão de segurança do diff focada em concorrência/lógica não encontrou achado adicional. O smoke segue sendo demo local; não mede acurácia/latência de voz humana, OAuth/escritas Google reais ou G2 físico. Nenhuma inscrição, login, envio, publicação, submissão, commit ou push ocorreu. Smoke limpou os processos que lançou.
+- Próximo passo concreto: Davi medir 20 falas (10 late, 5 move, 5 reply), registrar intenção esperada/confirmada e latência até CONFIRM, e gravar Undo ao vivo.
 
 ## Sessão 26/11/2026 07:27 BRT — ajuste do cartão home e validação
 

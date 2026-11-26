@@ -13,7 +13,7 @@ import {
   MenuContainerProperty,
   MenuItemProperty,
 } from '@evenrealities/even_hub_sdk'
-import { clip, formatMailCard } from '../scripts/presentation.mjs'
+import { AttemptGate, clip, formatMailCard } from '../scripts/presentation.mjs'
 
 type Next = { id: string; title: string; inMin: number; time: string; allDay?: boolean; location: string; joinUrl?: string; people: string[]; brief: string }
 type Mail = { id: string; from: string; subject: string; gist: string; drafts: string[] }
@@ -36,7 +36,7 @@ let recording = false
 let voiceChunks: Uint8Array[] = []
 let voiceBytes = 0
 let recordingMailId: string | undefined
-let voiceGeneration = 0
+const voiceAttempts = new AttemptGate()
 let stateError = ''
 
 async function api<T>(path: string, body?: unknown): Promise<T> {
@@ -212,6 +212,8 @@ function pcmFrameBytes(frame: unknown): Uint8Array | null {
 
 async function beginVoice() {
   if (recording) return
+  // A new capture supersedes any STT request still finishing from a prior one.
+  voiceAttempts.cancel()
   voiceChunks = []; voiceBytes = 0
   recordingMailId = screen?.card.startsWith('MAIL') ? st.inbox[mailIdx]?.id : undefined
   try {
@@ -235,12 +237,12 @@ async function endVoice() {
   try { await bridge.audioControl(false) } catch { /* keep captured audio */ }
   const chunks = voiceChunks, size = voiceBytes
   const mailId = recordingMailId
-  const attemptId = ++voiceGeneration
+  const attemptId = voiceAttempts.begin()
   recordingMailId = undefined
   voiceChunks = []; voiceBytes = 0
   if (size < 1600) { await show({ ...screen, card: 'NO SPEECH\nHold and speak a little longer.', back: screen.back }); return }
   await show({ ...screen, card: 'TRANSCRIBING\nProcessing audio locally…', items: [{ label: 'Cancel', run: () => {
-    voiceGeneration++
+    voiceAttempts.cancel()
     return show(homeScreen())
   } }] })
   try {
@@ -250,7 +252,7 @@ async function endVoice() {
     })
     // A canceled request may finish in the background, but must not replace
     // the screen the user chose or present a stale write confirmation.
-    if (attemptId !== voiceGeneration) return
+    if (!voiceAttempts.isCurrent(attemptId)) return
     // Record every completed human attempt, including unrecognized commands,
     // without retaining audio or transcript content for the D3 accuracy review.
     const releaseToResultMs = Math.round(performance.now() - releasedAt)
@@ -275,7 +277,7 @@ async function endVoice() {
       intentType: intent.type,
     })
   } catch (e) {
-    if (attemptId !== voiceGeneration) return
+    if (!voiceAttempts.isCurrent(attemptId)) return
     await show({ card: `VOICE FAILED\n${clip(String(e), 70)}\nTap an action instead.`, items: [{ label: 'Back', run: () => show(homeScreen()) }], back: () => show(homeScreen()) })
   }
 }
