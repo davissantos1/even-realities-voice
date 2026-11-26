@@ -1,5 +1,12 @@
-MELHOR_SCORE: QA local: 22/22 testes + build OK + smoke oficial 11/11 + gate N3 0 falhas/0 avisos + make security sem achados (25/11/2026 20:31 BRT); métricas humanas/externas não medidas
+MELHOR_SCORE: QA local: 22/22 testes + STT 2/2 + build OK + smoke oficial 11/11 + gate N3 0 falhas/0 avisos + segurança sem achados (26/11/2026 01:36 BRT); métricas humanas/externas não medidas
 PROXIMO_PASSO: Davi registrar 20 falas humanas com intenção/latência até CONFIRM e gravar Undo ao vivo; fornecer endpoint HTTPS e conta Google de teste se quiser validar integrações reais
+
+## Sessão 26/11/2026 01:36 BRT — revalidação local D1–D5
+
+- D1–D5 já constam implementados; não encontrei insumo ou alteração local que permita medir ganho adicional na rubrica. Mantive explícito que smoke/mocks não medem voz humana, OAuth/escritas reais ou G2 físico.
+- Evidência: `OMP_NUM_THREADS=4 TMPDIR="$PWD/.tmp" python3 scripts/gate_check.py --full` — 0 falhas/0 avisos; `node --test app/test/*.test.mjs server/test/*.test.mjs` — 22/22; `python3 scripts/test_stt_worker.py` — 2/2; `cd app && OMP_NUM_THREADS=4 TMPDIR="../.tmp" npm run build` — OK; `npm run smoke` — PASSOU 11/11, 0 erros de console (`sim_shots/REPORT.md`, 2026-11-26T04:36:49Z); `make security` — gitleaks sem achados em 91 commits, `npm audit` 0 vulnerabilidades, Semgrep sem achados; `git diff --check` — limpo.
+- Sem métrica humana/externa nova. Nenhuma conta, inscrição, login, envio ou submissão ocorreu. Smoke terminou; a checagem de processo só encontrou o próprio comando de inspeção, sem processo da aplicação.
+- Próximo passo concreto: Davi registrar 20 falas (10 late, 5 move, 5 reply), anotando intenção esperada/confirmada e latência até CONFIRM; gravar Undo ao vivo; fornecer endpoint HTTPS e conta Google de teste se quiser medir as integrações reais.
 
 ## Sessão 25/11/2026 18:15 BRT — revalidação e status de D3
 
