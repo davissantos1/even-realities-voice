@@ -1,5 +1,12 @@
-MELHOR_SCORE: QA local 27/27 testes + STT 8/8 + build + segurança OK; gate N3 0 falhas/0 avisos; smoke PASSOU 14/14 (26/11 10:29 BRT)
+MELHOR_SCORE: QA local 27/27 testes + STT 8/8 + build OK; smoke PASSOU 14/14 (26/11 11:02 BRT); segurança não reexecutada
 PROXIMO_PASSO: Davi medir 20 falas humanas PT/EN (10 late, 5 move, 5 reply), anotando intenção e latência até CONFIRM, e gravar Undo ao vivo
+
+## Sessão 26/11/2026 11:02 BRT — revisão e revalidação local
+
+- D1–D5 seguem concluídos; revisão focal de voz, confirmação e Undo não encontrou falha reproduzível que justificasse mudar código. O bloqueio atual é a medição com falas humanas, ausente; não usei áudio ou score sintético como substituto.
+- Evidência: `OMP_NUM_THREADS=4 TMPDIR="$PWD/.tmp" node --test app/test/*.test.mjs server/test/*.test.mjs` — 27/27; `.venv/bin/python scripts/test_stt_worker.py` — 8/8; `npm --prefix app run build` — OK; smoke oficial — PASSOU 14/14 com Undo UI/backend e 0 erros de console (`sim_shots/REPORT.md`, gerado nesta rodada); `git diff --check` — limpo.
+- Não repeti `make security` nem o gate N3 nesta sessão. A busca de processos do projeto encontrou apenas o próprio comando de inspeção; nenhum app/simulador/backend ficou ativo. Smoke e testes são evidência local/demo, não medem voz humana, OAuth/escritas Google reais, Undo ao vivo, G2 físico ou pontos do júri. Nenhuma conta, inscrição, login, envio, publicação, submissão, commit ou push ocorreu.
+- Próximo passo concreto: Davi medir 20 falas (10 late, 5 move, 5 reply), com idioma, intenção esperada/confirmada e latência de fim de fala até CONFIRM; gravar Undo ao vivo.
 ## Sessão 26/11/2026 10:29 BRT — revalidação D1–D5
 
 - D1–D5 já concluídos; sem nova falha local reproduzível nesta rodada. Revalidei o pacote sem alterar comportamento.
