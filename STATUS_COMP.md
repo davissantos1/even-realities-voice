@@ -1,4 +1,4 @@
-MELHOR_SCORE: QA local 24/24 testes + build + segurança OK; gate N3 0 falhas/0 avisos; smoke PASSOU 14/14 em 26/11 08:40 BRT
+MELHOR_SCORE: QA local 24/24 testes + build + segurança OK; gate N3 0 falhas/0 avisos (26/11 09:12 BRT); smoke PASSOU 14/14 em 26/11 08:40 BRT
 PROXIMO_PASSO: Davi medir 20 falas humanas (10 late, 5 move, 5 reply), anotando intenção e latência até CONFIRM, e gravar Undo ao vivo
 ALT_FEITO: D1 — provider Google, /pair e testes com mocks implementados; integração real não medida
 ALT_FEITO: D2 — IA, fallback, escritas confirmáveis e Undo implementados; contas/escritas reais não medidas
