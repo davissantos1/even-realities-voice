@@ -1,5 +1,10 @@
-MELHOR_SCORE: smoke local 11/11 (último PASSOU em 26/11 01:36 BRT); tentativa 02:11 BRT falhou ao iniciar automação; métricas humanas/externas não medidas
-PROXIMO_PASSO: restaurar um display X ativo e repetir smoke; Davi medir 20 falas humanas (10 late, 5 move, 5 reply) e gravar Undo ao vivo
+MELHOR_SCORE: QA local 22/22 testes + worker STT 8/8 + build OK; smoke mais recente PASSOU 11/11 em 26/11 01:36 BRT; smoke novo bloqueado por falta de servidor X/Xvfb
+PROXIMO_PASSO: repetir smoke em sessão com display X ativo; Davi medir 20 falas humanas (10 late, 5 move, 5 reply) e gravar Undo ao vivo
+ALT_FEITO: D1 — provider Google, /pair e testes com mocks implementados; integração real não medida
+ALT_FEITO: D2 — IA, fallback, escritas confirmáveis e Undo implementados; contas/escritas reais não medidas
+ALT_FEITO: D3 — captura/transcrição, parser e menu implementados; acurácia/latência humana aguardam 20 falas
+ALT_FEITO: D4 — UX, pacote, README e FEATURE_REQUESTS implementados; build local validado
+ALT_FEITO: D5 — roteiro e descrição da submissão preparados; envio permanece a cargo do Davi
 
 ## Sessão 26/11/2026 01:36 BRT — revalidação local D1–D5
 
@@ -705,3 +710,11 @@ PROXIMO_PASSO: restaurar um display X ativo e repetir smoke; Davi medir 20 falas
 - Tentativa: `cd app && OMP_NUM_THREADS=4 TMPDIR="$PWD/../.tmp" npm run smoke` — falhou após timeout esperando `http://127.0.0.1:9898/api/ping` (exit 2). A sessão não tem servidor X disponível (`DISPLAY=:0`, `xdpyinfo` falha); o simulador GUI não expôs a API de automação. `sim_shots/REPORT.md` permaneceu intacto; não registrei falha de ambiente como resultado funcional do app.
 - Última evidência válida permanece o smoke PASSOU 11/11 de 26/11 01:36 BRT; este resultado anterior não substitui nova execução. A tentativa falha não altera o score histórico. Não há dados novos de 20 falas, OAuth/escrita real ou G2; não inferi métrica humana/externa. Nenhuma inscrição, login, envio ou submissão ocorreu.
 - Próximo passo concreto: rodar em sessão com display X ativo e repetir smoke; Davi registrar as 20 falas e Undo ao vivo.
+
+## Sessão 26/11/2026 02:45 BRT — validação retomada
+
+- Segui `plano-forja_EvenRealities.md` e a ordem D1–D5 de `PLANO.md`; a pasta de validação não tem `plano-forja_DoraHacks_EvenRealities.md` nem `EvenRealities.md`, então anexei o resultado ao registro `DoraHacks_EvenRealities.md`.
+- Evidência: `OMP_NUM_THREADS=4 TMPDIR="$PWD/.tmp" python3 scripts/gate_check.py --full` — N3, 0 falhas/0 avisos; `node --test app/test/*.test.mjs server/test/*.test.mjs` — 22/22; `.venv/bin/python scripts/test_stt_worker.py` — 8/8; `cd app && npm run build` — OK; `make security` — gitleaks sem achados em 94 commits, `npm audit` 0 vulnerabilidades, Semgrep sem achados; `git diff --check` — limpo.
+- O smoke não foi repetido: `DISPLAY=:0` sem servidor acessível (`xdpyinfo` indisponível/falha), e não há `Xvfb`/`xvfb-run`; a última execução automatizada, às 01:36 BRT, PASSOU 11/11. Uma execução de teste STT com Python global falhou por dependências ausentes; repetida pelo `.venv` da competição, passou 8/8.
+- Sem dados novos de falas humanas, OAuth/escrita Google real ou G2 físico; não inferi ganho na rubrica. Nenhuma inscrição, login, envio ou submissão ocorreu. A inspeção não encontrou processos do app/simulador/backend ativos.
+- Próximo passo: repetir smoke em ambiente com display X; Davi medir 20 frases com intenção e latência até CONFIRM e gravar Undo ao vivo.
