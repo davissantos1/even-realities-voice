@@ -13,6 +13,7 @@ import {
   MenuContainerProperty,
   MenuItemProperty,
 } from '@evenrealities/even_hub_sdk'
+import { clip, formatMailCard } from '../scripts/presentation.mjs'
 
 type Next = { id: string; title: string; inMin: number; time: string; allDay?: boolean; location: string; joinUrl?: string; people: string[]; brief: string }
 type Mail = { id: string; from: string; subject: string; gist: string; drafts: string[] }
@@ -45,8 +46,6 @@ async function api<T>(path: string, body?: unknown): Promise<T> {
   if (!r.ok) throw new Error(`${path} ${r.status}`)
   return r.json() as Promise<T>
 }
-
-const clip = (s: string, n: number) => (s.length <= n ? s : s.slice(0, n - 1) + '…')
 
 function layout(s: Screen) {
   const [headline, ...bodyLines] = s.card.split('\n')
@@ -136,7 +135,7 @@ function mailScreen(): Screen {
   items.push({ label: 'Archive', run: () => confirm(`Archive "${clip(m.subject, 32)}"?`, { type: 'archive', id: m.id }) })
   items.push({ label: 'Skip', run: () => { mailIdx = (mailIdx + 1) % st.inbox.length; show(mailScreen()) } })
   return {
-    card: `MAIL ${mailIdx + 1}/${st.inbox.length} · ${clip(m.from, 20)}\n${clip(m.subject, 34)}\n${clip(m.gist, 90)}`,
+    card: formatMailCard(m, mailIdx, st.inbox.length),
     items, back: () => show(homeScreen()),
   }
 }
