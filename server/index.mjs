@@ -214,26 +214,35 @@ export function parseVoiceIntent(raw, { eventId, eventTime, mailId } = {}) {
   const text = String(raw || '').trim()
   // Reply bodies may legitimately contain negation; only treat it as a
   // cancellation signal when interpreting calendar actions below.
-  const reply = text.match(/^\s*reply(?:\s*:\s*|\s+)(.{1,65})$/i)
+  const reply = text.match(/^\s*(?:reply|responder)(?:\s*:\s*|\s+)(.{1,65})$/i)
   if (reply && mailId && reply[1].trim()) return { type: 'reply', id: mailId, text: reply[1].trim() }
   // Speech recognition can preserve the action words while missing a nearby
   // negation or correction. Fail closed instead of asking to confirm a stale intent.
-  if (/\b(?:not|never|don't|do not|no longer)\b/i.test(text)) return null
-  const numberWords = { one: 1, two: 2, three: 3, four: 4, five: 5, six: 6, seven: 7, eight: 8, nine: 9, ten: 10, eleven: 11, twelve: 12, thirteen: 13, fourteen: 14, fifteen: 15, sixteen: 16, seventeen: 17, eighteen: 18, nineteen: 19, twenty: 20, thirty: 30, forty: 40, fifty: 50, sixty: 60 }
+  if (/\b(?:not|never|don't|do not|no longer|nunca|não|nao)\b/i.test(text)) return null
+  if (/\b(?:actually|instead|correction|i mean|na verdade|em vez disso|corrigindo|quer dizer)\b/i.test(text)) return null
+  const numberWords = { one: 1, two: 2, three: 3, four: 4, five: 5, six: 6, seven: 7, eight: 8, nine: 9, ten: 10, eleven: 11, twelve: 12, thirteen: 13, fourteen: 14, fifteen: 15, sixteen: 16, seventeen: 17, eighteen: 18, nineteen: 19, twenty: 20, thirty: 30, forty: 40, fifty: 50, sixty: 60, um: 1, uma: 1, dois: 2, duas: 2, tres: 3, três: 3, quatro: 4, cinco: 5, seis: 6, sete: 7, oito: 8, nove: 9, dez: 10, onze: 11, doze: 12, treze: 13, catorze: 14, quatorze: 14, quinze: 15, dezesseis: 16, dezassete: 17, dezessete: 17, dezoito: 18, dezenove: 19, vinte: 20, trinta: 30, quarenta: 40, cinquenta: 50, sessenta: 60 }
   const units = 'one|two|three|four|five|six|seven|eight|nine'
-  const numberPattern = `(\\d{1,2}|one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|thirteen|fourteen|fifteen|sixteen|seventeen|eighteen|nineteen|twenty(?:[- ](?:${units}))?|thirty(?:[- ](?:${units}))?|forty(?:[- ](?:${units}))?|fifty(?:[- ](?:${units}))?|sixty)`
-  const numeric = value => /^\d+$/.test(value) ? Number(value) : value.toLowerCase().replace('-', ' ').split(/\s+/).reduce((sum, word) => sum + (numberWords[word] || 0), 0)
+  const ptUnits = 'um|uma|dois|duas|tres|três|quatro|cinco|seis|sete|oito|nove'
+  const ptTens = 'vinte|trinta|quarenta|cinquenta|sessenta'
+  const ptNumbers = `(?:${ptTens}(?: e (?:${ptUnits}))?|${ptUnits}|dez|onze|doze|treze|catorze|quatorze|quinze|dezesseis|dezassete|dezessete|dezoito|dezenove)`
+  const numberPattern = `(\\d{1,2}|one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|thirteen|fourteen|fifteen|sixteen|seventeen|eighteen|nineteen|twenty(?:[- ](?:${units}))?|thirty(?:[- ](?:${units}))?|forty(?:[- ](?:${units}))?|fifty(?:[- ](?:${units}))?|sixty|${ptNumbers})`
+  const numeric = value => /^\d+$/.test(value) ? Number(value) : value.toLowerCase().replace(/[- ]e /, ' ').replace('-', ' ').split(/\s+/).reduce((sum, word) => sum + (numberWords[word] || 0), 0)
   const late = text.match(new RegExp(`\\b(?:i'?m\\s+)?(?:running\\s+)?(?:about\\s+)?${numberPattern}\\s*(?:minutes?|mins?)\\s+late\\b`, 'i')) || text.match(new RegExp(`\\blate\\s+${numberPattern}\\b`, 'i'))
   if (late && eventId) {
     const minutes = numeric(late[1])
     return minutes >= 1 && minutes <= 60 ? { type: 'late', eventId, minutes } : null
   }
-  const movePattern = /\bmove\s+(?:the\s+meeting\s+)?to\s+(\d{1,2})(?::(\d{2}))?\s*(am|pm)?\b/ig
+  const latePt = text.match(new RegExp(`\\b(?:vou\\s+)?(?:chegar\\s+)?${numberPattern}\\s*(?:minutos?|mins?)\\s+atrasad[oa]\\b`, 'i'))
+  if (latePt && eventId) {
+    const minutes = numeric(latePt[1])
+    return minutes >= 1 && minutes <= 60 ? { type: 'late', eventId, minutes } : null
+  }
+  const movePattern = /\b(?:move\s+(?:the\s+meeting\s+)?to\s+|mover\s+(?:a\s+reuni[aã]o\s+)?para\s+(?:as?\s+)?)(\d{1,2})(?::(\d{2})|h(\d{2})?)?\s*(am|pm)?\b/ig
   const moveMatches = [...text.matchAll(movePattern)]
-  const move = moveMatches.length === 1 && !/\b(?:actually|instead|correction|i mean)\b/i.test(text) ? moveMatches[0] : null
+  const move = moveMatches.length === 1 ? moveMatches[0] : null
   if (move && eventId && eventTime) {
-    let hour = Number(move[1]), minute = Number(move[2] || 0)
-    const meridiem = move[3]?.toLowerCase()
+    let hour = Number(move[1]), minute = Number(move[2] || move[3] || 0)
+    const meridiem = move[4]?.toLowerCase()
     // With AM/PM, only 1–12 are valid. Without it, accept a 24-hour clock.
     if (minute > 59 || (meridiem && (hour < 1 || hour > 12)) || (!meridiem && hour > 23)) return null
     if (meridiem === 'pm' && hour < 12) hour += 12

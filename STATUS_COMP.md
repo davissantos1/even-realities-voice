@@ -1,5 +1,5 @@
-MELHOR_SCORE: QA local 26/26 testes + build + segurança OK; gate N3 0 falhas/0 avisos (26/11 09:47 BRT); smoke PASSOU 14/14 em 26/11 09:47 BRT
-PROXIMO_PASSO: Davi medir 20 falas humanas (10 late, 5 move, 5 reply), anotando intenção e latência até CONFIRM, e gravar Undo ao vivo
+MELHOR_SCORE: QA local 27/27 testes + STT 8/8 + build + segurança OK; gate N3 0 falhas/0 avisos; smoke PASSOU 14/14 (26/11 10:24 BRT)
+PROXIMO_PASSO: Davi medir 20 falas humanas PT/EN (10 late, 5 move, 5 reply), anotando intenção e latência até CONFIRM, e gravar Undo ao vivo
 ALT_FEITO: D1 — provider Google, /pair e testes com mocks implementados; integração real não medida
 ALT_FEITO: D2 — IA, fallback, escritas confirmáveis e Undo implementados; contas/escritas reais não medidas
 ALT_FEITO: D3 — captura/transcrição, parser e menu implementados; acurácia/latência humana aguardam 20 falas
@@ -808,3 +808,15 @@ gravar Undo ao vivo.
 - TDD: o teste `voice reply preserves negative wording in the message body` falhou antes da correção e passou depois. Suíte app/backend: 24/24; build: OK; smoke oficial: PASSOU 14/14, Undo na UI confirmado pelo backend e 0 erros de console (`sim_shots/REPORT.md`); `make security`: gitleaks sem achados em 106 commits, `npm audit` 0 vulnerabilidades e Semgrep exit 0; `python3 scripts/gate_check.py --full`: N3, 0 falhas/0 avisos; `git diff --check`: limpo.
 - A mudança melhora o caminho de escrita/reply até CONFIRM, mas testes de parser não são métrica de acurácia humana. Voz humana (20 falas), Undo ao vivo, OAuth/escritas reais e G2 físico continuam sem medição. Não houve inscrição, login, envio, publicação, submissão, commit ou push. Smoke encerrado; nenhuma aplicação do projeto ficou ativa.
 - Próximo passo concreto: Davi medir 20 falas (10 late, 5 move, 5 reply), registrar intenção esperada/confirmada e latência até CONFIRM e gravar Undo ao vivo.
+
+## Sessão 26/11/2026 10:22 BRT — parser de voz PT e QA
+
+- Ampliei o parser de voz para comandos em português: atraso em minutos, remarcação em horário 24h (incluindo formato 15h30), resposta e bloqueio de negação. A confirmação explícita existente continua sendo o passo antes de qualquer escrita. TDD: novo teste falhou antes da implementação; durante a extensão, a suíte revelou quebra no padrão inglês `move to 3pm`, corrigida antes da validação completa.
+- Evidência: `OMP_NUM_THREADS=4 TMPDIR="$PWD/.tmp" node --test app/test/*.test.mjs server/test/*.test.mjs` — 27/27; `.venv/bin/python scripts/test_stt_worker.py` — 8/8; `npm --prefix app run build` — OK; smoke do simulador oficial — PASSOU 14/14, Undo confirmado pelo backend e 0 erros no console (`sim_shots/REPORT.md`, 2026-11-26T13:22:15Z); `python3 scripts/gate_check.py --full` — N3, 0 falhas/0 avisos; `make security` — gitleaks sem achados em 109 commits, `npm audit` 0 vulnerabilidades, Semgrep exit 0; `git diff --check` — limpo.
+- Medição sintética/de regressão do parser não equivale a acurácia de STT em fala humana. Voz humana (20 falas), OAuth/escritas Google reais, Undo manual ao vivo e G2 físico seguem sem medição; não inferi pontos do júri. Nenhuma conta, inscrição, login, envio, publicação ou submissão ocorreu. Smoke encerrou os processos que lançou.
+- Próximo passo concreto: Davi medir 20 falas (10 late, 5 move, 5 reply), registrar intenção esperada/confirmada e latência até CONFIRM, e gravar Undo ao vivo.
+
+
+## Revalidação final — 26/11/2026 10:24 BRT
+
+Após incluir bloqueio para frases corrigidas em português, repeti a suíte: 27/27 testes app/backend, worker STT 8/8, build OK, smoke PASSOU 14/14 (`sim_shots/REPORT.md`, 2026-11-26T13:24:19Z). Gate N3 0 falhas/0 avisos; `make security` sem achados (109 commits, npm audit 0 vulnerabilidades, Semgrep exit 0); `git diff --check` limpo.

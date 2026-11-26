@@ -145,6 +145,14 @@ test('voice reply preserves negative wording in the message body', () => {
   assert.deepEqual(parseVoiceIntent("reply: I don't agree with that change", { mailId: 'm1' }), { type: 'reply', id: 'm1', text: "I don't agree with that change" })
 })
 
+test('voice parser accepts Portuguese late, move, and reply phrases', () => {
+  assert.deepEqual(parseVoiceIntent('vou chegar quinze minutos atrasado', { eventId: 'evt-1' }), { type: 'late', eventId: 'evt-1', minutes: 15 })
+  assert.deepEqual(parseVoiceIntent('mover a reunião para 15h30', { eventId: 'evt-1', eventTime: '14:30' }), { type: 'move', eventId: 'evt-1', deltaMin: 60, targetTime: '15:30' })
+  assert.deepEqual(parseVoiceIntent('responder: combinado, até lá', { mailId: 'thread-1' }), { type: 'reply', id: 'thread-1', text: 'combinado, até lá' })
+  assert.equal(parseVoiceIntent('não mover a reunião para 15h', { eventId: 'evt-1', eventTime: '14:30' }), null)
+  assert.equal(parseVoiceIntent('mover para 15h, na verdade 16h', { eventId: 'evt-1', eventTime: '14:30' }), null)
+})
+
 test('all-day Calendar events are explicitly marked and have no time', () => {
   const state = mapGoogleState({ items: [{ id: 'holiday', summary: 'Holiday', start: { date: '2026-11-24' } }] }, { messages: [] })
   assert.equal(state.next.time, 'All Day')
