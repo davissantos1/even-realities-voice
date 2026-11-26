@@ -212,6 +212,10 @@ function shiftDateTimeKeepingOffset(value, deltaMs) {
 
 export function parseVoiceIntent(raw, { eventId, eventTime, mailId } = {}) {
   const text = String(raw || '').trim()
+  // Reply bodies may legitimately contain negation; only treat it as a
+  // cancellation signal when interpreting calendar actions below.
+  const reply = text.match(/^\s*reply(?:\s*:\s*|\s+)(.{1,65})$/i)
+  if (reply && mailId && reply[1].trim()) return { type: 'reply', id: mailId, text: reply[1].trim() }
   // Speech recognition can preserve the action words while missing a nearby
   // negation or correction. Fail closed instead of asking to confirm a stale intent.
   if (/\b(?:not|never|don't|do not|no longer)\b/i.test(text)) return null
@@ -240,9 +244,6 @@ export function parseVoiceIntent(raw, { eventId, eventTime, mailId } = {}) {
     if (deltaMin < -720) deltaMin += 1440
     return deltaMin ? { type: 'move', eventId, deltaMin, targetTime: `${String(hour).padStart(2, '0')}:${String(minute).padStart(2, '0')}` } : null
   }
-  // Keep spoken replies short enough to show in full on the confirmation card.
-  const reply = text.match(/^\s*reply(?:\s*:\s*|\s+)(.{1,65})$/i)
-  if (reply && mailId && reply[1].trim()) return { type: 'reply', id: mailId, text: reply[1].trim() }
   return null
 }
 

@@ -141,6 +141,10 @@ test('voice reply accepts natural speech without a literal colon', () => {
   assert.deepEqual(parseVoiceIntent('reply I will take a look', { mailId: 'm1' }), { type: 'reply', id: 'm1', text: 'I will take a look' })
 })
 
+test('voice reply preserves negative wording in the message body', () => {
+  assert.deepEqual(parseVoiceIntent("reply: I don't agree with that change", { mailId: 'm1' }), { type: 'reply', id: 'm1', text: "I don't agree with that change" })
+})
+
 test('all-day Calendar events are explicitly marked and have no time', () => {
   const state = mapGoogleState({ items: [{ id: 'holiday', summary: 'Holiday', start: { date: '2026-11-24' } }] }, { messages: [] })
   assert.equal(state.next.time, 'All Day')

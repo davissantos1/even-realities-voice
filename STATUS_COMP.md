@@ -1,4 +1,4 @@
-MELHOR_SCORE: QA local 23/23 testes + build + segurança OK; gate N3 0 falhas/0 avisos; smoke PASSOU 14/14 em 26/11 08:06 BRT
+MELHOR_SCORE: QA local 24/24 testes + build + segurança OK; gate N3 0 falhas/0 avisos; smoke PASSOU 14/14 em 26/11 08:40 BRT
 PROXIMO_PASSO: Davi medir 20 falas humanas (10 late, 5 move, 5 reply), anotando intenção e latência até CONFIRM, e gravar Undo ao vivo
 ALT_FEITO: D1 — provider Google, /pair e testes com mocks implementados; integração real não medida
 ALT_FEITO: D2 — IA, fallback, escritas confirmáveis e Undo implementados; contas/escritas reais não medidas
@@ -795,3 +795,9 @@ ALT_FEITO: D5 — roteiro e descrição da submissão preparados; envio permanec
 - Evidência em 26/11/2026: teste de regressão primeiro falhou por módulo ausente e, após implementação, `OMP_NUM_THREADS=4 TMPDIR="$PWD/.tmp" node --test app/test/*.test.mjs server/test/*.test.mjs` — 23/23; `npm --prefix app run build` — OK; `OMP_NUM_THREADS=4 TMPDIR="$PWD/.tmp" .venv/bin/python scripts/test_stt_worker.py` — 8/8; smoke oficial — PASSOU 14/14, Undo confirmado no backend, 0 erros de console (`sim_shots/REPORT.md`, 2026-11-26T11:06:28Z); `make security` — gitleaks sem achados em 105 commits, npm audit 0 vulnerabilidades, Semgrep exit 0; gate N3 0 falhas/0 avisos; `git diff --check` limpo.
 - Smoke e mocks são evidência local/demo: voz humana, OAuth/escritas Google reais, Undo ao vivo, G2 físico e pontuação do júri seguem sem medição. Nenhuma conta, inscrição, login, envio, publicação ou submissão ocorreu. Nenhum processo da aplicação ficou ativo. Próximo passo: Davi medir 20 falas (10 late, 5 move, 5 reply), registrar intenção/latência até CONFIRM e gravar Undo ao vivo.
 gravar Undo ao vivo.
+## Sessão 26/11/2026 08:40 BRT — parser preserva negação em replies
+
+- Corrigi um caso reproduzível no parser de voz: a trava contra comandos negados descartava qualquer transcrição com “don't/not”, inclusive o conteúdo válido de `reply: I don't agree with that change`. Replies curtas agora são reconhecidas antes da trava de cancelamento de comandos de calendário; comandos negados de late/move seguem bloqueados.
+- TDD: o teste `voice reply preserves negative wording in the message body` falhou antes da correção e passou depois. Suíte app/backend: 24/24; build: OK; smoke oficial: PASSOU 14/14, Undo na UI confirmado pelo backend e 0 erros de console (`sim_shots/REPORT.md`); `make security`: gitleaks sem achados em 106 commits, `npm audit` 0 vulnerabilidades e Semgrep exit 0; `python3 scripts/gate_check.py --full`: N3, 0 falhas/0 avisos; `git diff --check`: limpo.
+- A mudança melhora o caminho de escrita/reply até CONFIRM, mas testes de parser não são métrica de acurácia humana. Voz humana (20 falas), Undo ao vivo, OAuth/escritas reais e G2 físico continuam sem medição. Não houve inscrição, login, envio, publicação, submissão, commit ou push. Smoke encerrado; nenhuma aplicação do projeto ficou ativa.
+- Próximo passo concreto: Davi medir 20 falas (10 late, 5 move, 5 reply), registrar intenção esperada/confirmada e latência até CONFIRM e gravar Undo ao vivo.
