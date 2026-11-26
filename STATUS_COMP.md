@@ -1,4 +1,4 @@
-MELHOR_SCORE: QA local 27/27 testes + STT 8/8 + build OK; smoke PASSOU 14/14 (26/11 12:43 BRT)
+MELHOR_SCORE: QA local 27/27 testes + STT 8/8 + build OK; smoke PASSOU 14/14 (26/11 13:17 BRT)
 PROXIMO_PASSO: Davi medir 20 falas humanas PT/EN e Undo ao vivo; sem essa amostra não há métrica válida nova de D3
 
 ## Sessão 26/11/2026 12:43 BRT — revalidação e fechamento
@@ -854,3 +854,10 @@ Após incluir bloqueio para frases corrigidas em português, repeti a suíte: 27
 - Evidências: `OMP_NUM_THREADS=4 TMPDIR="$PWD/.tmp" node --test app/test/*.test.mjs server/test/*.test.mjs` — 27/27; `.venv/bin/python scripts/test_stt_worker.py` — 8/8; `npm --prefix app run build` — OK; `timeout 120s env OMP_NUM_THREADS=4 TMPDIR="$PWD/.tmp" npm --prefix app run smoke` — PASSOU 14/14, Undo UI/backend confirmado e 0 erros de console (`sim_shots/REPORT.md`); `python3 scripts/gate_check.py --full` — N3, 0 falhas/0 avisos; `make security` — gitleaks sem achados em 112 commits, `npm audit` 0 vulnerabilidades, Semgrep exit 0; `git diff --check` — limpo.
 - Testes e simulador não medem fala humana, OAuth/escrita Google real, Undo manual ao vivo ou G2 físico; não inferi pontuação da rubrica. Smoke encerrou os processos que lançou. Nenhuma inscrição, login, envio, publicação, submissão, commit ou push ocorreu.
 - Próximo passo concreto: Davi registrar 20 falas (10 late, 5 move, 5 reply), idioma, intenção esperada/confirmada e latência até CONFIRM, além de gravar Undo ao vivo.
+
+## Sessão 26/11/2026 13:17 BRT — revalidação e inspeção visual
+
+- D1–D5 permanecem concluídos. Inspecionei as telas home e mail do smoke; não observei corte ou sobreposição reproduzível. Não houve dados humanos, conta de teste Google nem hardware G2 disponíveis para medir novos itens da rubrica.
+- Evidência: `OMP_NUM_THREADS=4 TMPDIR="$PWD/.tmp" node --test app/test/*.test.mjs server/test/*.test.mjs` — 27/27; `.venv/bin/python scripts/test_stt_worker.py` — 8/8; `OMP_NUM_THREADS=4 TMPDIR="$PWD/.tmp" npm --prefix app run build` — OK; `timeout 150s env OMP_NUM_THREADS=4 TMPDIR="$PWD/.tmp" npm --prefix app run smoke` — PASSOU 14/14, Undo confirmado pelo backend, 0 erros de console (`sim_shots/REPORT.md`, atualizado nesta rodada).
+- Testes, mocks e simulador medem apenas o comportamento local; não medem acurácia/latência de voz humana, OAuth/escritas Google reais, Undo manual ao vivo, hardware G2 ou pontuação do júri. Nenhuma inscrição, login, envio, publicação, submissão, commit ou push ocorreu.
+- Próximo passo concreto: Davi registrar 20 falas (10 late, 5 move, 5 reply), idioma, intenção esperada/confirmada e latência até CONFIRM; gravar Undo ao vivo.
