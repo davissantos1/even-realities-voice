@@ -42,3 +42,12 @@ Regra: toda afirmação de resultado traz o comando e a data entre crases, ou o 
 - Teste de Mutação N3: `python3 /home/davi/Work/Brain/Tools/Mutacao.py --cmd "python3 scripts/test_stt_worker.py" --files server/stt_worker.py --max 25 --report docs/mutacao/2026-11-25.md` em `2026-11-26`: 17/17 mortos (100.0%, meta 80%).
 - Gate N3: `python3 scripts/gate_check.py --full --report` em `2026-11-26`: 0 falhas, 0 avisos.
 
+## Revalidação — 2026-11-26 04:27 BRT
+
+- Gate: `OMP_NUM_THREADS=4 TMPDIR="$PWD/.tmp" python3 scripts/gate_check.py --full` — N3, 0 falhas/0 avisos.
+- Testes Node: `OMP_NUM_THREADS=4 TMPDIR="$PWD/.tmp" node --test app/test/*.test.mjs server/test/*.test.mjs` — 22/22; worker: `.venv/bin/python scripts/test_stt_worker.py` — 8/8.
+- Build: `cd app && OMP_NUM_THREADS=4 TMPDIR="../.tmp" npm run build` — OK.
+- Smoke: `cd app && timeout 90s env OMP_NUM_THREADS=4 TMPDIR="../.tmp" npm run smoke` — PASSOU 11/11, 0 erros de console; relatório `sim_shots/REPORT.md` às `2026-11-26T07:26:50Z`.
+- Segurança: `OMP_NUM_THREADS=4 TMPDIR="$PWD/.tmp" make security` — gitleaks sem achados em 97 commits, `npm audit` 0 vulnerabilidades e Semgrep exit 0. `git diff --check` limpo.
+- Voz humana, OAuth/escritas Google reais e G2 físico seguem `[NÃO MEDIDO]`; smoke usa simulador/dados fictícios. Nenhuma inscrição, login, envio ou submissão ocorreu.
+
