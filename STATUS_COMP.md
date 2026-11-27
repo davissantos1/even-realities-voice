@@ -1,4 +1,4 @@
-MELHOR_SCORE: QA local 31/31 Node + 8/8 STT + 3/3 retry + 2/2 gate auxiliar; build OK; N3 0 falhas/0 avisos; smoke 14/14 (27/11/2026 10:25 BRT; pontuação do júri não medida)
+MELHOR_SCORE: QA local 31/31 Node + 8/8 STT + 3/3 retry + 2/2 gate auxiliar; build OK; N3 0 falhas/0 avisos (gate 27/11/2026 10:58 BRT); smoke 14/14 (27/11/2026 10:25 BRT; pontuação do júri não medida)
 PROXIMO_PASSO: Davi fornecer endpoint HTTPS, G2, conta Google fictícia e 20 falas humanas para medir voz, escritas e Undo ao vivo
 
 ## Sessão 27/11/2026 09:52 BRT — gate e dependências
@@ -1157,3 +1157,11 @@ Após incluir bloqueio para frases corrigidas em português, repeti a suíte: 27
 - `NEXTUP_API_URL`, G2, conta Google fictícia e falas humanas não foram disponibilizados. QA local/simulado não mede voz humana, OAuth/escritas Google reais, Undo em hardware ou pontuação do júri; nenhum score externo foi inferido. Nenhuma funcionalidade mudou nem tentativa piorou.
 - Não houve inscrição, login, aceite de termos, envio, publicação, submissão, commit ou push. Smoke encerrou os processos que iniciou.
 - Próximo passo concreto: Davi fornecer endpoint HTTPS e G2/conta de teste, registrar 20 comandos humanos (10 late, 5 move, 5 reply) com intenção esperada/confirmada e latência até CONFIRM, e gravar Undo ao vivo.
+
+## Sessão 27/11/2026 10:58 BRT — gate N3 e dependências
+
+- ALT_FEITO: D1–D5 seguem concluídos; consultei `plano-forja_EvenRealities.md`, o registro de validação e `PLANO.md`. O caminho específico `plano-forja_DoraHacks_EvenRealities.md` não existe.
+- Evidência executada: `OMP_NUM_THREADS=4 TMPDIR="$PWD/.tmp" python3 scripts/gate_check.py --full` — N3, 0 falhas e 0 avisos. `git diff --check` passou antes deste registro. QA mais recente de comportamento/build/smoke permanece a evidência de 27/11 10:25: Node 31/31, STT 8/8, retry 3/3, gate auxiliar 2/2, build OK e smoke 14/14. Não repeti a suíte nesta sessão.
+- Sem endpoint HTTPS/`NEXTUP_API_URL`, G2, conta Google de teste ou amostras humanas, nenhuma métrica válida nova de voz humana, OAuth/escrita real, Undo em hardware ou score do júri está disponível. Nenhum score externo foi inferido nem tentativa funcional piorou.
+- Nenhuma inscrição, login, aceite de termos, envio, publicação, submissão, commit ou push ocorreu; não iniciei processos da aplicação.
+- Próximo passo concreto: Davi fornecer endpoint HTTPS e G2/conta de teste e registrar 20 falas (10 late, 5 move, 5 reply) com intenção esperada/confirmada e latência até CONFIRM; gravar Undo ao vivo.
