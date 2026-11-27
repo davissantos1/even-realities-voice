@@ -1,5 +1,13 @@
-MELHOR_SCORE: QA local 31/31 Node + 8/8 STT + 3/3 retry + 2/2 gate auxiliar; build OK; N3 0 falhas/0 avisos (27/11/2026 14:54 BRT); smoke 14/14 (27/11/2026 14:21 BRT; pontuação do júri não medida)
+MELHOR_SCORE: QA local 31/31 Node + 8/8 STT + 3/3 retry + 2/2 gate auxiliar; build OK; N3 0 falhas/0 avisos; segurança sem achados; smoke 14/14 (27/11/2026 15:59 BRT; pontuação do júri não medida)
 PROXIMO_PASSO: Davi fornecer endpoint HTTPS, G2, conta Google fictícia e 20 falas humanas para medir voz, escritas e Undo ao vivo
+
+## Sessão 27/11/2026 15:59 BRT — revalidação completa
+
+- ALT_FEITO: D1–D5 permanecem concluídos; conferi `plano-forja_EvenRealities.md` e `PLANO.md`. O nome `plano-forja_DoraHacks_EvenRealities.md` não existe. Mantido congelamento de funcionalidades.
+- Evidência: `OMP_NUM_THREADS=4 TMPDIR="$PWD/.tmp" make test` — gate auxiliar 2/2, STT 8/8, Node 31/31, retry 3/3; `make lint` — build Vite/TypeScript OK; `timeout 150s env OMP_NUM_THREADS=4 TMPDIR="$PWD/.tmp" npm --prefix app run smoke` — SMOKE OK 14/14, Undo/late/reply/back/exit; `python3 scripts/gate_check.py --full` — N3, 0 falhas/0 avisos; `make security` — gitleaks sem vazamentos em 164 commits, npm audit 0 vulnerabilidades e Semgrep sem achados; `git diff --check` passou antes do registro.
+- O smoke alterou `sim_shots/REPORT.md`; restaurei o relatório ao conteúdo versionado. Removidos bytecodes temporários gerados por testes. QA é local/simulada; não mede voz humana, OAuth/escritas Google reais, Undo em G2 ou pontos do júri. Nenhum score externo foi inferido.
+- Nenhuma inscrição, conta, login, aceite, envio, publicação, submissão, commit ou push ocorreu. Os processos lançados pelo smoke encerraram.
+- Próximo passo concreto: Davi fornecer endpoint HTTPS, G2 e conta de teste fictícia e gravar 20 falas (10 late, 5 move, 5 reply); medir intenção/latência até CONFIRM e validar Undo ao vivo.
 
 ## Sessão 27/11/2026 14:21 BRT — revalidação local
 
