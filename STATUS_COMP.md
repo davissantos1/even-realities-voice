@@ -1,4 +1,4 @@
-MELHOR_SCORE: QA local 31/31 Node + 8/8 STT + 3/3 retry + 2/2 gate auxiliar; build OK; N3 0 falhas/0 avisos; segurança sem achados; smoke 14/14 (27/11/2026 12:40 BRT; pontuação do júri não medida)
+MELHOR_SCORE: QA local 31/31 Node + 8/8 STT + 3/3 retry + 2/2 gate auxiliar; build OK; N3 0 falhas/0 avisos; segurança sem achados; smoke 14/14 (27/11/2026 13:13 BRT; pontuação do júri não medida)
 PROXIMO_PASSO: Davi fornecer endpoint HTTPS, G2, conta Google fictícia e 20 falas humanas para medir voz, escritas e Undo ao vivo
 
 ## Sessão 27/11/2026 12:06 BRT — validação local e segurança
@@ -1189,3 +1189,11 @@ Após incluir bloqueio para frases corrigidas em português, repeti a suíte: 27
 - `NEXTUP_API_URL` não configurado. QA local/simulada não mede voz humana, OAuth/escritas Google reais, Undo no G2, UX em hardware ou pontuação do júri. Nenhum score externo foi inferido. Sem endpoint, G2, conta fictícia e falas humanas, não apareceu métrica nova válida da rubrica.
 - Nenhuma inscrição, login, aceite de termos, envio, publicação, submissão, commit ou push ocorreu. O smoke encerrou os processos que iniciou; a busca não encontrou Vite, simulador nem servidor da competição ativos.
 - Próximo passo concreto: Davi fornecer endpoint HTTPS, G2 e conta Google fictícia; medir 20 comandos humanos (10 late, 5 move, 5 reply) com idioma, intenção esperada/confirmada e latência até CONFIRM, e gravar Undo ao vivo.
+
+## Sessão 27/11/2026 13:13 BRT — smoke final
+
+- ALT_FEITO: D1–D5 permanecem concluídos; segui `plano-forja_EvenRealities.md` e `PLANO.md`, sem refazer implementação.
+- Evidência: `OMP_NUM_THREADS=4 TMPDIR="$PWD/.tmp" timeout 150s npm --prefix app run smoke` — `SMOKE OK`, 14 etapas incluindo Undo, late, reply, voltar e sair; `git diff --check` — limpo. O processo de busca pós-smoke listou apenas seus próprios shells, sem Vite, simulador ou servidor ativos.
+- Resultado é QA local com fixtures/demo; não mede fala humana, OAuth/escritas reais, Undo em hardware G2 ou score do júri. `NEXTUP_API_URL`, G2, conta de teste e falas humanas continuam ausentes. Nenhum score externo foi inferido.
+- Nenhuma inscrição, login, aceite, envio, publicação, submissão, commit ou push ocorreu.
+- Próximo passo concreto: Davi fornecer endpoint HTTPS, G2 e conta Google fictícia; avaliar 20 falas (10 late, 5 move, 5 reply), medir intenção e latência até CONFIRM, e gravar Undo ao vivo.
