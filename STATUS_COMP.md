@@ -1,5 +1,13 @@
-MELHOR_SCORE: QA local 31/31 Node + 8/8 STT + 3/3 retry + 2/2 auxiliares; build OK; N3 0 falhas/0 avisos; segurança sem achados; smoke 14/14 (27/11/2026 16:34 BRT; júri não medido)
+MELHOR_SCORE: QA local 31/31 Node + 8/8 STT + 3/3 retry + 2/2 auxiliares; build OK; N3 0 falhas/0 avisos; segurança sem achados; smoke 14/14 (27/11/2026 17:10 BRT; júri não medido)
 PROXIMO_PASSO: Davi fornecer endpoint HTTPS, G2, conta Google fictícia e 20 falas humanas para validar voz, escritas e Undo ao vivo
+
+## Sessão 27/11/2026 17:10 BRT — revalidação completa
+
+- ALT_FEITO: D1–D5 permanecem concluídos conforme `PLANO.md`; conferi `plano-forja_EvenRealities.md` e mantive o congelamento de funcionalidades. O arquivo prioritário `plano-forja_DoraHacks_EvenRealities.md` não existe.
+- Evidência: `OMP_NUM_THREADS=4 TMPDIR="$PWD/.tmp" make test` — auxiliares 2/2, STT 8/8, Node 31/31, retry 3/3; `make lint` — build Vite/TypeScript OK; `python3 scripts/gate_check.py --full` — N3, 0 falhas/0 avisos; `make security` — gitleaks sem vazamentos em 166 commits, npm audit 0 vulnerabilidades e Semgrep sem achados; `timeout 150s env OMP_NUM_THREADS=4 TMPDIR="$PWD/.tmp" npm --prefix app run smoke` — PASSOU 14/14; `git diff --check` passou após restaurar o relatório gerado pelo smoke e remover bytecodes.
+- `NEXTUP_API_URL`, `GOOGLE_CLIENT_ID` e `GOOGLE_CLIENT_SECRET` ausentes no ambiente. Esta QA local/simulada não mede voz humana, OAuth/escritas Google reais, Undo no G2 ou pontuação do júri; nenhum score externo foi inferido e nenhuma tentativa funcional piorou.
+- Nenhuma inscrição, conta, login, aceite, envio, publicação, submissão, commit ou push ocorreu. O smoke encerrou seus processos; nenhum serviço da competição ficou ativo.
+- Próximo passo concreto: Davi fornecer endpoint HTTPS, G2 e conta Google fictícia, gravar 20 comandos (10 late, 5 move, 5 reply) e registrar intenção e latência até CONFIRM; validar Undo no hardware.
 
 ## Sessão 27/11/2026 15:59 BRT — revalidação completa
 
