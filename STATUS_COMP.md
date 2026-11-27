@@ -1,4 +1,4 @@
-MELHOR_SCORE: QA local — Node 31/31 + STT 8/8 + retry 3/3 + gate auxiliar 2/2; build OK; gate N3 0 falhas/0 avisos; smoke 14/14 (27/11/2026 06:00 BRT; score do júri não medido)
+MELHOR_SCORE: QA local — Node 31/31 + STT 8/8 + retry 3/3 + gate auxiliar 2/2; build OK; N3 0 falhas/0 avisos; smoke 14/14 (27/11/2026 06:33 BRT; score do júri não medido)
 PROXIMO_PASSO: Davi fornecer endpoint HTTPS e G2 e 20 falas humanas para medir voz e registrar Undo ao vivo
 
 ## Sessão 27/11/2026 04:19 BRT — revalidação local
@@ -1095,3 +1095,10 @@ Após incluir bloqueio para frases corrigidas em português, repeti a suíte: 27
 - `NEXTUP_API_URL` ausente e nenhum WAV/MP3/FLAC no checkout. Resultado é QA local/simulado: não mede fala humana, OAuth/escrita Google real, Undo ao vivo em G2 ou pontuação do júri. Nenhum score externo foi inferido.
 - Nenhuma inscrição, login, aceite de termos, envio, publicação, submissão, commit ou push ocorreu; o smoke encerrou os processos iniciados.
 - Próximo passo concreto: Davi fornecer endpoint HTTPS e G2, registrar 20 falas (10 late, 5 move, 5 reply) com idioma, intenção esperada/confirmada e latência até CONFIRM, e gravar Undo ao vivo.
+
+## Sessão 27/11/2026 06:33 BRT — revalidação local
+
+- ALT_FEITO: D1–D5 seguem concluídos conforme `PLANO.md`; consultei `plano-forja_EvenRealities.md` e a ordem do plano, sem refazer itens. O arquivo `plano-forja_DoraHacks_EvenRealities.md` não existe.
+- Evidência: `OMP_NUM_THREADS=4 TMPDIR="$PWD/.tmp" make test` — gate auxiliar 2/2, STT 8/8, Node 31/31 e retry 3/3; build Vite/TypeScript OK; `.venv/bin/python scripts/gate_check.py --full` — N3, 0 falhas/0 avisos; smoke oficial — PASSOU 14/14, Undo confirmado no backend e zero erros de console (`app/sim_shots/REPORT.md`, atualizado nesta sessão).
+- Checagem de insumos: `NEXTUP_API_URL` ausente e nenhum WAV/MP3/FLAC no checkout. Smoke/testes/mock medem QA local, não fala humana, OAuth/escrita Google real, Undo ao vivo em G2 ou pontos do júri. Não inferi score externo. Nenhuma inscrição, login, aceite, envio, publicação, submissão, commit ou push ocorreu.
+- Próximo passo: Davi fornecer endpoint HTTPS e G2; medir 20 falas humanas (10 late, 5 move, 5 reply), anotando idioma, intenção esperada/confirmada e latência até CONFIRM; gravar Undo ao vivo.
