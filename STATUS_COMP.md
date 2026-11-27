@@ -1,4 +1,4 @@
-MELHOR_SCORE: QA local 31/31 Node + 8/8 STT + 3/3 retry + 2/2 auxiliares; build OK; N3 0 falhas/0 avisos; segurança sem achados; smoke 14/14 (27/11/2026 17:10 BRT; júri não medido)
+MELHOR_SCORE: QA local 31/31 Node + 8/8 STT + 3/3 retry + 2/2 auxiliares; build OK; N3 0 falhas/0 avisos; smoke 14/14 (27/11/2026 18:14 BRT; júri não medido)
 PROXIMO_PASSO: Davi fornecer endpoint HTTPS, G2, conta Google fictícia e 20 falas humanas para validar voz, escritas e Undo ao vivo
 
 ## Sessão 27/11/2026 17:10 BRT — revalidação completa
@@ -1264,3 +1264,11 @@ Após incluir bloqueio para frases corrigidas em português, repeti a suíte: 27
 - Nenhuma nova medição de comportamento foi feita: endpoint HTTPS/`NEXTUP_API_URL`, G2, conta Google fictícia e 20 falas humanas seguem como dependências registradas em `DAVI_ACAO.md`. O gate não mede voz humana, OAuth/escritas reais, Undo no hardware ou pontos do júri; score externo não medido. Nenhuma tentativa funcional piorou.
 - Nenhuma inscrição, conta, login, aceite, envio, publicação, submissão, commit ou push ocorreu; nenhum processo da aplicação foi iniciado.
 - Próximo passo concreto: Davi fornecer endpoint HTTPS e G2/conta de teste, gravar as 20 falas (10 late, 5 move, 5 reply) e medir intenção/latência até CONFIRM, além de validar Undo ao vivo.
+
+## Sessão 27/11/2026 18:14 BRT — smoke de encerramento
+
+- ALT_FEITO: D1–D5 seguem concluídos conforme `PLANO.md`; conferi `plano-forja_EvenRealities.md` e mantive o congelamento de funcionalidades.
+- Evidência nova: `timeout 150s env OMP_NUM_THREADS=4 TMPDIR="$PWD/.tmp" npm --prefix app run smoke` — `SMOKE OK`, 14/14 etapas, Undo confirmado, atraso e resposta demo concluídos, zero erros de console. O gate N3 anterior desta sessão passou com 0 falhas/0 avisos; `git diff --check` passou antes do registro.
+- O smoke atualizou `sim_shots/REPORT.md`; restaurei o relatório gerado ao conteúdo versionado. A verificação de processos só encontrou o próprio shell da consulta; nenhum serviço da competição ficou ativo.
+- Resultado local/simulado não mede voz humana, OAuth/escritas reais, Undo no G2 nem pontuação do júri. `NEXTUP_API_URL`, G2, conta Google fictícia e falas humanas continuam indisponíveis; score externo não medido. Nenhuma inscrição, login, aceite, envio, publicação, submissão, commit ou push ocorreu.
+- Próximo passo concreto: Davi fornecer endpoint HTTPS, G2 e conta Google fictícia; medir 20 falas (10 late, 5 move, 5 reply) com intenção esperada/confirmada e latência até CONFIRM, e gravar Undo ao vivo.
