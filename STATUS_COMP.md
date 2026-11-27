@@ -1,5 +1,12 @@
-MELHOR_SCORE: QA local — testes Node 31/31 + STT 8/8 + retry 3/3 + gate auxiliar 2/2; build OK; gate N3 0 falhas/0 avisos; smoke 14/14 (27/11 03:11 BRT; score do júri não medido)
+MELHOR_SCORE: QA local — testes Node 31/31 + STT 8/8 + retry 3/3 + gate auxiliar 2/2; build OK; gate N3 0 falhas/0 avisos; smoke 14/14 (27/11 03:45 BRT; score do júri não medido)
 PROXIMO_PASSO: Davi fornecer endpoint HTTPS e G2; medir 20 falas humanas até CONFIRM e gravar Undo ao vivo
+
+## Sessão 27/11/2026 03:45 BRT — revalidação do plano
+
+- ALT_FEITO: D1–D5 permanecem concluídos; conferi o plano Forja aplicável e `PLANO.md`, sem refazer tarefas.
+- Evidência: `OMP_NUM_THREADS=4 TMPDIR="$PWD/.tmp" make test` — gate auxiliar 2/2, STT 8/8, Node 31/31 e retry/concorrência 3/3; build Vite/TypeScript OK; `OMP_NUM_THREADS=4 TMPDIR="$PWD/.tmp" .venv/bin/python scripts/gate_check.py --full` — N3, 0 falhas/0 avisos; smoke oficial — PASSOU 14/14, Undo confirmado pelo backend e zero erros de console (`sim_shots/REPORT.md`, 2026-11-27T06:45Z); `git diff --check` limpo antes deste registro.
+- QA local/simulada não mede fala humana, OAuth/escritas Google reais, Undo ao vivo em G2, UX no hardware ou pontuação do júri. Não atribuí score externo. Não houve inscrição, login, aceite de termos, envio, publicação, submissão, commit ou push.
+- Próximo passo concreto: Davi fornecer endpoint HTTPS e G2, registrar 20 falas humanas (10 late, 5 move, 5 reply) com idioma, intenção esperada/confirmada e latência até CONFIRM, e gravar Undo ao vivo.
 
 ## Sessão 27/11/2026 03:11 BRT — revalidação local
 
