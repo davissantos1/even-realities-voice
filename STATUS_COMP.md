@@ -1255,3 +1255,12 @@ Após incluir bloqueio para frases corrigidas em português, repeti a suíte: 27
 - O smoke alterou `sim_shots/REPORT.md`; restaurei o conteúdo versionado, e removi bytecodes gerados pelos testes. Smoke e fixtures são QA local: não medem voz humana, OAuth/escritas reais, Undo em G2 ou pontuação do júri. `NEXTUP_API_URL`, G2, conta fictícia e falas humanas continuam indisponíveis; nenhum score externo foi inferido.
 - Não houve inscrição, criação de conta, login, aceite, envio, publicação, submissão, commit ou push.
 - Próximo passo concreto: Davi fornecer endpoint HTTPS, G2 e conta Google fictícia, gravar 20 falas (10 late, 5 move, 5 reply), medir intenção/latência até CONFIRM e validar Undo ao vivo.
+
+
+## Sessão 27/11/2026 17:41 BRT — gate e continuidade
+
+- ALT_FEITO: D1–D5 já concluídos; conferi `plano-forja_EvenRealities.md`, `DoraHacks_EvenRealities.md` e `PLANO.md`. O arquivo `plano-forja_DoraHacks_EvenRealities.md` não existe. Mantido o congelamento de funcionalidades.
+- `OMP_NUM_THREADS=4 TMPDIR="$PWD/.tmp" python3 scripts/gate_check.py --full` — N3, 0 falhas e 0 avisos (27/11/2026 17:41 BRT).
+- Nenhuma nova medição de comportamento foi feita: endpoint HTTPS/`NEXTUP_API_URL`, G2, conta Google fictícia e 20 falas humanas seguem como dependências registradas em `DAVI_ACAO.md`. O gate não mede voz humana, OAuth/escritas reais, Undo no hardware ou pontos do júri; score externo não medido. Nenhuma tentativa funcional piorou.
+- Nenhuma inscrição, conta, login, aceite, envio, publicação, submissão, commit ou push ocorreu; nenhum processo da aplicação foi iniciado.
+- Próximo passo concreto: Davi fornecer endpoint HTTPS e G2/conta de teste, gravar as 20 falas (10 late, 5 move, 5 reply) e medir intenção/latência até CONFIRM, além de validar Undo ao vivo.
