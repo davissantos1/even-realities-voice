@@ -1,5 +1,13 @@
-MELHOR_SCORE: QA local — Node 31/31 + STT 8/8 + retry 3/3 + gate auxiliar 2/2; build OK; N3 0 falhas/0 avisos; smoke 14/14 (27/11/2026 06:33 BRT; score do júri não medido)
-PROXIMO_PASSO: Davi fornecer endpoint HTTPS e G2 e 20 falas humanas para medir voz e registrar Undo ao vivo
+MELHOR_SCORE: QA local — Node 31/31 + STT 8/8 + retry 3/3 + gate auxiliar 2/2; build OK; N3 0 falhas/0 avisos; smoke 14/14 (27/11/2026 07:05 BRT; score do júri não medido)
+PROXIMO_PASSO: Davi fornecer endpoint HTTPS, G2/conta de teste e 20 falas humanas para medir voz e validar escritas e Undo ao vivo
+
+## Sessão 27/11/2026 07:05 BRT — revalidação QA
+
+- ALT_FEITO: D1–D5 seguem concluídos; plano `plano-forja_EvenRealities.md` e ordem de `PLANO.md` conferidos. O arquivo prioritário com nome `plano-forja_DoraHacks_EvenRealities.md` não existe no diretório de validação.
+- Evidência: `OMP_NUM_THREADS=4 TMPDIR="$PWD/.tmp" make test` — gate auxiliar 2/2, STT 8/8, Node 31/31 e regressões de retry 3/3; build Vite/TypeScript OK; `OMP_NUM_THREADS=4 TMPDIR="$PWD/.tmp" .venv/bin/python scripts/gate_check.py --full` — N3, 0 falhas/0 avisos; smoke oficial PASSOU 14/14, Undo confirmado no backend e console sem erros (`sim_shots/REPORT.md`, 2026-11-27T10:05:24Z); `git diff --check` limpo antes do registro.
+- Insumos conferidos: `NEXTUP_API_URL` e credenciais de Google não estão no ambiente; nenhum áudio WAV/MP3/FLAC consta no checkout; `DAVI_ACAO.md` lista endpoint HTTPS, G2, conta fictícia de teste e falas humanas como ações de Davi. `npm run pack` permanece bloqueado pela ausência do endpoint, requisito explícito do empacotador. Nenhuma métrica de voz humana, integração/escrita real, Undo no G2 ou pontuação do júri foi inferida.
+- Tentativas anteriores mantêm D1–D5 e smoke local verdes; esta rodada não alterou comportamento nem piorou tentativa funcional. Nenhuma inscrição, login, aceite, envio, publicação, submissão, commit ou push ocorreu. Processos lançados pelo smoke encerraram; nenhuma aplicação de competição ficou ativa.
+- Próximo passo concreto: fornecer endpoint HTTPS, G2 e conta Google fictícia; avaliar 20 comandos (10 late, 5 move, 5 reply) com idioma, intenção esperada/confirmada e latência até CONFIRM; gravar Undo ao vivo. Sem esses dados externos, novos testes locais repetiriam a mesma medição simulada.
 
 ## Sessão 27/11/2026 04:19 BRT — revalidação local
 
