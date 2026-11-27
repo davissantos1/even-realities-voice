@@ -1,5 +1,5 @@
-MELHOR_SCORE: QA local 31/31 Node + 8/8 STT + 3/3 retry + 2/2 gate auxiliar; build OK; N3 0 falhas/0 avisos; smoke 14/14 (27/11/2026 07:39 BRT; score do júri não medido)
-PROXIMO_PASSO: Davi fornecer endpoint HTTPS, G2, conta fictícia Google e 20 falas humanas para validar voz, escritas e Undo ao vivo
+MELHOR_SCORE: QA local 31/31 Node + 8/8 STT + 3/3 retry + 2/2 gate auxiliar; build OK; N3 0 falhas/0 avisos; smoke 14/14 (27/11/2026 08:11 BRT; pontuação do júri não medida)
+PROXIMO_PASSO: Davi fornecer endpoint HTTPS, G2, conta Google fictícia e 20 falas humanas para medir voz, escritas e Undo ao vivo
 
 ## Sessão 27/11/2026 07:05 BRT — revalidação QA
 
@@ -1118,3 +1118,11 @@ Após incluir bloqueio para frases corrigidas em português, repeti a suíte: 27
 - Não há endpoint `NEXTUP_API_URL`, G2, conta Google fictícia nem amostras de fala humana disponibilizados. QA local/simulada não mede voz humana, OAuth/escritas reais, Undo no G2 ou pontuação do júri; nenhum score externo foi inferido.
 - Nenhuma inscrição, conta, login, aceite de termos, envio, publicação, submissão, commit ou push ocorreu. O smoke encerrou os processos iniciados.
 - Próximo passo concreto: Davi fornecer endpoint HTTPS, G2 e conta de teste; medir 20 falas (10 late, 5 move, 5 reply) com intenção esperada/confirmada e latência até CONFIRM, e gravar Undo ao vivo.
+
+## Sessão 27/11/2026 08:11 BRT — smoke e verificação de dependências
+
+- ALT_FEITO: D1–D5 seguem concluídos; segui o plano Forja disponível `plano-forja_EvenRealities.md` e a ordem de `PLANO.md`, sem refazer implementação. O arquivo prioritário com nome `plano-forja_DoraHacks_EvenRealities.md` não existe.
+- Evidência nova: `timeout 150s env OMP_NUM_THREADS=4 TMPDIR="$PWD/.tmp" npm --prefix app run smoke` — `SMOKE OK`, 14/14 passos; incluiu Undo confirmado pelo backend, envio demo de atraso e resposta demo.
+- Verificação de dependências: `NEXTUP_API_URL` ausente do ambiente; nenhum WAV/MP3/FLAC encontrado em `app` ou `server`; sem endpoint não é possível empacotar para backend HTTPS. Nenhum G2 ou conta Google fictícia foi disponibilizado.
+- Smoke mede apenas fluxo local simulado; não mede fala humana, OAuth/escritas reais, Undo no G2 nem pontuação do júri. Nenhum score externo foi inferido. Não houve inscrição, login, aceite de termos, envio, publicação, submissão, commit ou push. O processo do smoke terminou com código 0.
+- Próximo passo concreto: Davi fornecer endpoint HTTPS, G2 e conta de teste; registrar 20 falas (10 late, 5 move, 5 reply) com idioma, intenção esperada/confirmada e latência até CONFIRM; gravar Undo ao vivo.
