@@ -1,5 +1,13 @@
-MELHOR_SCORE: QA local — testes Node 31/31 + STT 8/8 + retry 3/3 + gate auxiliar 2/2; build OK; gate N3 0 falhas/0 avisos; smoke 14/14 (27/11 03:45 BRT; score do júri não medido)
-PROXIMO_PASSO: Davi fornecer endpoint HTTPS e G2; medir 20 falas humanas até CONFIRM e gravar Undo ao vivo
+MELHOR_SCORE: QA local — Node 31/31 + STT 8/8 + retry 3/3 + gate auxiliar 2/2; build OK; gate N3 0 falhas/0 avisos; smoke 14/14 (27/11/2026 04:19 BRT; score do júri não medido)
+PROXIMO_PASSO: Davi fornecer endpoint HTTPS e G2 para medir 20 falas humanas e gravar Undo ao vivo
+
+## Sessão 27/11/2026 04:19 BRT — revalidação local
+
+- ALT_FEITO: D1–D5 continuam concluídos conforme `PLANO.md`; revalidei sem alterar comportamento.
+- Evidência: `OMP_NUM_THREADS=4 TMPDIR="$PWD/.tmp" make test` — gate auxiliar 2/2, STT 8/8, Node 31/31 e retry 3/3; `OMP_NUM_THREADS=4 TMPDIR="$PWD/.tmp" npm --prefix app run build` — OK; `OMP_NUM_THREADS=4 TMPDIR="$PWD/.tmp" .venv/bin/python scripts/gate_check.py --full` — N3, 0 falhas/0 avisos; `timeout 150s env OMP_NUM_THREADS=4 TMPDIR="$PWD/.tmp" npm --prefix app run smoke` — PASSOU 14/14, Undo confirmado pelo backend e sem erros de console (`sim_shots/REPORT.md`, 2026-11-27T07:19:47Z); `git diff --check` limpo antes deste registro.
+- Testes e simulador medem QA local, não fala humana, OAuth/escritas Google reais, Undo ao vivo em G2 ou pontuação do júri. `NEXTUP_API_URL` ausente no ambiente; nenhum score externo foi inferido. Nenhuma inscrição, login, aceite de termos, envio, publicação, submissão, commit ou push ocorreu; o smoke encerrou seus processos.
+- Próximo passo concreto: Davi fornecer endpoint HTTPS e G2, registrar 20 falas humanas (10 late, 5 move, 5 reply) com idioma, intenção esperada/confirmada e latência até CONFIRM, e gravar Undo ao vivo.
+
 
 ## Sessão 27/11/2026 03:45 BRT — revalidação do plano
 
