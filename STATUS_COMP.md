@@ -1,4 +1,4 @@
-MELHOR_SCORE: QA local — make test: Node 31/31 + STT 8/8 + regressão concorrência 3/3 + gate auxiliar 2/2; build OK; gate N3 0 falhas/0 avisos; smoke 14/14 (27/11 01:21 BRT; simulador; score do júri não medido)
+MELHOR_SCORE: QA local — make test: Node 31/31 + STT 8/8 + regressão concorrência 3/3 + gate auxiliar 2/2; build OK; gate N3 0 falhas/0 avisos; smoke 14/14 (27/11 02:00 BRT; simulador; score do júri não medido)
 PROXIMO_PASSO: Davi fornecer endpoint HTTPS e medir 20 falas humanas até CONFIRM; gravar Undo ao vivo
 
 ## Sessão 27/11/2026 01:21 BRT — revalidação local
@@ -1024,3 +1024,12 @@ Após incluir bloqueio para frases corrigidas em português, repeti a suíte: 27
 - Resultado é QA de mocks/simulador; não mede falas humanas, OAuth/escritas Google reais, Undo manual em G2, UX em hardware ou pontuação do júri. Nenhum score externo foi inferido. Não encontrei endpoint HTTPS, amostras humanas ou G2 nesta rodada. Smoke encerrou normalmente.
 - Nenhuma inscrição, aceite de termos, login, envio, publicação, submissão, commit ou push ocorreu.
 - Próximo passo concreto: Davi fornecer endpoint HTTPS e G2 para medir 20 falas humanas (10 late, 5 move, 5 reply), com idioma, intenção esperada/confirmada e latência até CONFIRM; gravar Undo ao vivo.
+
+## Sessão 27/11/2026 02:00 BRT — revalidação local
+
+- ALT_FEITO: D1–D5 — já concluídos; segui a ordem do `PLANO.md` e do plano Forja disponível (`plano-forja_EvenRealities.md`), sem refazer implementação. Revisão focal não encontrou defeito reproduzível com ganho local adicional na rubrica sem endpoint, falas humanas ou G2.
+- Evidência: `OMP_NUM_THREADS=4 TMPDIR="$PWD/.tmp" make test` — Node 31/31, STT 8/8, regressões de concorrência/retry 3/3 e gate auxiliar 2/2; `OMP_NUM_THREADS=4 TMPDIR="$PWD/.tmp" npm --prefix app run build` — OK; `timeout 150s env OMP_NUM_THREADS=4 TMPDIR="$PWD/.tmp" npm --prefix app run smoke` — PASSOU 14/14, Undo, late e reply concluídos, zero erros de console (`sim_shots/REPORT.md`, 2026-11-27T04:54:31Z); `OMP_NUM_THREADS=4 TMPDIR="$PWD/.tmp" python3 scripts/gate_check.py --full` — N3, 0 falhas/0 avisos; `git diff --check` — limpo.
+- O smoke confirmou apenas o fluxo de demonstração no simulador; estes resultados não medem fala humana, OAuth/escritas Google reais, Undo manual ao vivo, hardware G2 ou pontos do júri. Nenhum score externo foi inferido. A revisão de segurança focalizou os artefatos documentais/relatório alterados; nenhum achado aplicável.
+- O plano Forja e os dados de `DAVI_ACAO.md` ainda indicam como próximo passo a disponibilização pelo Davi de endpoint HTTPS, 20 comandos humanos (10 late, 5 move, 5 reply) com intenção/latência até CONFIRM e gravação do Undo ao vivo. Não encontrei esses insumos no checkout.
+- O smoke encerrou os processos que iniciou; não há simulador, Vite ou backend do projeto em execução. Nenhuma inscrição, aceite de termos, login, envio, publicação, submissão, commit ou push ocorreu.
+- Próximo passo concreto: Davi fornecer endpoint HTTPS e executar a medição das 20 falas humanas, anotando idioma, intenção esperada/confirmada e latência até CONFIRM; gravar o Undo ao vivo.
