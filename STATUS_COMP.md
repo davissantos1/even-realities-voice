@@ -995,3 +995,10 @@ Após incluir bloqueio para frases corrigidas em português, repeti a suíte: 27
 - D1–D5 não foram refeitos. Sem endpoint HTTPS, amostras de fala humana ou G2 físico disponíveis no checkout, não há medida nova válida de OAuth/escritas reais, intenção/latência de voz humana, Undo ao vivo, UX em hardware ou score do júri. Testes, mocks e simulador medem QA local; não inferi pontos externos.
 - O smoke terminou normalmente. Nenhuma conta, inscrição, aceite de termos, login, envio, publicação, submissão, commit ou push ocorreu.
 - Próximo passo concreto: Davi fornecer endpoint HTTPS e registrar 20 falas (10 late, 5 move, 5 reply), com idioma, intenção esperada/confirmada e latência até CONFIRM; gravar Undo ao vivo.
+
+## Sessão 26/11/2026 23:43 BRT — QA de retomada
+
+- ALT_FEITO: D1–D5 — confirmados concluídos; segui `plano-forja_EvenRealities.md` e a ordem de `PLANO.md`, sem refazer tarefas.
+- Evidência executada: `OMP_NUM_THREADS=4 TMPDIR="$PWD/.tmp" make test` — gate auxiliar 2/2, STT 8/8, Node 31/31 e retry 3/3; build Vite/TypeScript — OK; gate N3 — 0 falhas/0 avisos; smoke oficial — PASSOU 14/14 com Undo UI/backend; `git diff --check` — limpo. `sim_shots/REPORT.md` atualizado.
+- Resultado é QA local/simulada, sem medir voz humana, OAuth/escritas Google reais, Undo ao vivo em G2 ou pontuação do júri; nenhum score externo foi inferido. Smoke encerrou os processos iniciados. Não houve inscrição, login, aceite de termos, submissão, publicação, envio, commit ou push.
+- Próximo passo concreto: Davi fornecer endpoint HTTPS e dispositivo G2 para medir 20 falas humanas (10 late, 5 move, 5 reply), anotando idioma, intenção esperada/confirmada e latência até CONFIRM, e gravar Undo ao vivo.
