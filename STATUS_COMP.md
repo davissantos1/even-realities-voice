@@ -1,5 +1,13 @@
-MELHOR_SCORE: QA local 31/31 Node + 8/8 STT + 3/3 retry + 2/2 gate auxiliar; build OK; N3 0 falhas/0 avisos (27/11/2026 11:31 BRT); smoke 14/14 (27/11/2026 11:31 BRT; pontuação do júri não medida)
+MELHOR_SCORE: QA local 31/31 Node + 8/8 STT + 3/3 retry + 2/2 gate auxiliar; build OK; N3 0 falhas/0 avisos; segurança gitleaks 0, npm audit 0, semgrep exit 0; smoke 14/14 (27/11/2026 12:06 BRT; pontuação do júri não medida)
 PROXIMO_PASSO: Davi fornecer endpoint HTTPS, G2, conta Google fictícia e 20 falas humanas para medir voz, escritas e Undo ao vivo
+
+## Sessão 27/11/2026 12:06 BRT — validação local e segurança
+
+- ALT_FEITO: D1–D5 continuam concluídos conforme `PLANO.md`; segui o plano Forja disponível `plano-forja_EvenRealities.md`. O arquivo prioritário `plano-forja_DoraHacks_EvenRealities.md` não existe.
+- Evidência: `OMP_NUM_THREADS=4 TMPDIR="$PWD/.tmp" make test` — gate auxiliar 2/2, STT 8/8, Node 31/31 e retry/concorrência 3/3; `npm --prefix app run build` — OK; `python3 scripts/gate_check.py --full` — N3, 0 falhas/0 avisos; `make security` — gitleaks sem vazamentos em 157 commits, `npm audit` 0 vulnerabilidades e Semgrep exit 0; `timeout 150s env OMP_NUM_THREADS=4 TMPDIR="$PWD/.tmp" npm --prefix app run smoke` — PASSOU 14/14, Undo, late/reply e sem erros reportados (`app/sim_shots/REPORT.md`); `git diff --check` — limpo antes deste registro.
+- Sem `NEXTUP_API_URL`, G2, conta Google fictícia e amostras humanas disponíveis, estes resultados medem QA local/simulada; não medem voz humana, OAuth/escritas reais, Undo no hardware, nem pontuação do júri. Nenhum score externo foi inferido e nenhuma tentativa funcional piorou.
+- Nenhuma inscrição, login, aceite de termos, envio, publicação, submissão, commit ou push ocorreu. O smoke encerrou seus processos; a checagem de processos não encontrou serviço da aplicação ativo.
+- Próximo passo concreto: Davi fornecer endpoint HTTPS, G2 e conta de teste; medir 20 falas (10 late, 5 move, 5 reply), anotando intenção esperada/confirmada e latência até CONFIRM, e gravar Undo ao vivo.
 
 ## Sessão 27/11/2026 11:31 BRT — gate e smoke final
 
