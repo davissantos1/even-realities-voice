@@ -1,4 +1,4 @@
-MELHOR_SCORE: QA local — Node 31/31 (4 retries) + unittest 3/3 + STT 8/8 + build OK + gate N3 0 falhas/0 avisos + smoke 14/14 (26/11 23:02 BRT; simulador; score do júri não medido)
+MELHOR_SCORE: QA local — Node 31/31 + retry 3/3 + STT 8/8 + gate auxiliar 2/2 + build OK + gate N3 0 falhas/0 avisos + smoke 14/14 (27/11 23:08 BRT; simulador; score do júri não medido)
 PROXIMO_PASSO: Davi fornecer endpoint HTTPS e medir 20 falas humanas até CONFIRM; gravar Undo ao vivo
 
 ## Sessão 26/11/2026 23:02 BRT — retry de conexão e concorrência
@@ -987,3 +987,11 @@ Após incluir bloqueio para frases corrigidas em português, repeti a suíte: 27
 - Limite: evidência de testes e simulador; não mede fala humana, OAuth/escritas Google reais, Undo manual ao vivo, hardware G2 ou pontuação do júri. Nenhum score externo foi inferido.
 - Não há endpoint HTTPS implantado, amostras humanas nem G2 físico disponíveis nesta rodada. Próximo passo: Davi fornecer endpoint HTTPS, medir 20 falas humanas (10 late, 5 move, 5 reply) com idioma, intenção esperada/confirmada e latência até CONFIRM, e gravar Undo ao vivo.
 - Nenhuma inscrição, login, envio, publicação, submissão, commit ou push ocorreu.
+
+## Sessão 26/11/2026 23:08 BRT — revalidação QA local
+
+- ALT_FEITO: D1–D5 — seguem concluídos; conferi a ordem do `PLANO.md` e segui o plano Forja disponível (`plano-forja_EvenRealities.md`).
+- Evidência: `OMP_NUM_THREADS=4 TMPDIR="$PWD/.tmp" make test` — gate auxiliar 2/2, STT 8/8, Node 31/31 e revisão de retry 3/3; `OMP_NUM_THREADS=4 TMPDIR="$PWD/.tmp" npm --prefix app run build` — OK; `OMP_NUM_THREADS=4 TMPDIR="$PWD/.tmp" .venv/bin/python scripts/gate_check.py --full` — N3, 0 falhas/0 avisos; `timeout 150s env OMP_NUM_THREADS=4 TMPDIR="$PWD/.tmp" npm --prefix app run smoke` — PASSOU 14/14, incluindo Undo UI/backend (`sim_shots/REPORT.md`). Resultado em 26/11/2026 23:08 BRT.
+- D1–D5 não foram refeitos. Sem endpoint HTTPS, amostras de fala humana ou G2 físico disponíveis no checkout, não há medida nova válida de OAuth/escritas reais, intenção/latência de voz humana, Undo ao vivo, UX em hardware ou score do júri. Testes, mocks e simulador medem QA local; não inferi pontos externos.
+- O smoke terminou normalmente. Nenhuma conta, inscrição, aceite de termos, login, envio, publicação, submissão, commit ou push ocorreu.
+- Próximo passo concreto: Davi fornecer endpoint HTTPS e registrar 20 falas (10 late, 5 move, 5 reply), com idioma, intenção esperada/confirmada e latência até CONFIRM; gravar Undo ao vivo.
