@@ -1,4 +1,4 @@
-MELHOR_SCORE: QA local 31/31 Node + 8/8 STT + 3/3 retry + 2/2 gate auxiliar; build OK; N3 0 falhas/0 avisos; segurança sem achados; smoke 14/14 (27/11/2026 14:21 BRT; pontuação do júri não medida)
+MELHOR_SCORE: QA local 31/31 Node + 8/8 STT + 3/3 retry + 2/2 gate auxiliar; build OK; N3 0 falhas/0 avisos (27/11/2026 14:54 BRT); smoke 14/14 (27/11/2026 14:21 BRT; pontuação do júri não medida)
 PROXIMO_PASSO: Davi fornecer endpoint HTTPS, G2, conta Google fictícia e 20 falas humanas para medir voz, escritas e Undo ao vivo
 
 ## Sessão 27/11/2026 14:21 BRT — revalidação local
@@ -1214,3 +1214,11 @@ Após incluir bloqueio para frases corrigidas em português, repeti a suíte: 27
 - Resultado é QA local com fixtures/demo; não mede fala humana, OAuth/escritas reais, Undo em hardware G2 ou score do júri. `NEXTUP_API_URL`, G2, conta de teste e falas humanas continuam ausentes. Nenhum score externo foi inferido.
 - Nenhuma inscrição, login, aceite, envio, publicação, submissão, commit ou push ocorreu.
 - Próximo passo concreto: Davi fornecer endpoint HTTPS, G2 e conta Google fictícia; avaliar 20 falas (10 late, 5 move, 5 reply), medir intenção e latência até CONFIRM, e gravar Undo ao vivo.
+
+## Sessão 27/11/2026 14:54 BRT — rechecagem de plano e dependências
+
+- ALT_FEITO: D1–D5 permanecem concluídos; segui a ordem de `PLANO.md` e `plano-forja_EvenRealities.md`. O arquivo prioritário `plano-forja_DoraHacks_EvenRealities.md` não existe. Mantive o congelamento de features pós-27/11.
+- Evidência desta rodada: `python3 scripts/gate_check.py --full` — N3, 0 falhas e 0 avisos (27/11/2026 14:54 BRT). Presença das variáveis `NEXTUP_API_URL`, `GOOGLE_CLIENT_ID` e `GOOGLE_CLIENT_SECRET` verificada sem exibir valores: todas ausentes. Não há WAV/MP3/FLAC em `app` ou `server`; nenhum processo Vite, simulador ou backend da competição está ativo.
+- QA de comportamento mais recente permanece o registrado às 14:21 BRT: Node 31/31, STT 8/8, retry 3/3, gate auxiliar 2/2, build OK, segurança sem achados e smoke 14/14. Não repeti a suíte nesta rodada. Sem endpoint, conta fictícia, G2 e falas humanas, nenhuma nova métrica válida de OAuth/escritas reais, reconhecimento de fala, Undo em hardware ou rubrica do júri pode ser medida. Nenhum score externo foi inferido nem tentativa funcional piorou.
+- Não houve inscrição, criação de conta, login, aceite de termos, envio, publicação, submissão, commit ou push.
+- Próximo passo concreto: Davi fornecer endpoint HTTPS, G2 e conta Google fictícia e gravar 20 comandos humanos (10 late, 5 move, 5 reply); medir intenção confirmada e latência até CONFIRM e registrar Undo ao vivo.
