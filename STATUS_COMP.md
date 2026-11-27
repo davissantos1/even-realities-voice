@@ -1,5 +1,14 @@
-MELHOR_SCORE: QA local 31/31 Node + 8/8 STT + 3/3 retry + 2/2 gate auxiliar; build OK; N3 0 falhas/0 avisos; segurança sem achados; smoke 14/14 (27/11/2026 13:13 BRT; pontuação do júri não medida)
+MELHOR_SCORE: QA local 31/31 Node + 8/8 STT + 3/3 retry + 2/2 gate auxiliar; build OK; N3 0 falhas/0 avisos; segurança sem achados; smoke 14/14 (27/11/2026 13:47 BRT; pontuação do júri não medida)
 PROXIMO_PASSO: Davi fornecer endpoint HTTPS, G2, conta Google fictícia e 20 falas humanas para medir voz, escritas e Undo ao vivo
+
+## Sessão 27/11/2026 13:47 BRT — validação final sem mudança de feature
+
+- ALT_FEITO: D1–D5 seguem concluídos conforme `PLANO.md`; segui `plano-forja_EvenRealities.md` (o arquivo de nome `plano-forja_DoraHacks_EvenRealities.md` não existe). Não alterei implementação, respeitando o congelamento pós-27/11.
+- Evidência: `OMP_NUM_THREADS=4 TMPDIR="$PWD/.tmp" make test` — gate auxiliar 2/2, STT 8/8, Node 31/31 e retry 3/3; `npm --prefix app run build` — OK; `python3 scripts/gate_check.py --full` — N3, 0 falhas/0 avisos; `make security` — gitleaks sem vazamentos em 160 commits, npm audit 0 vulnerabilidades, Semgrep sem erro; `timeout 150s env OMP_NUM_THREADS=4 TMPDIR="$PWD/.tmp" npm --prefix app run smoke` — PASSOU 14/14, Undo/late/reply/back/exit e 0 erros de console (`sim_shots/REPORT.md`, 2026-11-27T16:47Z); `git diff --check` limpo antes dos registros.
+- Revisão visual de `sim_shots/01_home.png`: tela legível no framebuffer 576×288; resumo termina truncado dentro do limite do cartão. Não encontrei defeito reproduzível novo para correção local dentro do congelamento. QA local/simulada não mede voz humana, OAuth/escritas Google reais, Undo no G2 ou pontos do júri. `NEXTUP_API_URL`, G2, conta de teste e falas humanas ausentes; nenhum score externo inferido nem ganho novo de rubrica medido.
+- Nenhuma inscrição, conta, login, aceite, envio, publicação, submissão, commit ou push ocorreu. Smoke encerrou seus processos; `git diff --check` passou.
+- Próximo passo concreto: Davi fornecer endpoint HTTPS, G2 e conta Google fictícia; medir 20 comandos humanos (10 late, 5 move, 5 reply) com idioma, intenção esperada/confirmada e latência até CONFIRM; gravar Undo ao vivo.
+
 
 ## Sessão 27/11/2026 12:06 BRT — validação local e segurança
 
