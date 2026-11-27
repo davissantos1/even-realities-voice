@@ -1,5 +1,5 @@
-MELHOR_SCORE: QA local — Node 31/31 + STT 8/8 + retry 3/3 + gate auxiliar 2/2; build OK; gate N3 0 falhas/0 avisos; smoke 14/14 (27/11/2026 04:54 BRT; score do júri não medido)
-PROXIMO_PASSO: Davi fornecer endpoint HTTPS e G2 para medir 20 falas humanas e gravar Undo ao vivo
+MELHOR_SCORE: QA local — Node 31/31 + STT 8/8 + retry 3/3 + gate auxiliar 2/2; build OK; gate N3 0 falhas/0 avisos; smoke 14/14 (última medição 27/11/2026 04:54 BRT; score do júri não medido)
+PROXIMO_PASSO: Davi fornecer endpoint HTTPS e G2 e as 20 falas humanas para medir voz e gravar Undo ao vivo
 
 ## Sessão 27/11/2026 04:19 BRT — revalidação local
 
@@ -1078,3 +1078,12 @@ Após incluir bloqueio para frases corrigidas em português, repeti a suíte: 27
 - Esta rodada mede QA local/simulado, não acurácia/latência de fala humana, OAuth/escritas Google reais, Undo ao vivo em G2 ou score do júri. Não surgiu ajuste local com evidência de ganho real na rubrica sem endpoint HTTPS, G2 e amostras humanas.
 - Não houve inscrição, login, aceite de termos, envio, publicação, submissão, commit ou push. Smoke encerrou os processos iniciados.
 - Próximo passo concreto: Davi fornecer endpoint HTTPS e G2; medir 20 falas humanas (10 late, 5 move, 5 reply), registrando idioma, intenção esperada/confirmada e latência até CONFIRM; gravar Undo ao vivo.
+
+
+## Sessão 27/11/2026 05:27 BRT — checagem de dependências
+
+- ALT_FEITO: D1–D5 permanecem concluídos segundo `PLANO.md`; segui `plano-forja_EvenRealities.md` e o registro de validação, sem reabrir itens concluídos.
+- Checagem somente leitura: `NEXTUP_API_URL` ausente; nenhum arquivo WAV/MP3/FLAC no checkout; `DAVI_ACAO.md` continua listando endpoint HTTPS, G2 e 20 falas humanas como ações pendentes de Davi.
+- Não executei a suíte nesta sessão; a última evidência preservada é a de 27/11/2026 04:54 BRT descrita acima. Nenhuma métrica nova foi medida: sem esses insumos não se pode avaliar voz humana, integração HTTPS/Google real, Undo no G2 ou score do júri.
+- Não alterei código, não repeti QA ou smoke, nem iniciei processos. Não houve inscrição, login, aceite de termos, envio, publicação, submissão, commit ou push.
+- Próximo passo concreto: Davi fornecer endpoint HTTPS e G2 e gravar 20 comandos humanos (10 late, 5 move, 5 reply), anotando intenção esperada/confirmada e latência até CONFIRM; gravar Undo ao vivo.
