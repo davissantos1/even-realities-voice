@@ -1,6 +1,14 @@
 MELHOR_SCORE: QA local 31/31 Node + 8/8 STT + 3/3 retry + 2/2 gate auxiliar; build OK; N3 0 falhas/0 avisos; smoke 14/14 (27/11/2026 09:18 BRT; pontuação do júri não medida)
 PROXIMO_PASSO: Davi fornecer endpoint HTTPS, G2, conta Google fictícia e 20 falas humanas para medir voz, escritas e Undo ao vivo
 
+## Sessão 27/11/2026 09:52 BRT — gate e dependências
+
+- ALT_FEITO: D1–D5 seguem concluídos; segui o plano Forja disponível `plano-forja_EvenRealities.md` e a ordem de `PLANO.md`. O arquivo `plano-forja_DoraHacks_EvenRealities.md` não existe; resultado registrado também no fim de `validacao/DoraHacks_EvenRealities.md`.
+- Evidência: `OMP_NUM_THREADS=4 TMPDIR="$PWD/.tmp" python3 scripts/gate_check.py --full` — N3, 0 falhas/0 avisos, em 27/11/2026 09:52 BRT. `NEXTUP_API_URL` ausente; nenhum áudio WAV/MP3/FLAC encontrado em `app`/`server`. Não rodei novamente a suíte; o QA mais recente registrado acima permanece: Node 31/31, STT 8/8, retry 3/3, gate auxiliar 2/2, build OK e smoke 14/14.
+- Sem endpoint, G2, conta de teste Google ou amostras humanas, não há medição nova válida de voz, integração/escritas reais, Undo no hardware ou rubrica do júri. Nenhum score externo foi inferido; nenhuma tentativa funcional piorou.
+- Nenhuma inscrição, login, aceite de termos, envio, publicação, submissão, commit ou push ocorreu. Nenhum processo do app/simulador ficou ativo (a consulta só encontrou seu próprio shell).
+- Próximo passo concreto: Davi fornecer endpoint HTTPS e G2/conta Google fictícia e gravar 20 comandos humanos (10 late, 5 move, 5 reply), com intenção esperada/confirmada e latência até CONFIRM; registrar Undo ao vivo.
+
 ## Sessão 27/11/2026 07:05 BRT — revalidação QA
 
 - ALT_FEITO: D1–D5 seguem concluídos; plano `plano-forja_EvenRealities.md` e ordem de `PLANO.md` conferidos. O arquivo prioritário com nome `plano-forja_DoraHacks_EvenRealities.md` não existe no diretório de validação.
