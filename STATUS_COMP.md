@@ -1,5 +1,13 @@
-MELHOR_SCORE: QA local 31/31 Node + 8/8 STT + 3/3 retry + 2/2 auxiliares; build OK; N3 0 falhas/0 avisos; smoke 14/14 (27/11/2026 18:14 BRT; júri não medido)
+MELHOR_SCORE: QA local 31/31 Node + 8/8 STT + 3/3 retry + 2/2 auxiliares; build OK; N3 0 falhas/0 avisos; segurança automatizada sem achados; smoke 14/14 (27/11/2026 18:47 BRT; júri não medido)
 PROXIMO_PASSO: Davi fornecer endpoint HTTPS, G2, conta Google fictícia e 20 falas humanas para validar voz, escritas e Undo ao vivo
+
+## Sessão 27/11/2026 18:47 BRT — revalidação completa
+
+- ALT_FEITO: D1–D5 permanecem concluídos conforme `PLANO.md`; conferi `plano-forja_EvenRealities.md` e mantive o congelamento de funcionalidades.
+- Evidência: `OMP_NUM_THREADS=4 TMPDIR="$PWD/.tmp" make test` — auxiliares 2/2, STT 8/8, Node 31/31 e retry 3/3; `make lint` — build Vite/TypeScript OK; `make security` — gitleaks sem vazamentos em 169 commits, `npm audit` 0 vulnerabilidades e Semgrep sem achados; `python3 scripts/gate_check.py --full` — N3, 0 falhas/0 avisos; `timeout 150s env OMP_NUM_THREADS=4 TMPDIR="$PWD/.tmp" npm --prefix app run smoke` — PASSOU 14/14.
+- O smoke atualizou `sim_shots/REPORT.md`; restaurei o arquivo ao conteúdo versionado e removi bytecodes gerados. `git diff --check` passou; nenhuma feature mudou.
+- `NEXTUP_API_URL`, `GOOGLE_CLIENT_ID` e `GOOGLE_CLIENT_SECRET` ausentes. Esta QA local/simulada não mede voz humana, OAuth/escritas Google reais, Undo no G2 ou pontuação do júri; nenhum score externo foi inferido.
+- Nenhuma inscrição, conta, login, aceite, envio, publicação, submissão, commit ou push ocorreu. Próximo passo concreto: Davi fornecer endpoint HTTPS, G2, conta Google fictícia e 20 falas humanas para medir intenção/latência até CONFIRM e validar Undo ao vivo.
 
 ## Sessão 27/11/2026 17:10 BRT — revalidação completa
 
