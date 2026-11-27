@@ -1,5 +1,12 @@
-MELHOR_SCORE: QA local — Node 27/27 + STT 8/8 + build OK + gate N3 0 falhas/0 avisos + smoke 14/14 (26/11 22:18 BRT; simulador; score do júri não medido)
+MELHOR_SCORE: QA local — Node 31/31 (4 retries) + unittest 3/3 + STT 8/8 + build OK + gate N3 0 falhas/0 avisos + smoke 14/14 (26/11 23:02 BRT; simulador; score do júri não medido)
 PROXIMO_PASSO: Davi fornecer endpoint HTTPS e medir 20 falas humanas até CONFIRM; gravar Undo ao vivo
+
+## Sessão 26/11/2026 23:02 BRT — retry de conexão e concorrência
+
+- D1–D5 seguem concluídos; corrigi o estado de erro que instruía “Tap Refresh” sem disponibilizar essa ação. Uma revisão focal encontrou mais dois casos de corrida: resposta lenta substituindo a Inbox e resultados concorrentes sendo aplicados fora de ordem. `refresh()` agora descarta respostas obsoletas e os callbacks só redesenham se o resultado vigente chegar enquanto a tela de origem continua aberta.
+- Evidência: `make test` — gate auxiliar 2/2, STT 8/8, Node 31/31 e testes de retry 3/3; `OMP_NUM_THREADS=4 TMPDIR="$PWD/.tmp" npm --prefix app run build` — OK; `OMP_NUM_THREADS=4 TMPDIR="$PWD/.tmp" .venv/bin/python scripts/gate_check.py --full` — N3, 0 falhas/0 avisos; `timeout 150s env OMP_NUM_THREADS=4 TMPDIR="$PWD/.tmp" npm --prefix app run smoke` — PASSOU 14/14; `git diff --check` — limpo. Resultados em 26/11/2026 23:02 BRT.
+- Rodada focal da skill `seguranca`, Bloco D: a corrida de estado foi reproduzida em bridge/rede simulados e corrigida; nenhum achado aberto no diff. Isso não é auditoria completa e não mede hardware G2, OAuth/escrita Google real, fala humana ou pontuação do júri. Revisão cruzada por IA de outra família ainda pendente para o gate formal N3.
+- Próximo passo concreto: Davi fornecer endpoint HTTPS e executar 20 falas humanas (10 late, 5 move, 5 reply), anotando idioma, intenção esperada/confirmada e latência até CONFIRM; gravar Undo ao vivo.
 
 ## Sessão 26/11/2026 20:05 BRT — revalidação local
 

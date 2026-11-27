@@ -10,9 +10,10 @@ setup: ## Install dependencies / tooling
 	@echo "TODO: install deps"
 
 test: ## Run the test suite
-	python3 scripts/test_gate_check.py
-	python3 scripts/test_stt_worker.py
+	.venv/bin/python scripts/test_gate_check.py
+	.venv/bin/python scripts/test_stt_worker.py
 	OMP_NUM_THREADS=4 TMPDIR="$$PWD/.tmp" node --test app/test/*.test.mjs server/test/*.test.mjs
+	RAYON_NUM_THREADS=2 UV_THREADPOOL_SIZE=2 OMP_NUM_THREADS=2 TMPDIR="$$PWD/.tmp" .venv/bin/python -m unittest discover -s tests/review_refresh -v
 
 lint: ## Run linters / type checks
 	cd app && npm run build

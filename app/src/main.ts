@@ -38,6 +38,7 @@ let voiceBytes = 0
 let recordingMailId: string | undefined
 const voiceAttempts = new AttemptGate()
 let stateError = ''
+let stateRequestId = 0
 
 async function api<T>(path: string, body?: unknown): Promise<T> {
   const r = await fetch(`${API}${path}`, body === undefined ? {} : {
@@ -100,6 +101,11 @@ function homeScreen(): Screen {
       ? `${n.allDay ? 'ALL DAY' : n.inMin <= 0 ? 'MEETING STARTED' : `NEXT in ${n.inMin} min`}  ${n.time}  HOLD: VOICE\n${clip(n.title, 34)}\n${clip(n.people.join(', '), 24)} / ${clip(place || '', 12)}\n${n.joinUrl ? `Join: ${clip(n.joinUrl, 38)}\n` : ''}> ${clip(n.brief, 54)}`
       : 'No upcoming meetings.\nInbox is ready below.'
   const items: Item[] = []
+  if (stateError) items.push({ label: 'Refresh', run: async () => {
+    const sourceScreen = screen
+    const applied = await refresh()
+    if (applied && screen === sourceScreen) await show(homeScreen())
+  } })
   if (n && !stateError && !n.allDay) {
     items.push({ label: "I'm 5 min late", run: () => confirm(`Tell ${n.people.length} people:\n"Running 5 min late -\nstart without me."`, { type: 'late', eventId: n.id, minutes: 5 }) })
     if (!n.allDay && n.time) items.push({ label: 'Move +15 min', run: () => confirm(`Move "${clip(n.title, 24)}"\nto ${shift(n.time, 15)} and update invites?`, { type: 'move', eventId: n.id, deltaMin: 15 }) })
@@ -282,9 +288,20 @@ async function endVoice() {
   }
 }
 
-async function refresh() {
-  try { st = await api<State>('/api/state'); stateError = '' }
-  catch (e) { stateError = 'Backend unavailable. Check connection.'; console.error('[nextup] state failed', e) }
+async function refresh(): Promise<boolean> {
+  const requestId = ++stateRequestId
+  try {
+    const next = await api<State>('/api/state')
+    if (requestId !== stateRequestId) return false
+    st = next
+    stateError = ''
+    return true
+  } catch (e) {
+    if (requestId !== stateRequestId) return false
+    stateError = 'Backend unavailable. Check connection.'
+    console.error('[nextup] state failed', e)
+    return true
+  }
 }
 
 function typeOf(env?: { eventType?: OsEventTypeList }): OsEventTypeList | null {
@@ -296,7 +313,10 @@ bridge.onEvenHubEvent(event => {
   const menuItem = event.menuItemClickEvent?.itemID
   if (menuItem === 1) {
     const previous = screen
-    void refresh().then(() => show(previous?.card.startsWith('MAIL') && !stateError ? mailScreen() : homeScreen()))
+    void refresh().then(applied => {
+      if (!applied || screen !== previous) return
+      return show(previous?.card.startsWith('MAIL') && !stateError ? mailScreen() : homeScreen())
+    })
     return
   }
   if (menuItem === 2) {
@@ -334,8 +354,8 @@ bridge.onEvenHubEvent(event => {
 await refresh()
 await show(homeScreen())
 setInterval(() => {
-  void refresh().then(() => {
-    if (screen?.root || screen?.card.startsWith('NEXT') || screen?.card.startsWith('MEETING') || screen?.card.startsWith('CONNECTION')) void show(homeScreen())
+  void refresh().then(applied => {
+    if (applied && (screen?.root || screen?.card.startsWith('NEXT') || screen?.card.startsWith('MEETING') || screen?.card.startsWith('CONNECTION'))) void show(homeScreen())
   })
 }, 60000)
 console.log('[nextup] ready')
