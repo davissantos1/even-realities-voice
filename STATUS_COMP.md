@@ -1,4 +1,4 @@
-MELHOR_SCORE: QA local 31/31 Node + 8/8 STT + 3/3 retry + 2/2 gate auxiliar; build OK; N3 0 falhas/0 avisos; smoke 14/14 (27/11/2026 09:18 BRT; pontuação do júri não medida)
+MELHOR_SCORE: QA local 31/31 Node + 8/8 STT + 3/3 retry + 2/2 gate auxiliar; build OK; N3 0 falhas/0 avisos; smoke 14/14 (27/11/2026 10:25 BRT; pontuação do júri não medida)
 PROXIMO_PASSO: Davi fornecer endpoint HTTPS, G2, conta Google fictícia e 20 falas humanas para medir voz, escritas e Undo ao vivo
 
 ## Sessão 27/11/2026 09:52 BRT — gate e dependências
@@ -1149,3 +1149,11 @@ Após incluir bloqueio para frases corrigidas em português, repeti a suíte: 27
 - Evidência: `OMP_NUM_THREADS=4 TMPDIR="$PWD/.tmp" make test` — gate auxiliar 2/2, STT 8/8, Node 31/31 e retry 3/3; `OMP_NUM_THREADS=4 TMPDIR="$PWD/.tmp" npm --prefix app run build` — OK; `OMP_NUM_THREADS=4 TMPDIR="$PWD/.tmp" .venv/bin/python scripts/gate_check.py --full` — N3, 0 falhas/0 avisos; `timeout 150s env OMP_NUM_THREADS=4 TMPDIR="$PWD/.tmp" npm --prefix app run smoke` — PASSOU 14/14, Undo confirmado no backend, late/reply concluídos e zero erros de console (`sim_shots/REPORT.md`, 2026-11-27T12:18:39Z); `git diff --check` — limpo.
 - Isso é QA local/simulado; não mede fala humana, OAuth/escritas Google reais, Undo ao vivo em G2, UX no hardware nem pontuação do júri. Não atribuí score externo. Nenhuma inscrição, conta, login, aceite, envio, publicação, submissão, commit ou push ocorreu. O smoke encerrou; a busca de processos não encontrou app de competição ativo.
 - Próximo passo concreto: Davi fornecer endpoint HTTPS, G2 e conta Google fictícia; medir 20 comandos humanos (10 late, 5 move, 5 reply) com idioma, intenção esperada/confirmada e latência até CONFIRM, e gravar Undo ao vivo.
+
+## Sessão 27/11/2026 10:25 BRT — validação local
+
+- ALT_FEITO: D1–D5 seguem concluídos conforme `PLANO.md`; segui `plano-forja_EvenRealities.md`. O caminho prioritário `plano-forja_DoraHacks_EvenRealities.md` não existe.
+- Evidência: `OMP_NUM_THREADS=4 TMPDIR="$PWD/.tmp" make test` — Node 31/31, STT 8/8, retry 3/3 e gate auxiliar 2/2; `npm --prefix app run build` — OK; `.venv/bin/python scripts/gate_check.py --full` — N3, 0 falhas/0 avisos; smoke — PASSOU 14/14, Undo confirmado pelo backend, late/reply demo e zero erros de console (`sim_shots/REPORT.md`, 2026-11-27T13:25:10Z); `git diff --check` — limpo antes dos registros.
+- `NEXTUP_API_URL`, G2, conta Google fictícia e falas humanas não foram disponibilizados. QA local/simulado não mede voz humana, OAuth/escritas Google reais, Undo em hardware ou pontuação do júri; nenhum score externo foi inferido. Nenhuma funcionalidade mudou nem tentativa piorou.
+- Não houve inscrição, login, aceite de termos, envio, publicação, submissão, commit ou push. Smoke encerrou os processos que iniciou.
+- Próximo passo concreto: Davi fornecer endpoint HTTPS e G2/conta de teste, registrar 20 comandos humanos (10 late, 5 move, 5 reply) com intenção esperada/confirmada e latência até CONFIRM, e gravar Undo ao vivo.
