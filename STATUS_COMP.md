@@ -1222,3 +1222,12 @@ Após incluir bloqueio para frases corrigidas em português, repeti a suíte: 27
 - QA de comportamento mais recente permanece o registrado às 14:21 BRT: Node 31/31, STT 8/8, retry 3/3, gate auxiliar 2/2, build OK, segurança sem achados e smoke 14/14. Não repeti a suíte nesta rodada. Sem endpoint, conta fictícia, G2 e falas humanas, nenhuma nova métrica válida de OAuth/escritas reais, reconhecimento de fala, Undo em hardware ou rubrica do júri pode ser medida. Nenhum score externo foi inferido nem tentativa funcional piorou.
 - Não houve inscrição, criação de conta, login, aceite de termos, envio, publicação, submissão, commit ou push.
 - Próximo passo concreto: Davi fornecer endpoint HTTPS, G2 e conta Google fictícia e gravar 20 comandos humanos (10 late, 5 move, 5 reply); medir intenção confirmada e latência até CONFIRM e registrar Undo ao vivo.
+
+## Sessão 27/11/2026 15:27 BRT — QA local final
+
+- ALT_FEITO: D1–D5 seguem concluídos; consultei `plano-forja_EvenRealities.md` e a ordem de `PLANO.md`. O nome pedido `plano-forja_DoraHacks_EvenRealities.md` não existe. Mantido o congelamento de features pós-27/11.
+- Evidência: `OMP_NUM_THREADS=4 TMPDIR="$PWD/.tmp" make test` — gates 2/2, STT 8/8, Node 31/31 e regressões 3/3; `OMP_NUM_THREADS=4 TMPDIR="$PWD/.tmp" npm --prefix app run build` — OK; `OMP_NUM_THREADS=4 TMPDIR="$PWD/.tmp" timeout 150s npm --prefix app run smoke` — PASSOU 14/14, com Undo, late/reply, voltar/sair e sem erro reportado. Gate completo anterior nesta sessão: N3, 0 falhas/0 avisos. `git diff --check` conferido após limpar saídas geradas.
+- O smoke atualizou `sim_shots/REPORT.md`; restaurei o arquivo ao conteúdo versionado e removi bytecodes de teste. Nenhum processo do app/simulador/backend ficou ativo. A árvore de trabalho contém apenas este registro após a limpeza.
+- Esta evidência é QA local/simulada; não mede pontos do júri, voz humana, OAuth/escritas Google reais nem Undo em G2. Endpoint, G2, conta fictícia e falas humanas seguem indisponíveis; nenhum score externo foi inferido, nem tentativa funcional piorou.
+- Nenhuma inscrição, criação de conta, login, aceite de termos, envio, publicação, submissão, commit ou push ocorreu.
+- Próximo passo concreto: Davi fornecer endpoint HTTPS, G2 e conta de teste fictícia, além de gravar 20 comandos humanos para medir intenção/latência até CONFIRM e validar Undo ao vivo.
