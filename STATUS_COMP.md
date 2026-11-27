@@ -1,5 +1,13 @@
-MELHOR_SCORE: QA local 31/31 Node + 8/8 STT + 3/3 retry + 2/2 gate auxiliar; build OK; N3 0 falhas/0 avisos; segurança sem achados; smoke 14/14 (27/11/2026 13:47 BRT; pontuação do júri não medida)
+MELHOR_SCORE: QA local 31/31 Node + 8/8 STT + 3/3 retry + 2/2 gate auxiliar; build OK; N3 0 falhas/0 avisos; segurança sem achados; smoke 14/14 (27/11/2026 14:21 BRT; pontuação do júri não medida)
 PROXIMO_PASSO: Davi fornecer endpoint HTTPS, G2, conta Google fictícia e 20 falas humanas para medir voz, escritas e Undo ao vivo
+
+## Sessão 27/11/2026 14:21 BRT — revalidação local
+
+- ALT_FEITO: D1–D5 permanecem concluídos conforme `PLANO.md`; segui `plano-forja_EvenRealities.md`. Não alterei features após o congelamento do plano.
+- Evidência: `OMP_NUM_THREADS=4 TMPDIR="$PWD/.tmp" make test` — gate auxiliar 2/2, STT 8/8, Node 31/31 e retry 3/3; `npm --prefix app run build` — OK; `.venv/bin/python scripts/gate_check.py --full` — N3, 0 falhas/0 avisos; `make security` — gitleaks sem vazamentos em 161 commits, npm audit 0 vulnerabilidades e Semgrep sem erro; `timeout 150s env OMP_NUM_THREADS=4 TMPDIR="$PWD/.tmp" npm --prefix app run smoke` — SMOKE OK, 14 etapas, Undo/late/reply/back/exit, 0 erros de console.
+- Nenhuma regressão observada. A execução smoke atualizou `sim_shots/REPORT.md`; restaurei o arquivo ao conteúdo versionado e limpei bytecodes gerados. `git diff --check` passou; árvore de trabalho limpa.
+- `NEXTUP_API_URL`, G2, conta Google fictícia e falas humanas seguem ausentes. Essa QA local não mede OAuth/escritas reais, voz humana, Undo no hardware ou pontuação do júri; nenhum score externo foi inferido. Nenhuma inscrição, login, aceite, envio, publicação, submissão, commit ou push ocorreu; processos do smoke encerraram.
+- Próximo passo concreto: Davi fornecer endpoint HTTPS, G2 e conta de teste; medir 20 falas (10 late, 5 move, 5 reply), com intenção esperada/confirmada e latência até CONFIRM, e gravar Undo ao vivo.
 
 ## Sessão 27/11/2026 13:47 BRT — validação final sem mudança de feature
 
