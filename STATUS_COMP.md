@@ -1,5 +1,5 @@
-MELHOR_SCORE: QA local — Node 31/31 + STT 8/8 + retry 3/3 + gate auxiliar 2/2; build OK; N3 0 falhas/0 avisos; smoke 14/14 (27/11/2026 07:05 BRT; score do júri não medido)
-PROXIMO_PASSO: Davi fornecer endpoint HTTPS, G2/conta de teste e 20 falas humanas para medir voz e validar escritas e Undo ao vivo
+MELHOR_SCORE: QA local 31/31 Node + 8/8 STT + 3/3 retry + 2/2 gate auxiliar; build OK; N3 0 falhas/0 avisos; smoke 14/14 (27/11/2026 07:39 BRT; score do júri não medido)
+PROXIMO_PASSO: Davi fornecer endpoint HTTPS, G2, conta fictícia Google e 20 falas humanas para validar voz, escritas e Undo ao vivo
 
 ## Sessão 27/11/2026 07:05 BRT — revalidação QA
 
@@ -1110,3 +1110,11 @@ Após incluir bloqueio para frases corrigidas em português, repeti a suíte: 27
 - Evidência: `OMP_NUM_THREADS=4 TMPDIR="$PWD/.tmp" make test` — gate auxiliar 2/2, STT 8/8, Node 31/31 e retry 3/3; build Vite/TypeScript OK; `.venv/bin/python scripts/gate_check.py --full` — N3, 0 falhas/0 avisos; smoke oficial — PASSOU 14/14, Undo confirmado no backend e zero erros de console (`app/sim_shots/REPORT.md`, atualizado nesta sessão).
 - Checagem de insumos: `NEXTUP_API_URL` ausente e nenhum WAV/MP3/FLAC no checkout. Smoke/testes/mock medem QA local, não fala humana, OAuth/escrita Google real, Undo ao vivo em G2 ou pontos do júri. Não inferi score externo. Nenhuma inscrição, login, aceite, envio, publicação, submissão, commit ou push ocorreu.
 - Próximo passo: Davi fornecer endpoint HTTPS e G2; medir 20 falas humanas (10 late, 5 move, 5 reply), anotando idioma, intenção esperada/confirmada e latência até CONFIRM; gravar Undo ao vivo.
+
+## Sessão 27/11/2026 07:39 BRT — revalidação local
+
+- ALT_FEITO: D1–D5 seguem concluídos conforme `PLANO.md`; conferi o plano Forja aplicável e não refiz implementação.
+- Evidência: `OMP_NUM_THREADS=4 TMPDIR="$PWD/.tmp" make test` — Node 31/31, STT 8/8, retry/concorrência 3/3 e gate auxiliar 2/2; build Vite/TypeScript OK; `.venv/bin/python scripts/gate_check.py --full` — N3, 0 falhas/0 avisos; smoke oficial PASSOU 14/14, Undo confirmado pelo backend e 0 erros de console (`sim_shots/REPORT.md`, 2026-11-27T10:39:41Z); `git diff --check` limpo.
+- Não há endpoint `NEXTUP_API_URL`, G2, conta Google fictícia nem amostras de fala humana disponibilizados. QA local/simulada não mede voz humana, OAuth/escritas reais, Undo no G2 ou pontuação do júri; nenhum score externo foi inferido.
+- Nenhuma inscrição, conta, login, aceite de termos, envio, publicação, submissão, commit ou push ocorreu. O smoke encerrou os processos iniciados.
+- Próximo passo concreto: Davi fornecer endpoint HTTPS, G2 e conta de teste; medir 20 falas (10 late, 5 move, 5 reply) com intenção esperada/confirmada e latência até CONFIRM, e gravar Undo ao vivo.
