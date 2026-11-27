@@ -1,5 +1,5 @@
-MELHOR_SCORE: QA local — Node 31/31 + STT 8/8 + retry 3/3 + gate auxiliar 2/2; build OK; gate N3 0 falhas/0 avisos; smoke 14/14 (última medição 27/11/2026 04:54 BRT; score do júri não medido)
-PROXIMO_PASSO: Davi fornecer endpoint HTTPS e G2 e as 20 falas humanas para medir voz e gravar Undo ao vivo
+MELHOR_SCORE: QA local — Node 31/31 + STT 8/8 + retry 3/3 + gate auxiliar 2/2; build OK; gate N3 0 falhas/0 avisos; smoke 14/14 (27/11/2026 06:00 BRT; score do júri não medido)
+PROXIMO_PASSO: Davi fornecer endpoint HTTPS e G2 e 20 falas humanas para medir voz e registrar Undo ao vivo
 
 ## Sessão 27/11/2026 04:19 BRT — revalidação local
 
@@ -1087,3 +1087,11 @@ Após incluir bloqueio para frases corrigidas em português, repeti a suíte: 27
 - Não executei a suíte nesta sessão; a última evidência preservada é a de 27/11/2026 04:54 BRT descrita acima. Nenhuma métrica nova foi medida: sem esses insumos não se pode avaliar voz humana, integração HTTPS/Google real, Undo no G2 ou score do júri.
 - Não alterei código, não repeti QA ou smoke, nem iniciei processos. Não houve inscrição, login, aceite de termos, envio, publicação, submissão, commit ou push.
 - Próximo passo concreto: Davi fornecer endpoint HTTPS e G2 e gravar 20 comandos humanos (10 late, 5 move, 5 reply), anotando intenção esperada/confirmada e latência até CONFIRM; gravar Undo ao vivo.
+
+## Sessão 27/11/2026 06:00 BRT — revalidação local
+
+- ALT_FEITO: D1–D5 seguem concluídos conforme `PLANO.md`; plano Forja consultado (`plano-forja_EvenRealities.md`; arquivo específico `plano-forja_DoraHacks_EvenRealities.md` não existe). Sem alteração de comportamento.
+- Evidência: `OMP_NUM_THREADS=4 TMPDIR="$PWD/.tmp" make test` — Node 31/31, STT 8/8, regressões de retry 3/3 e gate auxiliar 2/2; build Vite/TypeScript OK; `.venv/bin/python scripts/gate_check.py --full` — N3, 0 falhas/0 avisos; smoke — PASSOU 14/14, Undo confirmado (`app/sim_shots/REPORT.md`). `git diff --check` estava limpo antes dos registros.
+- `NEXTUP_API_URL` ausente e nenhum WAV/MP3/FLAC no checkout. Resultado é QA local/simulado: não mede fala humana, OAuth/escrita Google real, Undo ao vivo em G2 ou pontuação do júri. Nenhum score externo foi inferido.
+- Nenhuma inscrição, login, aceite de termos, envio, publicação, submissão, commit ou push ocorreu; o smoke encerrou os processos iniciados.
+- Próximo passo concreto: Davi fornecer endpoint HTTPS e G2, registrar 20 falas (10 late, 5 move, 5 reply) com idioma, intenção esperada/confirmada e latência até CONFIRM, e gravar Undo ao vivo.
