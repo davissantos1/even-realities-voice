@@ -1,4 +1,4 @@
-MELHOR_SCORE: QA local — Node 31/31 + STT 8/8 + retry 3/3 + gate auxiliar 2/2; build OK; gate N3 0 falhas/0 avisos; smoke 14/14 (27/11/2026 04:19 BRT; score do júri não medido)
+MELHOR_SCORE: QA local — Node 31/31 + STT 8/8 + retry 3/3 + gate auxiliar 2/2; build OK; gate N3 0 falhas/0 avisos; smoke 14/14 (27/11/2026 04:54 BRT; score do júri não medido)
 PROXIMO_PASSO: Davi fornecer endpoint HTTPS e G2 para medir 20 falas humanas e gravar Undo ao vivo
 
 ## Sessão 27/11/2026 04:19 BRT — revalidação local
@@ -1070,3 +1070,11 @@ Após incluir bloqueio para frases corrigidas em português, repeti a suíte: 27
 - Evidência: `OMP_NUM_THREADS=4 TMPDIR="$PWD/.tmp" make test` — gate auxiliar 2/2, STT 8/8, Node 31/31 e retry/concorrência 3/3; `npm --prefix app run build` — OK; `OMP_NUM_THREADS=4 TMPDIR="$PWD/.tmp" .venv/bin/python scripts/gate_check.py --full` — N3, 0 falhas/0 avisos; `timeout 150s env OMP_NUM_THREADS=4 TMPDIR="$PWD/.tmp" npm --prefix app run smoke` — PASSOU 14/14, Undo/late/reply demonstrados e zero erros no console (`sim_shots/REPORT.md`); `git diff --check` — limpo.
 - Testes e simulador medem QA local; não medem voz humana, OAuth/escritas Google reais, Undo ao vivo em G2 ou pontuação do júri. Não inferi score externo. Smoke encerrou os processos iniciados.
 - Próximo passo concreto: Davi fornecer endpoint HTTPS e G2; medir 20 falas humanas (10 late, 5 move, 5 reply), anotando idioma, intenção esperada/confirmada e latência até CONFIRM, e gravar Undo ao vivo. Nenhuma inscrição, login, envio, publicação, submissão, commit ou push ocorreu.
+
+## Sessão 27/11/2026 04:54 BRT — revalidação final
+
+- ALT_FEITO: D1–D5 continuam concluídos conforme `PLANO.md`; segui o plano `plano-forja_EvenRealities.md`. O arquivo prioritário `plano-forja_DoraHacks_EvenRealities.md` não existe; consultei `DoraHacks_EvenRealities.md` e acrescentei o resultado ao final.
+- Evidência: `OMP_NUM_THREADS=4 TMPDIR="$PWD/.tmp" make test` — gate auxiliar 2/2, STT 8/8, Node 31/31 e retry 3/3; `npm --prefix app run build` — OK; `.venv/bin/python scripts/gate_check.py --full` — N3, 0 falhas/0 avisos; smoke — PASSOU 14/14, incluindo Undo, ação de atraso e reply, 0 erros de console (`sim_shots/REPORT.md`, atualizado nesta sessão); `git diff --check` — limpo antes do registro.
+- Esta rodada mede QA local/simulado, não acurácia/latência de fala humana, OAuth/escritas Google reais, Undo ao vivo em G2 ou score do júri. Não surgiu ajuste local com evidência de ganho real na rubrica sem endpoint HTTPS, G2 e amostras humanas.
+- Não houve inscrição, login, aceite de termos, envio, publicação, submissão, commit ou push. Smoke encerrou os processos iniciados.
+- Próximo passo concreto: Davi fornecer endpoint HTTPS e G2; medir 20 falas humanas (10 late, 5 move, 5 reply), registrando idioma, intenção esperada/confirmada e latência até CONFIRM; gravar Undo ao vivo.
