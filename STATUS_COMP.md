@@ -1,4 +1,4 @@
-MELHOR_SCORE: QA local 31/31 Node + 8/8 STT + 3/3 retry + 2/2 gate auxiliar; build OK; N3 0 falhas/0 avisos; smoke 14/14 (27/11/2026 08:44 BRT; pontuação do júri não medida)
+MELHOR_SCORE: QA local 31/31 Node + 8/8 STT + 3/3 retry + 2/2 gate auxiliar; build OK; N3 0 falhas/0 avisos; smoke 14/14 (27/11/2026 09:18 BRT; pontuação do júri não medida)
 PROXIMO_PASSO: Davi fornecer endpoint HTTPS, G2, conta Google fictícia e 20 falas humanas para medir voz, escritas e Undo ao vivo
 
 ## Sessão 27/11/2026 07:05 BRT — revalidação QA
@@ -1134,3 +1134,10 @@ Após incluir bloqueio para frases corrigidas em português, repeti a suíte: 27
 - Resultado mede QA local/simulado; não mede fala humana, OAuth/escritas Google reais, Undo ao vivo em G2 ou pontuação do júri. `NEXTUP_API_URL` ausente; sem endpoint HTTPS, G2, conta Google fictícia e 20 falas humanas não surgiu métrica nova válida da rubrica. Nenhum comportamento mudou nem tentativa funcional piorou.
 - Não houve inscrição, login, aceite de termos, envio, publicação, submissão, commit ou push. Smoke encerrou os processos que iniciou.
 - Próximo passo concreto: Davi fornecer endpoint HTTPS, G2 e conta de teste; medir 20 falas humanas (10 late, 5 move, 5 reply), anotando idioma, intenção esperada/confirmada e latência até CONFIRM, e gravar Undo ao vivo.
+
+## Sessão 27/11/2026 09:18 BRT — revalidação final local
+
+- ALT_FEITO: D1–D5 seguem concluídos conforme `PLANO.md`; segui `plano-forja_EvenRealities.md` porque o caminho prioritário exato `plano-forja_DoraHacks_EvenRealities.md` não existe. Não refiz tarefas concluídas nem alterei comportamento.
+- Evidência: `OMP_NUM_THREADS=4 TMPDIR="$PWD/.tmp" make test` — gate auxiliar 2/2, STT 8/8, Node 31/31 e retry 3/3; `OMP_NUM_THREADS=4 TMPDIR="$PWD/.tmp" npm --prefix app run build` — OK; `OMP_NUM_THREADS=4 TMPDIR="$PWD/.tmp" .venv/bin/python scripts/gate_check.py --full` — N3, 0 falhas/0 avisos; `timeout 150s env OMP_NUM_THREADS=4 TMPDIR="$PWD/.tmp" npm --prefix app run smoke` — PASSOU 14/14, Undo confirmado no backend, late/reply concluídos e zero erros de console (`sim_shots/REPORT.md`, 2026-11-27T12:18:39Z); `git diff --check` — limpo.
+- Isso é QA local/simulado; não mede fala humana, OAuth/escritas Google reais, Undo ao vivo em G2, UX no hardware nem pontuação do júri. Não atribuí score externo. Nenhuma inscrição, conta, login, aceite, envio, publicação, submissão, commit ou push ocorreu. O smoke encerrou; a busca de processos não encontrou app de competição ativo.
+- Próximo passo concreto: Davi fornecer endpoint HTTPS, G2 e conta Google fictícia; medir 20 comandos humanos (10 late, 5 move, 5 reply) com idioma, intenção esperada/confirmada e latência até CONFIRM, e gravar Undo ao vivo.
