@@ -1,5 +1,12 @@
-MELHOR_SCORE: QA local — make test: Node 31/31 + STT 8/8 + regressão concorrência 3/3 + gate auxiliar 2/2; build OK; gate N3 0 falhas/0 avisos; smoke 14/14 (27/11 02:00 BRT; simulador; score do júri não medido)
+MELHOR_SCORE: QA local — make test: Node 31/31 + STT 8/8 + retry 3/3 + gate auxiliar 2/2; build OK; gate N3 0 falhas/0 avisos; smoke 14/14 (27/11 02:04 BRT; score do júri não medido)
 PROXIMO_PASSO: Davi fornecer endpoint HTTPS e medir 20 falas humanas até CONFIRM; gravar Undo ao vivo
+
+## Sessão 27/11/2026 02:04 BRT — validação, sem mudança funcional
+
+- ALT_FEITO: D1–D5 seguem concluídos; segui o plano Forja aplicável `plano-forja_EvenRealities.md` e a ordem do `PLANO.md`. O arquivo exato `plano-forja_DoraHacks_EvenRealities.md` não existe no diretório de validação. Revisão não achou correção funcional local adicional com ganho mensurável na rubrica sem endpoint HTTPS, G2 ou amostras humanas.
+- Evidência: `OMP_NUM_THREADS=4 TMPDIR="$PWD/.tmp" make test` — gate auxiliar 2/2, STT 8/8, Node 31/31 e retry/concorrência 3/3; `npm --prefix app run build` — OK; `python3 scripts/gate_check.py --full` — N3, 0 falhas/0 avisos; smoke oficial — PASSOU 14/14, Undo, late, reply, zero erros de console (`sim_shots/REPORT.md`); `npm --prefix app audit --audit-level=moderate` — 0 vulnerabilidades; `git diff --check` — limpo. `npm --prefix app run pack` não foi concluído: exige `NEXTUP_API_URL` HTTPS implantado, ainda não fornecido.
+- Testes e simulador medem apenas QA local. Não medem fala humana, OAuth/escritas Google reais, Undo ao vivo no G2 ou pontuação do júri. Nenhum score externo foi inferido. Nenhuma conta, inscrição, aceite de termos, login, envio, publicação, submissão, commit ou push ocorreu; smoke encerrou os processos iniciados.
+- Próximo passo concreto: Davi fornecer o endpoint HTTPS e G2; registrar 20 falas humanas (10 late, 5 move, 5 reply), com idioma, intenção esperada/confirmada e latência até CONFIRM, e gravar Undo ao vivo.
 
 ## Sessão 27/11/2026 01:21 BRT — revalidação local
 
