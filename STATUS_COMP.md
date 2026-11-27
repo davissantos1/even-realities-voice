@@ -1,4 +1,4 @@
-MELHOR_SCORE: QA local — Node 27/27 + STT 8/8 + build OK + gate N3 0 falhas/0 avisos + smoke 14/14 (26/11 21:44 BRT; simulador; score do júri não medido)
+MELHOR_SCORE: QA local — Node 27/27 + STT 8/8 + build OK + gate N3 0 falhas/0 avisos + smoke 14/14 (26/11 22:18 BRT; simulador; score do júri não medido)
 PROXIMO_PASSO: Davi fornecer endpoint HTTPS e medir 20 falas humanas até CONFIRM; gravar Undo ao vivo
 
 ## Sessão 26/11/2026 20:05 BRT — revalidação local
@@ -970,3 +970,13 @@ Após incluir bloqueio para frases corrigidas em português, repeti a suíte: 27
 - Evidência: `OMP_NUM_THREADS=4 TMPDIR="$PWD/.tmp" node --test app/test/*.test.mjs server/test/*.test.mjs` — 27/27; `OMP_NUM_THREADS=4 TMPDIR="$PWD/.tmp" .venv/bin/python scripts/test_stt_worker.py` — 8/8; `OMP_NUM_THREADS=4 TMPDIR="$PWD/.tmp" npm --prefix app run build` — OK; `OMP_NUM_THREADS=4 TMPDIR="$PWD/.tmp" python3 scripts/gate_check.py --full` — N3, 0 falhas/0 avisos; `timeout 150s env OMP_NUM_THREADS=4 TMPDIR="$PWD/.tmp" npm --prefix app run smoke` — PASSOU 14/14, Undo confirmado, 0 erros de console (`sim_shots/REPORT.md`, 2026-11-27T00:44:13Z).
 - Resultado é QA local/simulado. Não mede fala humana, OAuth/escritas Google reais, Undo manual ao vivo, G2 físico ou pontuação do júri; nenhum score externo foi inferido. Não encontrei endpoint implantado, gravações humanas ou G2 no checkout nesta rodada. Smoke encerrou os processos que iniciou.
 - Não houve inscrição, login, envio, publicação, submissão, commit ou push. Próximo passo: Davi fornecer endpoint HTTPS, medir 20 falas humanas (10 late, 5 move, 5 reply) com idioma, intenção esperada/confirmada e latência até CONFIRM, e gravar Undo ao vivo.
+
+
+## Sessão 26/11/2026 22:18 BRT — revalidação e fechamento
+
+- ALT_FEITO: D1–D5 — confirmados como concluídos; segui `plano-forja_EvenRealities.md` e `PLANO.md`, sem refazer etapas.
+- Evidência executada: `OMP_NUM_THREADS=4 TMPDIR="$PWD/.tmp" node --test app/test/*.test.mjs server/test/*.test.mjs` — 27/27; `OMP_NUM_THREADS=4 TMPDIR="$PWD/.tmp" .venv/bin/python scripts/test_stt_worker.py` — 8/8; `OMP_NUM_THREADS=4 TMPDIR="$PWD/.tmp" npm --prefix app run build` — OK; `timeout 150s env OMP_NUM_THREADS=4 TMPDIR="$PWD/.tmp" npm --prefix app run smoke` — PASSOU 14/14, Undo confirmado no backend, zero erros no console (`sim_shots/REPORT.md`, 2026-11-27T01:18:24Z); `python3 scripts/gate_check.py --full` — N3, 0 falhas/0 avisos; `git diff --check` — limpo.
+- Revi o parser e os fluxos CONFIRM/Undo; não encontrei defeito local reproduzível com ganho verificável adicional. O smoke atualiza `sim_shots/REPORT.md`.
+- Limite: evidência de testes e simulador; não mede fala humana, OAuth/escritas Google reais, Undo manual ao vivo, hardware G2 ou pontuação do júri. Nenhum score externo foi inferido.
+- Não há endpoint HTTPS implantado, amostras humanas nem G2 físico disponíveis nesta rodada. Próximo passo: Davi fornecer endpoint HTTPS, medir 20 falas humanas (10 late, 5 move, 5 reply) com idioma, intenção esperada/confirmada e latência até CONFIRM, e gravar Undo ao vivo.
+- Nenhuma inscrição, login, envio, publicação, submissão, commit ou push ocorreu.
