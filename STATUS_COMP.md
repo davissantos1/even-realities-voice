@@ -1,4 +1,4 @@
-MELHOR_SCORE: QA local: smoke PASSOU 14/14 (28/11/2026 03:29 BRT); testes 44/44, build, segurança e gate N3 OK em validações anteriores; júri não medido
+MELHOR_SCORE: QA local: smoke PASSOU 14/14; testes 44/44, build OK e gate N3 (28/11/2026 04:03 BRT); júri não medido
 PROXIMO_PASSO: Davi fornecer endpoint HTTPS, G2, conta Google fictícia e 20 falas humanas para validar voz, escritas e Undo ao vivo
 
 ## Sessão 27/11/2026 18:47 BRT — revalidação completa
@@ -1349,3 +1349,11 @@ Após incluir bloqueio para frases corrigidas em português, repeti a suíte: 27
 - Smoke regenerou `sim_shots/REPORT.md`; restaurei seu conteúdo versionado. Removi bytecodes desta rodada; `git status --short` ficou limpo. Processos da aplicação não permaneceram ativos. Nenhum comportamento mudou nem tentativa funcional piorou.
 - QA é local/simulada e não mede rubrica do júri, voz humana, OAuth/escrita Google real ou Undo em G2. Endpoint HTTPS, credenciais, G2, conta de teste e amostras humanas continuam indisponíveis; não inferi score externo. Nenhuma inscrição, conta, login, aceite, envio, publicação, submissão, commit ou push ocorreu.
 - Próximo passo concreto: Davi disponibilizar endpoint HTTPS e G2/conta fictícia e gravar 20 comandos humanos (10 late, 5 move, 5 reply), para medir intenção/latência até CONFIRM e Undo ao vivo.
+
+## Sessão 28/11/2026 04:03 BRT — revalidação local
+
+- ALT_FEITO: D1–D5 seguem concluídos conforme `PLANO.md`; segui a ordem do plano Forja disponível e mantive congelamento de funcionalidades.
+- Evidência: `OMP_NUM_THREADS=4 TMPDIR="$PWD/.tmp" make test` — auxiliares 2/2, STT 8/8, Node 31/31, retry 3/3 (44/44); `make lint` — build OK; `python3 scripts/gate_check.py --full` — N3, 0 falhas/0 avisos; `timeout 150s env OMP_NUM_THREADS=4 TMPDIR="$PWD/.tmp" npm --prefix app run smoke` — PASSOU 14/14, incluindo Undo, atraso, resposta, voltar e sair.
+- Não foi medida pontuação do júri, voz humana, OAuth/escrita real ou Undo no G2; endpoint HTTPS, G2, conta teste e falas humanas seguem pendentes. Nenhum score externo foi inferido e nenhuma tentativa funcional piorou.
+- O smoke regenerou `sim_shots/REPORT.md`; restaurei a versão rastreada e removi bytecodes de testes. Nenhum processo do app/simulador permaneceu ativo. Não houve inscrição, aceite, login, envio, publicação, submissão, commit ou push.
+- Próximo passo: Davi fornecer os insumos listados no topo para medir intenção/latência e validar Undo ao vivo.
