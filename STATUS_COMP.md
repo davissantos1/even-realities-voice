@@ -1,5 +1,13 @@
-MELHOR_SCORE: QA local (28/11/2026 19:58 BRT) — smoke 14/14; suíte completa anterior 44/44 às 18:16; gate N3 0 falhas/0 avisos às 19:25; sem medida de júri/uso real
+MELHOR_SCORE: QA local (28/11/2026 20:30 BRT) — smoke 14/14; suíte completa anterior 44/44 às 18:16; gate N3 0 falhas/0 avisos às 19:25; sem medida de júri/uso real
 PROXIMO_PASSO: Davi decidir hardening SEC-15/17/32 e fornecer G2, endpoint HTTPS, conta fictícia e 20 falas humanas para validar ações e voz
+
+## Sessão 28/11/2026 20:30 BRT — smoke próximo ao prazo
+
+- ALT_FEITO: D1–D5 seguem concluídos conforme `PLANO.md`; sem refazer etapas nem alterar funcionalidades.
+- Evidência: `timeout 180s env OMP_NUM_THREADS=4 TMPDIR="$PWD/.tmp" npm --prefix app run smoke` — PASSOU 14/14, incluindo Undo, atraso, reply, navegação e saída. `git diff --check` — limpo após restaurar `sim_shots/REPORT.md` ao conteúdo previamente versionado.
+- Esta evidência mede apenas o fluxo demo no simulador; não mede nota do júri, OAuth/escrita Google real, voz humana ou Undo no G2. Nenhum ganho externo foi inferido. SEC-15/17/32 e os insumos de validação ao vivo permanecem pendentes conforme `DAVI_ACAO.md`.
+- Próximo passo concreto: Davi decidir hardening SEC-15/17/32 e fornecer G2, endpoint HTTPS, conta Google fictícia e 20 falas humanas. Sem inscrição, login, aceite, envio, publicação, submissão, commit ou push.
+
 
 ## Sessão 28/11/2026 19:24 BRT — smoke de fechamento
 
