@@ -1,6 +1,14 @@
 MELHOR_SCORE: QA local — smoke 14/14; testes 44/44; build OK; gate N3 0 falhas/0 avisos; segurança sem vazamentos/vulnerabilidades; 3 achados médios confirmados (28/11/2026 16:00 BRT); sem medida de júri/uso real
 PROXIMO_PASSO: Davi decidir hardening SEC-15/17/32 e fornecer G2, conta de teste e falas humanas para validação real
 
+## Sessão 28/11/2026 17:07 BRT — revalidação local
+
+- ALT_FEITO: D1–D5 permanecem concluídos segundo `PLANO.md`; segui `plano-forja_EvenRealities.md`. O plano literal `plano-forja_DoraHacks_EvenRealities.md` não existe; funcionalidades seguem congeladas.
+- Evidência: `OMP_NUM_THREADS=4 TMPDIR="$PWD/.tmp" make test` — 44/44; `OMP_NUM_THREADS=4 TMPDIR="$PWD/.tmp" make lint` — build OK; `OMP_NUM_THREADS=4 TMPDIR="$PWD/.tmp" python3 scripts/gate_check.py --full` — N3, 0 falhas/0 avisos; `OMP_NUM_THREADS=4 TMPDIR="$PWD/.tmp" make security` — Gitleaks limpo (203 commits), `npm audit` 0 vulnerabilidades, Semgrep exit 0; `timeout 180s env OMP_NUM_THREADS=4 TMPDIR="$PWD/.tmp" npm --prefix app run smoke` — PASSOU 14/14; `git diff --check` — limpo após restaurar artefatos.
+- QA local confirma a linha de base; não mede voz humana, OAuth/escritas Google reais, Undo em G2 nem nota do júri. Não houve ganho/piora funcional nem score externo inferido. G2, endpoint HTTPS, conta fictícia e 20 falas humanas seguem pendentes; SEC-15/17/32 aguardam decisão de hardening do Davi.
+- O smoke alterou `sim_shots/REPORT.md`; restaurei ao conteúdo versionado e removi bytecodes gerados. Nenhum processo do app/simulador ficou ativo. Sem inscrição, conta, login, aceite, envio, publicação, submissão, commit ou push.
+- Próximo passo concreto: Davi decidir hardening SEC-15/17/32 e fornecer endpoint HTTPS, G2, conta fictícia e 20 falas humanas para medir escrita, Undo, intenção e latência.
+
 ## Sessão 28/11/2026 16:33 BRT — revalidação local
 
 - ALT_FEITO: D1–D5 permanecem concluídos conforme `PLANO.md`; segui `plano-forja_EvenRealities.md`. O arquivo prioritário literal `plano-forja_DoraHacks_EvenRealities.md` não existe. Funcionalidades congeladas; sem correção de comportamento enquanto SEC-15/17/32 aguardam decisão do Davi.

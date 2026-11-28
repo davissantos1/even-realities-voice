@@ -67,3 +67,10 @@ Regra: toda afirmação de resultado traz o comando e a data entre crases, ou o 
 - `OMP_NUM_THREADS=4 TMPDIR="$PWD/.tmp" make security`: gitleaks sem achados em 171 commits, `npm audit` 0 vulnerabilidades, Semgrep sem achados.
 - `python3 scripts/gate_check.py --full`: N3, 0 falhas/0 avisos. `timeout 150s env OMP_NUM_THREADS=4 TMPDIR="$PWD/.tmp" npm --prefix app run smoke`: simulador oficial PASSOU 14/14. `git diff --check`: limpo.
 - QA simulada; voz humana, OAuth/escritas Google reais, Undo no G2 e nota do júri `[NÃO MEDIDO]`.
+
+## Revalidação — 2026-11-28 17:07 BRT
+
+- `OMP_NUM_THREADS=4 TMPDIR="$PWD/.tmp" make test`: gate auxiliar 2/2, STT 8/8, Node 31/31, regressões 3/3 (44/44).
+- `OMP_NUM_THREADS=4 TMPDIR="$PWD/.tmp" make lint`: build TypeScript/Vite OK. `OMP_NUM_THREADS=4 TMPDIR="$PWD/.tmp" python3 scripts/gate_check.py --full`: N3, 0 falhas/0 avisos.
+- `OMP_NUM_THREADS=4 TMPDIR="$PWD/.tmp" make security`: Gitleaks limpo em 203 commits, `npm audit` 0 vulnerabilidades e Semgrep exit 0. `timeout 180s env OMP_NUM_THREADS=4 TMPDIR="$PWD/.tmp" npm --prefix app run smoke`: simulador oficial PASSOU 14/14. `git diff --check`: limpo.
+- QA local/simulada; voz humana, OAuth/escritas Google reais, Undo no G2 e nota do júri `[NÃO MEDIDO]`. SEC-15/17/32 continuam como achados médios confirmados; aguardam decisão do Davi para hardening.
