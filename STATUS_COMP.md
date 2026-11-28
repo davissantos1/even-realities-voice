@@ -1,5 +1,14 @@
-MELHOR_SCORE: QA local — smoke 14/14; testes 44/44; build OK; gate N3 0 falhas/0 avisos; Gitleaks limpo (199 commits), npm audit 0 vulnerabilidades, Semgrep sem achados (28/11/2026 14:52 BRT); revisão estática: 3 riscos médios condicionais; júri/uso real não medidos
-PROXIMO_PASSO: Davi decidir hardening SEC-15/17/32 e fornecer endpoint HTTPS, G2, conta fictícia e 20 falas humanas para medir voz, escritas e Undo ao vivo
+MELHOR_SCORE: QA local — smoke 14/14; testes 44/44; build OK; gate N3 0 falhas/0 avisos; Gitleaks limpo (200 commits), npm audit 0 vulnerabilidades e Semgrep sem achados (28/11/2026 15:26 BRT); sem medida de júri/uso real
+PROXIMO_PASSO: Davi fornecer endpoint HTTPS, G2, conta Google fictícia e 20 falas humanas para medir voz, escritas e Undo ao vivo; decidir hardening SEC-15/17/32
+
+## Sessão 28/11/2026 15:26 BRT — revalidação N3
+
+- ALT_FEITO: D1–D5 permanecem concluídos conforme `PLANO.md`; segui `plano-forja_EvenRealities.md` e a ordem do plano. O plano literal `plano-forja_DoraHacks_EvenRealities.md` não existe.
+- Evidência local: `OMP_NUM_THREADS=4 TMPDIR="$PWD/.tmp" python3 scripts/gate_check.py --full` — N3, 0 falhas/0 avisos; `make test` — 44/44 (2 gate, 8 STT, 31 Node, 3 regressões); `make lint` — build OK; `make security` — Gitleaks limpo (200 commits), `npm audit` 0 vulnerabilidades, Semgrep sem achados; `timeout 180s env OMP_NUM_THREADS=4 TMPDIR="$PWD/.tmp" npm --prefix app run smoke` — PASSOU 14/14.
+- Tentativa sem ganho mensurável: QA repetiu a linha de base local. Não mede voz humana, OAuth/escritas Google reais, Undo no G2 ou nota do júri; nenhum score externo foi inferido. Endpoint HTTPS, G2, conta fictícia e 20 falas humanas seguem pendentes; SEC-15/17/32 aguardam decisão de hardening.
+- Smoke atualizou `sim_shots/REPORT.md`; restaurei o conteúdo versionado e removi bytecodes gerados. `git diff --check` passou após a atualização; nenhum processo do app/simulador permaneceu ativo. Sem inscrição, conta, login, aceite, envio, publicação, submissão, commit ou push.
+- Próximo passo concreto: obter os insumos externos listados e decidir hardening; medir 20 comandos humanos (10 late, 5 move, 5 reply), validar escritas/Undo em conta de teste e no G2.
+
 
 ## Sessão 28/11/2026 07:23 BRT — revalidação local contínua
 
