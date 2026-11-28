@@ -1,4 +1,4 @@
-MELHOR_SCORE: QA local: smoke PASSOU 14/14 + testes 44/44 + gate N3 0 falhas/0 avisos (28/11/2026 00:07 BRT; júri não medido)
+MELHOR_SCORE: QA local: smoke PASSOU 14/14 + testes 44/44 + build OK + segurança sem achados + gate N3 0 falhas/0 avisos (28/11/2026 00:40 BRT; júri não medido)
 PROXIMO_PASSO: Davi fornecer endpoint HTTPS, G2, conta Google fictícia e 20 falas humanas para validar voz, escritas e Undo ao vivo
 
 ## Sessão 27/11/2026 18:47 BRT — revalidação completa
@@ -1303,3 +1303,11 @@ Após incluir bloqueio para frases corrigidas em português, repeti a suíte: 27
 - O smoke regenerou `sim_shots/REPORT.md`; restaurei o conteúdo versionado e removi bytecodes desta rodada. Árvore de trabalho limpa após os registros; processos da aplicação encerraram.
 - QA local/simulada não mede pontuação do júri, voz humana, OAuth/escritas Google reais ou Undo no G2. `NEXTUP_API_URL`, `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET`, G2, conta de teste e falas humanas seguem indisponíveis; nenhum score externo foi inferido e nenhuma tentativa funcional piorou.
 - Nenhuma inscrição, conta, login, aceite, envio, publicação, submissão, commit ou push ocorreu. Próximo passo concreto: Davi fornecer endpoint HTTPS, G2, conta Google fictícia e 20 falas (10 late, 5 move, 5 reply), medir intenção/latência até CONFIRM e validar Undo ao vivo.
+
+## Sessão 28/11/2026 00:40 BRT — revalidação local e segurança
+
+- ALT_FEITO: D1–D5 continuam concluídos conforme `PLANO.md`; segui `plano-forja_EvenRealities.md` e mantive o congelamento de funcionalidades. O arquivo prioritário `plano-forja_DoraHacks_EvenRealities.md` não existe.
+- Evidência: `OMP_NUM_THREADS=4 TMPDIR="$PWD/.tmp" make test` — gate auxiliar 2/2, STT 8/8, Node 31/31 e retry 3/3; `make lint` — build Vite/TypeScript OK; `make security` — gitleaks sem vazamentos em 173 commits, npm audit 0 vulnerabilidades e Semgrep sem achados; `OMP_NUM_THREADS=4 TMPDIR="$PWD/.tmp" python3 scripts/gate_check.py --full` — N3, 0 falhas/0 avisos; `timeout 150s env OMP_NUM_THREADS=4 TMPDIR="$PWD/.tmp" npm --prefix app run smoke` — SMOKE OK 14/14, incluindo Undo/late/reply/back/exit.
+- A rodada da skill `seguranca` foi limitada ao modo Rodada conforme escopo sem diff de código; `make security` também varreu o histórico e dependências. Testes de comportamento locais passaram; nenhum endpoint real, conta Google, G2 ou voz humana disponível para testes com hardware/serviço externo. `NEXTUP_API_URL`, `GOOGLE_CLIENT_ID` e `GOOGLE_CLIENT_SECRET` ausentes. Não mede voz humana, OAuth/escritas Google reais, Undo no G2 ou score do júri; nenhum score externo foi inferido.
+- O smoke regenerou `sim_shots/REPORT.md`; restaurei o conteúdo versionado e removi bytecodes gerados. Nenhuma inscrição, conta, login, aceite, envio, publicação, submissão, commit ou push ocorreu; processos lançados pelo smoke encerraram.
+- Próximo passo concreto: Davi fornecer endpoint HTTPS, G2, conta de teste fictícia e gravar 20 falas (10 late, 5 move, 5 reply), medindo intenção e latência até CONFIRM e validando Undo ao vivo.
