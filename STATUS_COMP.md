@@ -1,4 +1,4 @@
-MELHOR_SCORE: QA local — smoke 14/14; testes 44/44; build OK; gate N3 0 falhas/0 avisos; segurança sem vazamentos/vulnerabilidades; 3 achados médios confirmados (28/11/2026 16:00 BRT); sem medida de júri/uso real
+MELHOR_SCORE: QA local — smoke 14/14; testes 44/44; build OK; gate N3 0 falhas/0 avisos; segurança sem vazamentos/vulnerabilidades; 3 achados médios confirmados (28/11/2026); sem medida de júri/uso real
 PROXIMO_PASSO: Davi decidir hardening SEC-15/17/32 e fornecer G2, conta de teste e falas humanas para validação real
 
 ## Sessão 28/11/2026 17:07 BRT — revalidação local
@@ -1556,3 +1556,11 @@ Após incluir bloqueio para frases corrigidas em português, repeti a suíte: 27
 - Nenhuma alteração de comportamento: a skill `seguranca` requer relatório antes de correções e estas não foram explicitamente pedidas nesta rodada. QA existente segue como linha de base, sem ganho de rubrica medido. Nota do júri, hardware G2, OAuth/escritas reais e fala humana continuam sem medição.
 - Sem inscrição, conta, login, aceite, envio, publicação, submissão, commit ou push; nenhum processo foi iniciado nesta revisão.
 - Próximo passo concreto: autorizar hardening SEC-15/17/32; em seguida escrever regressões antes do código e repetir `make test`, smoke e segurança. Para ganho externo, seguem necessários endpoint HTTPS, G2, conta Google fictícia e 20 falas humanas.
+
+## Sessão 28/11/2026 17:42 BRT — revalidação local
+
+- ALT_FEITO: D1–D5 permanecem concluídos conforme `PLANO.md`; segui `plano-forja_EvenRealities.md`. O plano prioritário literal `plano-forja_DoraHacks_EvenRealities.md` não existe.
+- Evidência: `OMP_NUM_THREADS=4 TMPDIR="$PWD/.tmp" python3 scripts/gate_check.py --full` — N3, 0 falhas/0 avisos; `OMP_NUM_THREADS=4 TMPDIR="$PWD/.tmp" make test` — 44/44; `OMP_NUM_THREADS=4 TMPDIR="$PWD/.tmp" make lint` — build OK; `OMP_NUM_THREADS=4 TMPDIR="$PWD/.tmp" make security` — Gitleaks sem vazamentos em 204 commits, `npm audit` 0 vulnerabilidades, Semgrep exit 0; `timeout 180s env OMP_NUM_THREADS=4 TMPDIR="$PWD/.tmp" npm --prefix app run smoke` — PASSOU 14/14; `git diff --check` — limpo.
+- A rodada repetiu a linha de base local; não mede voz humana, OAuth/escritas Google reais, Undo em G2 ou pontuação do júri. Nenhum ganho de rubrica ou score externo foi inferido. Endpoint HTTPS, G2, conta de teste e 20 falas humanas seguem pendentes; SEC-15/17/32 continuam três achados médios confirmados, aguardando decisão de hardening do Davi.
+- O smoke regenerou `sim_shots/REPORT.md`; restaurei o conteúdo versionado diretamente porque `.git` está somente leitura, e removi os `__pycache__` criados. Nenhum processo de app/simulador permaneceu ativo. Sem inscrição, conta, login, aceite, envio, publicação, submissão, commit ou push.
+- Próximo passo concreto: Davi decidir hardening SEC-15/17/32 e fornecer endpoint HTTPS, G2, conta Google fictícia e 20 falas humanas para medir intenção/latência e validar escritas/Undo.
