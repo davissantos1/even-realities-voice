@@ -1,4 +1,4 @@
-MELHOR_SCORE: QA local — smoke 14/14; testes 44/44; build OK; N3 0 falhas/0 avisos; segurança sem achados (28/11/2026 10:14 BRT); júri/uso real não medidos
+MELHOR_SCORE: QA local — smoke 14/14; testes 44/44; build OK; N3 0 falhas/0 avisos; make security limpo (28/11/2026 10:46 BRT); júri/uso real não medidos
 PROXIMO_PASSO: Davi fornecer endpoint HTTPS, G2, conta Google fictícia e 20 falas humanas para medir voz, escritas e Undo ao vivo
 
 ## Sessão 28/11/2026 07:23 BRT — revalidação local contínua
@@ -1452,3 +1452,10 @@ Após incluir bloqueio para frases corrigidas em português, repeti a suíte: 27
 - `NEXTUP_API_URL`, `GOOGLE_CLIENT_ID` e `GOOGLE_CLIENT_SECRET` ausentes; nenhum áudio humano disponível no repositório. QA local/simulada não mede OAuth/escritas reais, acurácia/latência de voz humana, Undo no G2 ou nota do júri. Nenhum score externo nem ganho/piora funcional foram inferidos.
 - O smoke alterou `sim_shots/REPORT.md`; restaurei a versão rastreada e removi bytecodes gerados. `git diff --check` passou; nenhum processo da aplicação/simulador permaneceu ativo. Sem inscrição, login, aceite, envio, publicação, submissão, commit ou push.
 - Próximo passo concreto: Davi fornecer endpoint HTTPS, G2, conta Google fictícia e 20 falas humanas para medir intenção/latência até CONFIRM e validar Undo ao vivo.
+
+## Sessão 28/11/2026 10:46 BRT — QA local e segurança
+
+- ALT_FEITO: D1–D5 seguem concluídos conforme `PLANO.md`; segui `plano-forja_EvenRealities.md`. O plano literal `plano-forja_DoraHacks_EvenRealities.md` não existe. Mantido o congelamento funcional, pois não há insumos para medir melhora real da rubrica.
+- Evidência: `OMP_NUM_THREADS=4 TMPDIR="$PWD/.tmp" make test` — 44/44; `make lint` — build OK; `make security` — Gitleaks sem achados em 191 commits, npm audit 0 vulnerabilidades, Semgrep sem achados; smoke oficial — PASSOU 14/14 (Undo, atraso, reply, navegação e saída); `python3 scripts/gate_check.py --full` — N3, 0 falhas/0 avisos; `git diff --check` — limpo.
+- QA local/simulada não mede voz humana, OAuth/escritas reais, Undo no G2 ou nota do júri. Endpoint HTTPS, G2, conta fictícia e 20 falas humanas seguem ausentes; nenhum score externo nem ganho/perda funcional inferido. Artefatos gerados restaurados/removidos; processos lançados encerrados.
+- Sem inscrição, conta, login, aceite, envio, publicação, submissão, commit ou push. Próximo passo concreto: Davi fornecer insumos para validar voz/escritas/Undo ao vivo.
