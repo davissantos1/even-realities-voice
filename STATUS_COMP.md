@@ -1,5 +1,5 @@
-MELHOR_SCORE: QA local — smoke 14/14; testes 44/44; build OK; gate N3 0 falhas/0 avisos; Gitleaks limpo (200 commits), npm audit 0 vulnerabilidades e Semgrep sem achados (28/11/2026 15:26 BRT); sem medida de júri/uso real
-PROXIMO_PASSO: Davi fornecer endpoint HTTPS, G2, conta Google fictícia e 20 falas humanas para medir voz, escritas e Undo ao vivo; decidir hardening SEC-15/17/32
+MELHOR_SCORE: QA local — smoke 14/14; testes 44/44; build OK; gate N3 0 falhas/0 avisos; segurança: 3 achados médios confirmados (28/11/2026 16:00 BRT); sem medida de júri/uso real
+PROXIMO_PASSO: Davi autorizar hardening SEC-15/17/32; depois regressões TDD e revalidar smoke antes de medir G2/voz/Google reais
 
 ## Sessão 28/11/2026 15:26 BRT — revalidação N3
 
@@ -1532,3 +1532,11 @@ Após incluir bloqueio para frases corrigidas em português, repeti a suíte: 27
 - Tentativa sem ganho mensurável: QA repetiu a linha de base local, não mediu melhora/piora da rubrica. Não mede voz humana, OAuth/escritas Google reais, Undo no G2 ou nota do júri; endpoint HTTPS, G2, conta fictícia e 20 falas humanas seguem pendentes. Nenhum score externo foi inferido.
 - O smoke gerou `sim_shots/REPORT.md` e bytecodes; restaurei o relatório versionado e removi os caches. A primeira invocação do Semgrep tentou gravar em `~/.semgrep` (somente leitura); a repetição redirecionou os dados ao `.tmp/` e passou. `git diff --check` passou e nenhum processo do app/simulador permaneceu ativo. Sem inscrição, login, aceite, envio, publicação, submissão, commit ou push.
 - Próximo passo concreto: Davi decidir hardening dos riscos SEC-15/17/32 e fornecer endpoint HTTPS, G2, conta Google fictícia e 20 falas humanas para medir voz, escritas e Undo ao vivo.
+
+## Sessão 28/11/2026 16:00 BRT — revisão focal SEC-15/17/32
+
+- ALT_FEITO: D1–D5 continuam concluídos. Li o plano Forja disponível e `DoraHacks_EvenRealities.md`; o plano prioritário literal `plano-forja_DoraHacks_EvenRealities.md` não existe.
+- Evidência estática no `server/index.mjs`: SEC-15, cada POST válido cria novo timer sem chave de idempotência/deduplicação; SEC-17, `/api/action` valida formato e faixa, mas aceita a ação diretamente sem prova/confirmação emitida pelo app; SEC-32, `/api/state` pode fazer chamada LLM de até 8 s sem rate limit, e `/api/stt` encaminha requisições concorrentes sem limite de concorrência. Classificação: 3 achados médios confirmados no escopo local loopback; sem prova de exposição remota. Testes locais prévios registraram 20 enfileiramentos aceitos; nenhum teste dinâmico externo foi executado nesta rodada.
+- Nenhuma alteração de comportamento: a skill `seguranca` requer relatório antes de correções e estas não foram explicitamente pedidas nesta rodada. QA existente segue como linha de base, sem ganho de rubrica medido. Nota do júri, hardware G2, OAuth/escritas reais e fala humana continuam sem medição.
+- Sem inscrição, conta, login, aceite, envio, publicação, submissão, commit ou push; nenhum processo foi iniciado nesta revisão.
+- Próximo passo concreto: autorizar hardening SEC-15/17/32; em seguida escrever regressões antes do código e repetir `make test`, smoke e segurança. Para ganho externo, seguem necessários endpoint HTTPS, G2, conta Google fictícia e 20 falas humanas.
