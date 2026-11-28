@@ -1,4 +1,4 @@
-MELHOR_SCORE: QA local — smoke 14/14; testes 44/44; build OK; gate N3 0 falhas/0 avisos; segurança sem achados (28/11/2026 08:32 BRT); júri não medido
+MELHOR_SCORE: QA local — smoke 14/14; testes 44/44; build OK; gate N3 0 falhas/0 avisos; segurança sem achados (28/11/2026 09:06 BRT); júri não medido
 PROXIMO_PASSO: Davi fornecer endpoint HTTPS, G2, conta Google fictícia e 20 falas humanas para medir voz, escritas e Undo ao vivo
 
 ## Sessão 28/11/2026 07:23 BRT — revalidação local contínua
@@ -1423,4 +1423,16 @@ Após incluir bloqueio para frases corrigidas em português, repeti a suíte: 27
 - Evidência: `OMP_NUM_THREADS=4 TMPDIR="$PWD/.tmp" make test` — 44/44; `make lint` — build Vite/TypeScript OK; `python3 scripts/gate_check.py --full` — N3, 0 falhas/0 avisos; `make security` — Gitleaks sem vazamentos em 187 commits, `npm audit` 0 vulnerabilidades e Semgrep sem achados; `timeout 150s env OMP_NUM_THREADS=4 TMPDIR="$PWD/.tmp" npm --prefix app run smoke` — PASSOU 14/14; `git diff --check` passou após limpeza.
 - QA local/simulada: nota do júri, voz humana, OAuth/escritas reais e Undo no G2 não medidos. `NEXTUP_API_URL`, credenciais OAuth, G2, conta fictícia e 20 falas humanas continuam indisponíveis; nenhum score externo foi inferido e nenhuma tentativa funcional piorou.
 - Smoke gerou `sim_shots/REPORT.md`; restaurei a versão rastreada. Removi bytecodes criados pelos testes; nenhum processo de app/simulador permaneceu ativo. Sem inscrição, conta, login, aceite, envio, publicação, submissão, commit ou push.
+- Próximo passo concreto: Davi fornecer endpoint HTTPS, G2, conta Google fictícia e 20 falas humanas para medir intenção/latência até CONFIRM e validar Undo ao vivo.
+
+## Sessão 28/11/2026 09:06 BRT — revalidação local
+
+- ALT_FEITO: D1 — provider Google e pareamento já concluídos; sem credenciais, mantidos testes com mocks oficiais.
+- ALT_FEITO: D2 — IA, escrita confirmável e Undo já concluídos; integrações permanecem mockadas nesta rodada.
+- ALT_FEITO: D3 — voz e menu já concluídos; acurácia/latência humana não medida por falta de 20 gravações.
+- ALT_FEITO: D4 — UX e README já concluídos; pacote `.ehpk` continua condicionado a endpoint HTTPS autorizado.
+- ALT_FEITO: D5 — roteiro e descrição já concluídos; vídeo e submissão externa seguem sob portão humano.
+- Evidência desta rodada: `OMP_NUM_THREADS=4 TMPDIR="$PWD/.tmp" make test` — 44/44; `make lint` — build Vite/TypeScript OK; `.venv/bin/python scripts/gate_check.py --full` — N3, 0 falhas/0 avisos; `make security` — Gitleaks sem vazamentos em 188 commits, `npm audit` 0 vulnerabilidades, Semgrep sem achados; `timeout 180s env OMP_NUM_THREADS=4 TMPDIR="$PWD/.tmp" npm --prefix app run smoke` — PASSOU 14/14, com Undo, late, reply, navegação e saída.
+- Smoke e testes geraram relatório/cache; relatório e bytecode rastreados foram restaurados e caches não rastreados removidos. `git diff --check` passou, árvore ficou limpa e nenhum processo do app/simulador permaneceu ativo.
+- Limite: validação local/simulada não mede OAuth/escritas reais, fala humana, Undo no G2 ou nota do júri. Nenhum score externo foi inferido. Sem inscrição, conta, login, aceite, envio, publicação, submissão, commit ou push.
 - Próximo passo concreto: Davi fornecer endpoint HTTPS, G2, conta Google fictícia e 20 falas humanas para medir intenção/latência até CONFIRM e validar Undo ao vivo.
