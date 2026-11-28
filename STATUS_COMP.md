@@ -1,5 +1,13 @@
-MELHOR_SCORE: QA local (28/11/2026 18:16 BRT) — smoke 14/14; testes 44/44; build OK; gate N3 0 falhas/0 avisos; Gitleaks limpo, npm audit 0 vulnerabilidades, Semgrep sem achados; sem medida de júri/uso real
-PROXIMO_PASSO: Obter G2, endpoint HTTPS, conta fictícia e 20 falas humanas; Davi decidir hardening SEC-15/17/32
+MELHOR_SCORE: QA local (28/11/2026 18:50 BRT) — smoke 14/14; última suíte completa 44/44 às 18:16; gate N3 0 falhas/0 avisos; sem medida de júri/uso real
+PROXIMO_PASSO: Davi decidir hardening SEC-15/17/32 e disponibilizar G2, endpoint HTTPS, conta fictícia e 20 falas humanas
+
+## Sessão 28/11/2026 18:50 BRT — smoke contínuo
+
+- ALT_FEITO: D1–D5 continuam concluídos conforme `PLANO.md`; segui `plano-forja_EvenRealities.md` e `DoraHacks_EvenRealities.md`. O plano prioritário literal `plano-forja_DoraHacks_EvenRealities.md` não existe.
+- Evidência: `timeout 180s env OMP_NUM_THREADS=4 TMPDIR="$PWD/.tmp" npm --prefix app run smoke` — PASSOU 14/14 em 28/11/2026 18:50 BRT; `git diff --check` — limpo. A última suíte completa segue em 44/44 (18:16 BRT); esta rodada não mudou comportamento e não repetiu a suíte.
+- Tentativa sem ganho mensurável: a repetição do smoke mantém a linha de base local; não mede nota do júri, voz humana, OAuth/escritas Google reais ou Undo em G2. Não infiro score externo nem melhora de rubrica. SEC-15/17/32 permanecem achados médios confirmados e aguardam decisão do Davi antes de hardening.
+- Restaurei `sim_shots/REPORT.md` ao conteúdo previamente versionado após o smoke. Nenhuma conta, inscrição, login, aceite, envio, publicação, submissão, commit ou push ocorreu.
+- Próximo passo concreto: Davi decidir hardening dos três achados e fornecer endpoint HTTPS, G2, conta Google fictícia e 20 comandos humanos para medir intenção/latência e validar escritas/Undo.
 
 ## Sessão 28/11/2026 18:16 BRT — validação pós-D5
 

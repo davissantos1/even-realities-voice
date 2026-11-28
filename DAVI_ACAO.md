@@ -14,3 +14,13 @@ Prazo final do envio: **29/11/2026 16:59 BRT**. Nenhuma IA se inscreve, aceita t
 | Se for finalista | Demo Day **03/12, 07:00–11:00 BRT**, pode ser remoto. Prêmio pago em **USDT na rede TON** (sem KYC): você vai precisar de um endereço de carteira TON seu. |
 
 Observação: quando o Codex roda o smoke, uma janelinha do simulador abre e fecha sozinha no seu desktop por ~15 s.
+
+## Decisão pendente — hardening de segurança (28/11/2026)
+
+Antes de conectar OAuth real ou backend HTTPS, decida se autoriza corrigir os três achados médios registrados na revisão focal ao fim de `STATUS_COMP.md`:
+
+- SEC-15: deduplicar/limitar ações pendentes para impedir escrita repetida.
+- SEC-17: backend exigir confirmação curta, vinculada ao payload e consumida uma vez, em vez de confiar apenas na tela CONFIRM.
+- SEC-32: limitar chamadas LLM e concorrência de STT para proteger custo e CPU.
+
+Para medir os critérios de execução e UX da rubrica além do simulador, também faltam: G2 físico, endpoint HTTPS acessível e uma conta Google fictícia. Para medir voz, forneça 20 comandos humanos (10 late, 5 move, 5 reply). Sem esses insumos, os respectivos resultados seguem `[NÃO MEDIDO]`.
