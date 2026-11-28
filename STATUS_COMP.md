@@ -1,4 +1,4 @@
-MELHOR_SCORE: QA local: smoke PASSOU 14/14; testes 44/44, build OK, segurança OK e gate N3 (28/11/2026 04:36 BRT); júri não medido
+MELHOR_SCORE: QA local: smoke PASSOU 14/14; testes 44/44, build OK e gate N3 (28/11/2026 05:09 BRT); júri não medido
 PROXIMO_PASSO: Davi fornecer endpoint HTTPS, G2, conta Google fictícia e 20 falas humanas para validar voz, escritas e Undo ao vivo
 
 ## Sessão 27/11/2026 18:47 BRT — revalidação completa
@@ -1366,3 +1366,11 @@ Após incluir bloqueio para frases corrigidas em português, repeti a suíte: 27
 - Insumos externos ainda ausentes: `NEXTUP_API_URL`, credenciais OAuth, G2, conta Google fictícia e áudio humano; não existe pacote `.ehpk` no diretório do app. Portanto, esta QA local/demo não mede voz humana, integração/escritas Google reais, Undo no hardware ou nota do júri. Nenhum score externo foi inferido e nenhuma tentativa funcional piorou.
 - Relatório do smoke restaurado ao conteúdo rastreado e bytecodes removidos; árvore de trabalho limpa. Nenhum processo da aplicação/simulador permaneceu ativo. Não houve inscrição, login, aceite, envio, publicação, submissão, commit ou push.
 - Próximo passo concreto: Davi fornecer endpoint HTTPS, G2, conta fictícia e 20 falas (10 late, 5 move, 5 reply), para medir intenção/latência até CONFIRM e validar Undo ao vivo; depois gerar/verificar `.ehpk` no ambiente de distribuição permitido.
+
+## Sessão 28/11/2026 05:09 BRT — QA local
+
+- D1–D5 seguem concluídos; congelamento funcional mantido conforme `PLANO.md` e `plano-forja_EvenRealities.md`. O plano prioritário `plano-forja_DoraHacks_EvenRealities.md` continua ausente.
+- Evidência: `OMP_NUM_THREADS=4 TMPDIR="$PWD/.tmp" make test` — gate auxiliar 2/2, STT 8/8, Node 31/31, retry 3/3 (44/44); `make lint` — build OK; `python3 scripts/gate_check.py --full` — N3, 0 falhas/0 avisos; `timeout 150s env OMP_NUM_THREADS=4 TMPDIR="$PWD/.tmp" npm --prefix app run smoke` — PASSOU 14/14, Undo confirmado pelo backend, late/reply/back/exit.
+- O smoke regenerou `sim_shots/REPORT.md`; restaurei o arquivo versionado e removi bytecodes de teste. Processos do smoke encerraram. `git diff --check` será conferido após este registro.
+- Endpoint HTTPS, G2, conta fictícia e áudio humano seguem ausentes; `npm run pack` não pode gerar pacote representativo sem o endpoint de produção. QA local/demo não mede voz humana, OAuth/escritas reais, Undo no G2 nem nota do júri. Nenhum score externo foi inferido.
+- Não houve inscrição, login, aceite, envio, publicação, submissão, commit ou push. Próximo passo concreto: obter insumos do Davi para medição ao vivo.
