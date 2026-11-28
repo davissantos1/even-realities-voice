@@ -1333,3 +1333,12 @@ Após incluir bloqueio para frases corrigidas em português, repeti a suíte: 27
 - Evidência: `OMP_NUM_THREADS=4 TMPDIR="$PWD/.tmp" make test` — auxiliares 2/2, STT 8/8, Node 31/31, retry 3/3 (44/44); `make lint` — build TypeScript/Vite OK; `make security` — gitleaks sem vazamentos em 176 commits, npm audit 0 vulnerabilidades, Semgrep sem achados; `OMP_NUM_THREADS=4 TMPDIR="$PWD/.tmp" python3 scripts/gate_check.py --full` — N3, 0 falhas/0 avisos; `timeout 150s env OMP_NUM_THREADS=4 TMPDIR="$PWD/.tmp" npm --prefix app run smoke` — PASSOU 14/14; `git diff --check` passou antes deste registro.
 - O smoke atualizou `app/sim_shots/REPORT.md`; restaurei o artefato gerado ao conteúdo versionado e removi bytecodes temporários de testes. QA local/simulada: nenhum score do júri, voz humana, OAuth/escritas Google reais ou Undo no G2 foi medido; nenhum resultado externo foi inferido e nenhuma tentativa funcional piorou.
 - Nenhuma inscrição, conta, login, aceite, envio, publicação, submissão, commit ou push ocorreu. Próximo passo concreto: Davi fornecer endpoint HTTPS, G2, conta Google fictícia e 20 falas humanas para medir intenção/latência até CONFIRM e validar Undo ao vivo.
+
+
+## Sessão 28/11/2026 02:56 BRT — QA final local
+
+- ALT_FEITO: D1–D5 seguem concluídos conforme `PLANO.md`; conferi `plano-forja_EvenRealities.md` e a validação contínua. O arquivo prioritário `plano-forja_DoraHacks_EvenRealities.md` não existe; mantido o congelamento funcional.
+- Evidência: `OMP_NUM_THREADS=4 TMPDIR="$PWD/.tmp" make test` — auxiliares 2/2, STT 8/8, Node 31/31 e regressões retry 3/3 (44/44); `make lint` — build OK; `python3 scripts/gate_check.py --full` — N3, 0 falhas/0 avisos; smoke oficial — PASSOU 14/14, com Undo, late, reply, back e exit.
+- Smoke regenerou `sim_shots/REPORT.md`; restaurei seu conteúdo versionado. Removi bytecodes desta rodada; `git status --short` ficou limpo. Processos da aplicação não permaneceram ativos. Nenhum comportamento mudou nem tentativa funcional piorou.
+- QA é local/simulada e não mede rubrica do júri, voz humana, OAuth/escrita Google real ou Undo em G2. Endpoint HTTPS, credenciais, G2, conta de teste e amostras humanas continuam indisponíveis; não inferi score externo. Nenhuma inscrição, conta, login, aceite, envio, publicação, submissão, commit ou push ocorreu.
+- Próximo passo concreto: Davi disponibilizar endpoint HTTPS e G2/conta fictícia e gravar 20 comandos humanos (10 late, 5 move, 5 reply), para medir intenção/latência até CONFIRM e Undo ao vivo.
