@@ -1,5 +1,14 @@
-MELHOR_SCORE: QA local (28/11/2026 18:50 BRT) — smoke 14/14; última suíte completa 44/44 às 18:16; gate N3 0 falhas/0 avisos; sem medida de júri/uso real
-PROXIMO_PASSO: Davi decidir hardening SEC-15/17/32 e disponibilizar G2, endpoint HTTPS, conta fictícia e 20 falas humanas
+MELHOR_SCORE: QA local (28/11/2026 19:24 BRT) — smoke 14/14; suíte completa anterior 44/44 às 18:16; gate N3 0 falhas/0 avisos às 19:25; sem medida de júri/uso real
+PROXIMO_PASSO: Davi decidir hardening SEC-15/17/32 e fornecer G2, endpoint HTTPS, conta fictícia e 20 falas humanas para validar ações e voz
+
+## Sessão 28/11/2026 19:24 BRT — smoke de fechamento
+
+- ALT_FEITO: D1–D5 permanecem concluídos conforme `PLANO.md`; segui `plano-forja_EvenRealities.md` e `DoraHacks_EvenRealities.md`. O arquivo prioritário literal `plano-forja_DoraHacks_EvenRealities.md` não existe.
+- Evidência: `OMP_NUM_THREADS=4 TMPDIR="$PWD/.tmp" python3 scripts/gate_check.py --full` — N3, 0 falhas/0 avisos; `timeout 180s env OMP_NUM_THREADS=4 TMPDIR="$PWD/.tmp" npm --prefix app run smoke` — PASSOU 14/14, incluindo Undo, atraso, reply, navegação e saída. `git diff --check` — limpo após restaurar `sim_shots/REPORT.md` ao conteúdo do HEAD.
+- Tentativa sem ganho mensurável: o smoke reproduz a linha de base; não mede nota do júri, voz humana, OAuth/escritas Google reais ou Undo no hardware G2. Nenhum score externo ou ganho de rubrica foi inferido. D1–D5 não foram refeitos.
+- Nenhuma feature alterada. Nenhuma inscrição, conta, login, aceite, envio, publicação, submissão, commit ou push ocorreu. O processo do smoke encerrou; não ficaram processos da aplicação/simulador ativos.
+- Próximo passo concreto: Davi decidir hardening SEC-15/17/32 e fornecer G2, endpoint HTTPS, conta Google fictícia e 20 falas humanas para avaliar escrita, Undo e voz.
+
 
 ## Sessão 28/11/2026 18:50 BRT — smoke contínuo
 
