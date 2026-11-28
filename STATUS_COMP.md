@@ -1,4 +1,4 @@
-MELHOR_SCORE: QA local (28/11/2026 19:24 BRT) — smoke 14/14; suíte completa anterior 44/44 às 18:16; gate N3 0 falhas/0 avisos às 19:25; sem medida de júri/uso real
+MELHOR_SCORE: QA local (28/11/2026 19:58 BRT) — smoke 14/14; suíte completa anterior 44/44 às 18:16; gate N3 0 falhas/0 avisos às 19:25; sem medida de júri/uso real
 PROXIMO_PASSO: Davi decidir hardening SEC-15/17/32 e fornecer G2, endpoint HTTPS, conta fictícia e 20 falas humanas para validar ações e voz
 
 ## Sessão 28/11/2026 19:24 BRT — smoke de fechamento
@@ -1589,3 +1589,11 @@ Após incluir bloqueio para frases corrigidas em português, repeti a suíte: 27
 - A rodada repetiu a linha de base local; não mede voz humana, OAuth/escritas Google reais, Undo em G2 ou pontuação do júri. Nenhum ganho de rubrica ou score externo foi inferido. Endpoint HTTPS, G2, conta de teste e 20 falas humanas seguem pendentes; SEC-15/17/32 continuam três achados médios confirmados, aguardando decisão de hardening do Davi.
 - O smoke regenerou `sim_shots/REPORT.md`; restaurei o conteúdo versionado diretamente porque `.git` está somente leitura, e removi os `__pycache__` criados. Nenhum processo de app/simulador permaneceu ativo. Sem inscrição, conta, login, aceite, envio, publicação, submissão, commit ou push.
 - Próximo passo concreto: Davi decidir hardening SEC-15/17/32 e fornecer endpoint HTTPS, G2, conta Google fictícia e 20 falas humanas para medir intenção/latência e validar escritas/Undo.
+
+## Sessão 28/11/2026 19:58 BRT — smoke de fechamento
+
+- ALT_FEITO: D1–D5 seguem concluídos conforme `PLANO.md`; mantive o congelamento de funcionalidades. Li `plano-forja_EvenRealities.md` e `DoraHacks_EvenRealities.md`; o arquivo prioritário literal `plano-forja_DoraHacks_EvenRealities.md` não existe.
+- Evidência: `timeout 180s env OMP_NUM_THREADS=4 TMPDIR="$PWD/.tmp" npm --prefix app run smoke` — PASSOU 14/14, incluindo Undo, atraso, reply, navegação e saída. Os gates/testes completos mais recentes permanecem em 0 falhas/avisos N3 e 44/44 (18:16 BRT); esta sessão não os repetiu.
+- Tentativa sem ganho mensurável: smoke repetiu a linha de base local; não mede nota do júri, voz humana, OAuth/escritas reais ou Undo no G2. Nenhum score externo ou ganho de rubrica foi inferido. SEC-15/17/32 seguem achados médios aguardando decisão do Davi. G2, endpoint HTTPS, conta Google fictícia e 20 falas humanas seguem pendentes.
+- Restaurei `app/sim_shots/REPORT.md` ao conteúdo versionado após o smoke. Nenhuma feature alterada; sem inscrição, conta, login, aceite, envio, publicação, submissão, commit ou push. O processo do smoke encerrou.
+- Próximo passo concreto: Davi decidir hardening SEC-15/17/32 e fornecer G2, endpoint HTTPS, conta fictícia e 20 falas humanas para validar ações, Undo e voz.
