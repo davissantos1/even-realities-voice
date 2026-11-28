@@ -1,5 +1,13 @@
-MELHOR_SCORE: QA local — smoke 14/14; testes 44/44; build OK; gate N3 0 falhas/0 avisos; segurança sem vazamentos/vulnerabilidades; 3 achados médios confirmados (28/11/2026); sem medida de júri/uso real
-PROXIMO_PASSO: Davi decidir hardening SEC-15/17/32 e fornecer G2, conta de teste e falas humanas para validação real
+MELHOR_SCORE: QA local (28/11/2026 18:16 BRT) — smoke 14/14; testes 44/44; build OK; gate N3 0 falhas/0 avisos; Gitleaks limpo, npm audit 0 vulnerabilidades, Semgrep sem achados; sem medida de júri/uso real
+PROXIMO_PASSO: Obter G2, endpoint HTTPS, conta fictícia e 20 falas humanas; Davi decidir hardening SEC-15/17/32
+
+## Sessão 28/11/2026 18:16 BRT — validação pós-D5
+
+- ALT_FEITO: D1–D5 permanecem concluídos conforme `PLANO.md`; segui `plano-forja_EvenRealities.md` e `DoraHacks_EvenRealities.md`. O arquivo literal `plano-forja_DoraHacks_EvenRealities.md` não existe.
+- Evidência: `OMP_NUM_THREADS=4 TMPDIR="$PWD/.tmp" make test` — 44/44; `make lint` — build OK; `python3 scripts/gate_check.py --full` — N3, 0 falhas/0 avisos; `make security` — Gitleaks sem vazamentos em 205 commits, `npm audit` 0 vulnerabilidades, Semgrep sem achados; `timeout 180s env OMP_NUM_THREADS=4 TMPDIR="$PWD/.tmp" npm --prefix app run smoke` — PASSOU 14/14; `git diff --check` — limpo.
+- QA local reproduz a linha de base, sem medir nota do júri ou ganho adicional. Voz humana, OAuth/escritas reais e Undo no G2 seguem `[NÃO MEDIDO]`; endpoint HTTPS, G2, conta de teste e 20 falas humanas estão pendentes. SEC-15/17/32 continuam riscos médios e aguardam decisão de hardening do Davi. Não inferi score externo.
+- Smoke regenerou `sim_shots/REPORT.md`; restaurei o arquivo pelo conteúdo do `HEAD` e removi bytecodes. Verifiquei ausência de processos do smoke/app; nenhum serviço permaneceu ativo. Sem inscrição, login, aceite, envio, publicação, submissão, commit ou push.
+- Próximo passo concreto: fornecer os insumos ao vivo para medir intenção/latência, escritas e Undo; decidir hardening SEC-15/17/32 antes de uso com credenciais reais.
 
 ## Sessão 28/11/2026 17:07 BRT — revalidação local
 
