@@ -1,4 +1,4 @@
-MELHOR_SCORE: QA local — smoke 14/14; testes 44/44; build OK; gate N3 0 falhas/0 avisos; Gitleaks limpo (198 commits), npm audit 0 vulnerabilidades, Semgrep sem achados (28/11/2026 14:18 BRT); revisão estática: 3 riscos médios condicionais; júri/uso real não medidos
+MELHOR_SCORE: QA local — smoke 14/14; testes 44/44; build OK; gate N3 0 falhas/0 avisos; Gitleaks limpo (199 commits), npm audit 0 vulnerabilidades, Semgrep sem achados (28/11/2026 14:52 BRT); revisão estática: 3 riscos médios condicionais; júri/uso real não medidos
 PROXIMO_PASSO: Davi decidir hardening SEC-15/17/32 e fornecer endpoint HTTPS, G2, conta fictícia e 20 falas humanas para medir voz, escritas e Undo ao vivo
 
 ## Sessão 28/11/2026 07:23 BRT — revalidação local contínua
@@ -1515,3 +1515,11 @@ Após incluir bloqueio para frases corrigidas em português, repeti a suíte: 27
 - Revalidação repetiu a QA local, sem ganho mensurável de rubrica. Não mede OAuth/escrita Google real, voz humana, Undo em G2 ou nota do júri; endpoint HTTPS, G2, conta fictícia e 20 falas humanas continuam ausentes. Nenhum score externo foi inferido.
 - Smoke atualizou `sim_shots/REPORT.md`; vou restaurá-lo ao conteúdo versionado e remover bytecodes gerados. Sem inscrição, login, aceite, envio, publicação, submissão, commit ou push.
 - Próximo passo concreto: Davi decidir hardening SEC-15/17/32 e fornecer os insumos de endpoint, G2, conta fictícia e 20 falas para avaliação ao vivo.
+
+## Sessão 28/11/2026 14:52 BRT — QA contínua
+
+- ALT_FEITO: D1–D5 permanecem concluídos conforme `PLANO.md`; segui `plano-forja_EvenRealities.md` e `DoraHacks_EvenRealities.md`. O plano prioritário literal `plano-forja_DoraHacks_EvenRealities.md` não existe; funcionalidades seguem congeladas.
+- Evidência: `OMP_NUM_THREADS=4 TMPDIR="$PWD/.tmp" make test` — 44/44; `make lint` — build OK; `.venv/bin/python scripts/gate_check.py --full` — N3, 0 falhas/0 avisos; `make security` — Gitleaks sem vazamentos em 199 commits e `npm audit` 0 vulnerabilidades; Semgrep com `XDG_DATA_HOME="$PWD/.tmp/xdg-data" TMPDIR="$PWD/.tmp" semgrep scan --config p/security-audit --config p/owasp-top-ten --error --quiet .` — exit 0, sem achados; `timeout 180s env OMP_NUM_THREADS=4 TMPDIR="$PWD/.tmp" npm --prefix app run smoke` — PASSOU 14/14; `git diff --check` — limpo.
+- Tentativa sem ganho mensurável: QA repetiu a linha de base local, não mediu melhora/piora da rubrica. Não mede voz humana, OAuth/escritas Google reais, Undo no G2 ou nota do júri; endpoint HTTPS, G2, conta fictícia e 20 falas humanas seguem pendentes. Nenhum score externo foi inferido.
+- O smoke gerou `sim_shots/REPORT.md` e bytecodes; restaurei o relatório versionado e removi os caches. A primeira invocação do Semgrep tentou gravar em `~/.semgrep` (somente leitura); a repetição redirecionou os dados ao `.tmp/` e passou. `git diff --check` passou e nenhum processo do app/simulador permaneceu ativo. Sem inscrição, login, aceite, envio, publicação, submissão, commit ou push.
+- Próximo passo concreto: Davi decidir hardening dos riscos SEC-15/17/32 e fornecer endpoint HTTPS, G2, conta Google fictícia e 20 falas humanas para medir voz, escritas e Undo ao vivo.
