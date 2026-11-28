@@ -1,5 +1,13 @@
-MELHOR_SCORE: QA local — smoke 14/14; testes 44/44; build OK; gate N3 0 falhas/0 avisos; segurança sem achados (28/11/2026 06:50 BRT); júri não medido
+MELHOR_SCORE: QA local — smoke 14/14; testes 44/44; build OK; gate N3 0 falhas/0 avisos; segurança sem achados (28/11/2026 07:23 BRT); júri não medido
 PROXIMO_PASSO: Davi fornecer endpoint HTTPS, G2, conta Google fictícia e 20 falas humanas para medir voz, escritas e Undo ao vivo
+
+## Sessão 28/11/2026 07:23 BRT — revalidação local contínua
+
+- ALT_FEITO: D1–D5 continuam concluídos segundo `PLANO.md`; segui `plano-forja_EvenRealities.md`. O plano específico `plano-forja_DoraHacks_EvenRealities.md` não existe. Congelamento funcional mantido.
+- Evidência: `OMP_NUM_THREADS=4 TMPDIR="$PWD/.tmp" make test` — 44/44 (gate 2, STT 8, Node 31, regressões 3); `make lint` — build OK; `.venv/bin/python scripts/gate_check.py --full` — N3, 0 falhas/0 avisos; `make security` — Gitleaks sem vazamentos em 185 commits, `npm audit` 0 vulnerabilidades, Semgrep sem achados; `timeout 150s npm --prefix app run smoke` — PASSOU 14/14.
+- Smoke local/demo não mede voz humana, Google OAuth/escritas reais, Undo no G2 ou nota do júri. Endpoint HTTPS, G2, conta fictícia e 20 falas humanas seguem ausentes; nenhuma métrica externa inferida, sem melhora ou piora funcional medida.
+- Relatório do smoke restaurado, bytecodes removidos, `git diff --check` passou e não ficaram processos do app/simulador ativos. Sem inscrição, conta, login, aceite, envio, publicação, submissão, commit ou push.
+- Próximo passo: Davi fornecer endpoint HTTPS, G2, conta Google fictícia e 20 falas humanas para medir intenção/latência até CONFIRM e validar Undo ao vivo.
 
 ## Sessão 28/11/2026 05:42 BRT — QA local contínua
 
