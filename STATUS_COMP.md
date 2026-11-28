@@ -1,5 +1,13 @@
-MELHOR_SCORE: QA local — smoke 14/14; testes 44/44; build OK; gate N3 0 falhas/0 avisos; segurança: 3 achados médios confirmados (28/11/2026 16:00 BRT); sem medida de júri/uso real
-PROXIMO_PASSO: Davi autorizar hardening SEC-15/17/32; depois regressões TDD e revalidar smoke antes de medir G2/voz/Google reais
+MELHOR_SCORE: QA local — smoke 14/14; testes 44/44; build OK; gate N3 0 falhas/0 avisos; segurança sem vazamentos/vulnerabilidades; 3 achados médios confirmados (28/11/2026 16:00 BRT); sem medida de júri/uso real
+PROXIMO_PASSO: Davi decidir hardening SEC-15/17/32 e fornecer G2, conta de teste e falas humanas para validação real
+
+## Sessão 28/11/2026 16:33 BRT — revalidação local
+
+- ALT_FEITO: D1–D5 permanecem concluídos conforme `PLANO.md`; segui `plano-forja_EvenRealities.md`. O arquivo prioritário literal `plano-forja_DoraHacks_EvenRealities.md` não existe. Funcionalidades congeladas; sem correção de comportamento enquanto SEC-15/17/32 aguardam decisão do Davi.
+- Evidência: `OMP_NUM_THREADS=4 TMPDIR="$PWD/.tmp" make test` — 44/44; `make lint` — build OK; `OMP_NUM_THREADS=4 TMPDIR="$PWD/.tmp" python3 scripts/gate_check.py --full` — N3, 0 falhas/0 avisos; `TMPDIR="$PWD/.tmp" make security` — Gitleaks limpo (202 commits), `npm audit` 0 vulnerabilidades, Semgrep exit 0; `timeout 180s env OMP_NUM_THREADS=4 TMPDIR="$PWD/.tmp" npm --prefix app run smoke` — PASSOU 14/14; `git diff --check` — limpo.
+- A rodada repetiu QA local; não mede voz humana, OAuth/escritas Google reais, Undo no G2 ou nota do júri. Nenhum score externo nem ganho novo de rubrica foi inferido. G2, endpoint HTTPS, conta de teste e 20 falas humanas continuam pendentes; os três achados médios de segurança permanecem confirmados.
+- O smoke gerou `sim_shots/REPORT.md` e bytecodes; restaurei o relatório versionado e removi caches. Nenhum processo da aplicação/simulador ficou ativo. Sem inscrição, conta, login, aceite, envio, publicação, submissão, commit ou push.
+- Próximo passo concreto: decisão do Davi sobre hardening SEC-15/17/32; para medir rubrica com evidência externa, fornecer G2, endpoint HTTPS, conta Google fictícia e 20 comandos humanos.
 
 ## Sessão 28/11/2026 15:26 BRT — revalidação N3
 
