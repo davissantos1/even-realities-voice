@@ -1,4 +1,4 @@
-MELHOR_SCORE: QA local: smoke PASSOU 14/14 + testes 44/44 + build e segurança OK + gate N3 0 falhas/0 avisos (28/11/2026 02:22 BRT; júri não medido)
+MELHOR_SCORE: QA local: smoke PASSOU 14/14 (28/11/2026 03:29 BRT); testes 44/44, build, segurança e gate N3 OK em validações anteriores; júri não medido
 PROXIMO_PASSO: Davi fornecer endpoint HTTPS, G2, conta Google fictícia e 20 falas humanas para validar voz, escritas e Undo ao vivo
 
 ## Sessão 27/11/2026 18:47 BRT — revalidação completa
@@ -1334,6 +1334,13 @@ Após incluir bloqueio para frases corrigidas em português, repeti a suíte: 27
 - O smoke atualizou `app/sim_shots/REPORT.md`; restaurei o artefato gerado ao conteúdo versionado e removi bytecodes temporários de testes. QA local/simulada: nenhum score do júri, voz humana, OAuth/escritas Google reais ou Undo no G2 foi medido; nenhum resultado externo foi inferido e nenhuma tentativa funcional piorou.
 - Nenhuma inscrição, conta, login, aceite, envio, publicação, submissão, commit ou push ocorreu. Próximo passo concreto: Davi fornecer endpoint HTTPS, G2, conta Google fictícia e 20 falas humanas para medir intenção/latência até CONFIRM e validar Undo ao vivo.
 
+
+## Sessão 28/11/2026 03:29 BRT — smoke e auditoria visual
+
+- ALT_FEITO: D1–D5 seguem concluídos; segui `plano-forja_EvenRealities.md`, `PLANO.md` e mantive congelamento funcional.
+- `OMP_NUM_THREADS=4 TMPDIR="$PWD/.tmp" timeout 150s npm --prefix app run smoke` — PASSOU 14/14, Undo confirmado pelo backend, atraso e reply concluídos, saída do sistema reconhecida e zero erros de console. Inspecionei visualmente `sim_shots/01_home.png` e `10_confirm_reply.png`; texto e controles estão legíveis em 576×288, com o brief truncado por reticências dentro da linha.
+- Esta rodada mede somente fluxo demo no simulador; não mede fala humana, OAuth/escrita Google real, Undo no G2 ou nota do júri. Não alterei comportamento; smoke regenerou `sim_shots/REPORT.md`, restaurado ao conteúdo versionado. Nenhum processo do app/simulador permaneceu ativo.
+- Não houve inscrição, login, aceite, envio, publicação, submissão, commit ou push. Próximo passo: Davi fornecer endpoint HTTPS, G2 e conta Google fictícia, além de 20 falas humanas para medir intenção/latência até CONFIRM e validar Undo ao vivo.
 
 ## Sessão 28/11/2026 02:56 BRT — QA final local
 
