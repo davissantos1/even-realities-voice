@@ -1,4 +1,4 @@
-MELHOR_SCORE: QA local: smoke PASSOU 14/14; testes 44/44, build OK e gate N3 (28/11/2026 04:03 BRT); júri não medido
+MELHOR_SCORE: QA local: smoke PASSOU 14/14; testes 44/44, build OK, segurança OK e gate N3 (28/11/2026 04:36 BRT); júri não medido
 PROXIMO_PASSO: Davi fornecer endpoint HTTPS, G2, conta Google fictícia e 20 falas humanas para validar voz, escritas e Undo ao vivo
 
 ## Sessão 27/11/2026 18:47 BRT — revalidação completa
@@ -1357,3 +1357,12 @@ Após incluir bloqueio para frases corrigidas em português, repeti a suíte: 27
 - Não foi medida pontuação do júri, voz humana, OAuth/escrita real ou Undo no G2; endpoint HTTPS, G2, conta teste e falas humanas seguem pendentes. Nenhum score externo foi inferido e nenhuma tentativa funcional piorou.
 - O smoke regenerou `sim_shots/REPORT.md`; restaurei a versão rastreada e removi bytecodes de testes. Nenhum processo do app/simulador permaneceu ativo. Não houve inscrição, aceite, login, envio, publicação, submissão, commit ou push.
 - Próximo passo: Davi fornecer os insumos listados no topo para medir intenção/latência e validar Undo ao vivo.
+
+
+## Sessão 28/11/2026 04:36 BRT — QA local e disponibilidade de insumos
+
+- ALT_FEITO: D1–D5 permanecem concluídos conforme `PLANO.md`; segui o plano Forja disponível e mantive congelamento funcional.
+- Evidência: `OMP_NUM_THREADS=4 TMPDIR="$PWD/.tmp" make test` — 44/44 (gate auxiliar 2/2, STT 8/8, Node 31/31, regressões 3/3); `make lint` — build Vite/TypeScript OK; `make security` — gitleaks sem vazamentos em 180 commits, npm audit 0 vulnerabilidades e Semgrep sem achados; `python3 scripts/gate_check.py --full` — N3, 0 falhas/0 avisos; `timeout 150s env OMP_NUM_THREADS=4 TMPDIR="$PWD/.tmp" npm --prefix app run smoke` — PASSOU 14/14, incluindo Undo, atraso, resposta, voltar e sair; `git diff --check` limpo.
+- Insumos externos ainda ausentes: `NEXTUP_API_URL`, credenciais OAuth, G2, conta Google fictícia e áudio humano; não existe pacote `.ehpk` no diretório do app. Portanto, esta QA local/demo não mede voz humana, integração/escritas Google reais, Undo no hardware ou nota do júri. Nenhum score externo foi inferido e nenhuma tentativa funcional piorou.
+- Relatório do smoke restaurado ao conteúdo rastreado e bytecodes removidos; árvore de trabalho limpa. Nenhum processo da aplicação/simulador permaneceu ativo. Não houve inscrição, login, aceite, envio, publicação, submissão, commit ou push.
+- Próximo passo concreto: Davi fornecer endpoint HTTPS, G2, conta fictícia e 20 falas (10 late, 5 move, 5 reply), para medir intenção/latência até CONFIRM e validar Undo ao vivo; depois gerar/verificar `.ehpk` no ambiente de distribuição permitido.
