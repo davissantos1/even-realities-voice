@@ -1,4 +1,4 @@
-MELHOR_SCORE: QA local: smoke PASSOU 14/14 + gate N3 0 falhas/0 avisos (28/11/2026 02:00 UTC; júri não medido)
+MELHOR_SCORE: QA local: smoke PASSOU 14/14 + testes 44/44 + gate N3 0 falhas/0 avisos (28/11/2026 02:33 UTC; júri não medido)
 PROXIMO_PASSO: Davi fornecer endpoint HTTPS, G2, conta Google fictícia e 20 falas humanas para validar voz, escritas e Undo ao vivo
 
 ## Sessão 27/11/2026 18:47 BRT — revalidação completa
@@ -1288,3 +1288,11 @@ Após incluir bloqueio para frases corrigidas em português, repeti a suíte: 27
 - Smoke modificou somente `sim_shots/REPORT.md` (timestamp/IDs); restaurei o relatório versionado. Verificação de `NEXTUP_API_URL`, `GOOGLE_CLIENT_ID` e `GOOGLE_CLIENT_SECRET` encontrou os nomes ausentes do ambiente; não há áudio WAV/MP3/FLAC em `app`/`server`.
 - A validação é local/simulada: não mede fala humana, OAuth/escritas Google reais, Undo no G2 ou pontuação do júri. Nenhum score externo foi inferido. Nenhuma inscrição, conta, login, aceite, envio, publicação, submissão, commit ou push ocorreu.
 - Próximo passo concreto: Davi fornecer endpoint HTTPS, G2, conta fictícia e 20 falas (10 late, 5 move, 5 reply), medir intenção/latência até CONFIRM e validar Undo ao vivo.
+
+## Sessão 27/11/2026 23:33 BRT — revalidação final local
+
+- ALT_FEITO: D1–D5 permanecem concluídos conforme `PLANO.md`; conferi `plano-forja_EvenRealities.md` e mantive congelamento de funcionalidades.
+- Evidência: `python3 scripts/gate_check.py --full` — N3, 0 falhas/0 avisos; `OMP_NUM_THREADS=4 TMPDIR="$PWD/.tmp" make test` — auxiliares 2/2, STT 8/8, Node 31/31 e retry 3/3 (44/44); `make lint` — build TypeScript/Vite OK; `make security` — gitleaks sem achados em 171 commits, npm audit 0 vulnerabilidades, Semgrep sem achados; `timeout 150s env OMP_NUM_THREADS=4 TMPDIR="$PWD/.tmp" npm --prefix app run smoke` — PASSOU 14/14; `git diff --check` passou.
+- O smoke alterou `sim_shots/REPORT.md`; restaurei o conteúdo versionado e removi bytecodes gerados. Árvore de trabalho limpa após a restauração; processos do smoke encerraram.
+- QA local/simulada: nenhum score do júri, OAuth/escrita real, voz humana ou Undo no G2 foi medido; endpoint HTTPS, G2, conta fictícia e falas humanas seguem indisponíveis. Nenhum resultado externo foi inferido e nenhuma feature foi alterada.
+- Nenhuma inscrição, conta, login, aceite, envio, publicação, submissão, commit ou push ocorreu. Próximo passo concreto: Davi fornecer endpoint HTTPS, G2 e conta fictícia, gravar 20 falas (10 late, 5 move, 5 reply), medir intenção/latência até CONFIRM e validar Undo ao vivo.

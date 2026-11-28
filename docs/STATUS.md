@@ -58,3 +58,12 @@ Regra: toda afirmação de resultado traz o comando e a data entre crases, ou o 
 - `timeout 150s env OMP_NUM_THREADS=4 TMPDIR="$PWD/.tmp" npm --prefix app run smoke`: simulador oficial PASSOU 14/14. `git diff --check`: limpo.
 - Corrigida navegação e consistência de estado durante retries concorrentes; evidência e limites em `docs/reviews/2026-11-27_refresh-retry.md`. A validação simula bridge/rede: G2 físico, OAuth/escritas Google reais, voz humana e pontuação do júri seguem `[NÃO MEDIDO]`.
 
+
+
+## Revalidação — 2026-11-27 23:33 BRT
+
+- `OMP_NUM_THREADS=4 TMPDIR="$PWD/.tmp" make test`: auxiliares 2/2, STT 8/8, Node 31/31, retry 3/3 (44/44).
+- `OMP_NUM_THREADS=4 TMPDIR="$PWD/.tmp" make lint`: build TypeScript/Vite OK.
+- `OMP_NUM_THREADS=4 TMPDIR="$PWD/.tmp" make security`: gitleaks sem achados em 171 commits, `npm audit` 0 vulnerabilidades, Semgrep sem achados.
+- `python3 scripts/gate_check.py --full`: N3, 0 falhas/0 avisos. `timeout 150s env OMP_NUM_THREADS=4 TMPDIR="$PWD/.tmp" npm --prefix app run smoke`: simulador oficial PASSOU 14/14. `git diff --check`: limpo.
+- QA simulada; voz humana, OAuth/escritas Google reais, Undo no G2 e nota do júri `[NÃO MEDIDO]`.
