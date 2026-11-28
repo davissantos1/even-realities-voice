@@ -1,4 +1,4 @@
-MELHOR_SCORE: QA local — smoke 14/14; testes 44/44; build OK; N3 0 falhas/0 avisos; security limpo (28/11/2026 12:27 BRT); júri/uso real não medidos
+MELHOR_SCORE: QA local — smoke 14/14; testes 44/44; build OK; N3 0 falhas/0 avisos; Gitleaks limpo (195 commits), npm audit 0 vulnerabilidades, Semgrep sem achados (28/11/2026 13:01 BRT); júri/uso real não medidos
 PROXIMO_PASSO: Davi fornecer endpoint HTTPS, G2, conta Google fictícia e 20 falas humanas para medir voz, escritas e Undo ao vivo
 
 ## Sessão 28/11/2026 07:23 BRT — revalidação local contínua
@@ -1483,3 +1483,11 @@ Após incluir bloqueio para frases corrigidas em português, repeti a suíte: 27
 - QA local/simulada não mede voz humana, OAuth/escritas reais, Undo no G2 ou nota do júri. Endpoint HTTPS, G2, conta fictícia e 20 falas humanas continuam pendentes; nenhum score externo ou ganho/perda funcional foi inferido.
 - Smoke gerou `sim_shots/REPORT.md` e testes geraram bytecodes; restaurei o relatório versionado e removi os caches. `git diff --check` passou e a árvore ficou limpa após as checagens. Sem inscrição, conta, login, aceite, envio, publicação, submissão, commit ou push.
 - Próximo passo: Davi fornecer endpoint HTTPS, G2, conta Google fictícia e 20 falas humanas para medir intenção/latência até CONFIRM, testar escrita fictícia e validar Undo ao vivo.
+
+## Sessão 28/11/2026 13:01 BRT — revalidação local contínua
+
+- ALT_FEITO: D1–D5 seguem concluídos conforme `PLANO.md`; segui `plano-forja_EvenRealities.md`. O arquivo prioritário literal `plano-forja_DoraHacks_EvenRealities.md` não existe; mantive congelamento funcional.
+- Evidência: `OMP_NUM_THREADS=4 TMPDIR="$PWD/.tmp" make test` — 44/44; `make lint` — build Vite/TypeScript OK; `.venv/bin/python scripts/gate_check.py --full` — N3, 0 falhas/0 avisos; `make security` — Gitleaks sem vazamentos em 195 commits, `npm audit` 0 vulnerabilidades, Semgrep sem achados; `timeout 180s env OMP_NUM_THREADS=4 TMPDIR="$PWD/.tmp" npm --prefix app run smoke` — PASSOU 14/14.
+- QA local/simulada não mede voz humana, OAuth/escritas reais, Undo no G2 ou nota do júri. Endpoint HTTPS, G2, conta de teste e 20 falas humanas seguem pendentes; nenhum score externo foi inferido nem houve melhora/piora funcional mensurada.
+- Smoke alterou `sim_shots/REPORT.md`; restaurei-o pelo blob do `HEAD` (o índice `.git` é somente leitura) e removi bytecodes gerados. `git diff --check` passou e não ficaram processos do app/simulador ativos. Sem inscrição, conta, login, aceite, envio, publicação, submissão, commit ou push.
+- Próximo passo: Davi fornecer endpoint HTTPS, G2, conta Google fictícia e 20 falas humanas para medir intenção/latência até CONFIRM e validar Undo ao vivo.
