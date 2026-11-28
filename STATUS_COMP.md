@@ -1,5 +1,5 @@
-MELHOR_SCORE: QA local — smoke 14/14; testes 44/44; build OK; N3 0 falhas/0 avisos; Gitleaks limpo (195 commits), npm audit 0 vulnerabilidades, Semgrep sem achados (28/11/2026 13:01 BRT); júri/uso real não medidos
-PROXIMO_PASSO: Davi fornecer endpoint HTTPS, G2, conta Google fictícia e 20 falas humanas para medir voz, escritas e Undo ao vivo
+MELHOR_SCORE: QA local — smoke 14/14; testes 44/44; build OK; gate N3 0 falhas/0 avisos; Gitleaks limpo (196 commits), npm audit 0 vulnerabilidades, Semgrep sem achados (28/11/2026 13:36 BRT); revisão estática: 3 riscos médios condicionais; júri/uso real não medidos
+PROXIMO_PASSO: Davi decidir hardening local de idempotência/CONFIRM/limites antes de qualquer uso real; faltam endpoint HTTPS, G2, conta fictícia e 20 falas humanas para medir voz e escritas
 
 ## Sessão 28/11/2026 07:23 BRT — revalidação local contínua
 
@@ -1491,3 +1491,11 @@ Após incluir bloqueio para frases corrigidas em português, repeti a suíte: 27
 - QA local/simulada não mede voz humana, OAuth/escritas reais, Undo no G2 ou nota do júri. Endpoint HTTPS, G2, conta de teste e 20 falas humanas seguem pendentes; nenhum score externo foi inferido nem houve melhora/piora funcional mensurada.
 - Smoke alterou `sim_shots/REPORT.md`; restaurei-o pelo blob do `HEAD` (o índice `.git` é somente leitura) e removi bytecodes gerados. `git diff --check` passou e não ficaram processos do app/simulador ativos. Sem inscrição, conta, login, aceite, envio, publicação, submissão, commit ou push.
 - Próximo passo: Davi fornecer endpoint HTTPS, G2, conta Google fictícia e 20 falas humanas para medir intenção/latência até CONFIRM e validar Undo ao vivo.
+
+## Sessão 28/11/2026 13:36 BRT — QA + auditoria completa de segurança
+
+- ALT_FEITO: D1–D5 continuam concluídos conforme `PLANO.md`; segui `plano-forja_EvenRealities.md`. O plano prioritário literal `plano-forja_DoraHacks_EvenRealities.md` não existe. Mantive o congelamento funcional.
+- Evidência: `OMP_NUM_THREADS=4 TMPDIR="$PWD/.tmp" make test` — 44/44; `make lint` — build OK; `python3 scripts/gate_check.py --full` — N3, 0 falhas/0 avisos; `make security` — Gitleaks sem vazamentos em 196 commits, `npm audit` 0 vulnerabilidades, Semgrep sem achados; smoke oficial — PASSOU 14/14; `git diff --check` — limpo.
+- Auditoria completa (skill `seguranca`): sem achados nos blocos A/B; achados médios condicionais: SEC-15, `/api/action` aceita enfileirar múltiplas ações idênticas sem idempotência (teste local tentou 20 e todas foram aceitas; todas foram desfeitas antes da execução); SEC-17, a confirmação existe só na UI e não é verificada pelo backend, então um processo local pode chamar `/api/action` diretamente; SEC-32, `/api/state` pode disparar chamada LLM paga sem rate limit/teto de gasto, e `/api/stt` não limita concorrência. A exposição é limitada ao servidor loopback e allowlist CORS; nenhum achado alto/crítico. N/A: RLS, upload, webhooks de pagamento e multiusuário. HTTPS/hardware/OAuth real não verificados.
+- QA local/simulada não mede voz humana, OAuth/escritas reais, Undo no G2 ou nota do júri. Endpoint HTTPS, G2, conta fictícia e 20 falas humanas seguem ausentes; nenhum score externo foi inferido. Não alterei funcionalidades nem corrigi os riscos nesta sessão, para preservar o congelamento e registrar a revisão antes de qualquer decisão de hardening.
+- Relatório gerado pelo smoke restaurado, bytecodes removidos, `git diff --check` passou e não ficaram processos do app/simulador ativos. Sem inscrição, conta, login, aceite, envio, publicação, submissão, commit ou push. Próximo passo: Davi decidir hardening de idempotência/confirmação/limites antes de uso real e fornecer insumos para a avaliação ao vivo.
