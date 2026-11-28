@@ -1,4 +1,4 @@
-MELHOR_SCORE: QA local — smoke 14/14; testes 44/44; build OK; gate N3 0 falhas/0 avisos; Gitleaks limpo (197 commits), npm audit 0 vulnerabilidades, Semgrep sem achados (28/11/2026 13:44 BRT); revisão estática: 3 riscos médios condicionais; júri/uso real não medidos
+MELHOR_SCORE: QA local — smoke 14/14; testes 44/44; build OK; gate N3 0 falhas/0 avisos; Gitleaks limpo (198 commits), npm audit 0 vulnerabilidades, Semgrep sem achados (28/11/2026 14:18 BRT); revisão estática: 3 riscos médios condicionais; júri/uso real não medidos
 PROXIMO_PASSO: Davi decidir hardening SEC-15/17/32 e fornecer endpoint HTTPS, G2, conta fictícia e 20 falas humanas para medir voz, escritas e Undo ao vivo
 
 ## Sessão 28/11/2026 07:23 BRT — revalidação local contínua
@@ -1507,3 +1507,11 @@ Após incluir bloqueio para frases corrigidas em português, repeti a suíte: 27
 - Tentativa sem ganho mensurável: revalidação local confirmou os mesmos resultados já registrados; não é medida da rubrica/júri, voz humana, OAuth/escritas Google reais ou Undo no G2. `NEXTUP_API_URL`, `GOOGLE_CLIENT_ID` e `GOOGLE_CLIENT_SECRET` ausentes; nenhuma amostra humana disponível. Não inferi melhora/piora de score externo.
 - Smoke gerou `sim_shots/REPORT.md`; restaurei o arquivo versionado e removi bytecodes. Não ficaram processos da aplicação/simulador ativos. Sem inscrição, conta, login, aceite, envio, publicação, submissão, commit ou push.
 - Próximo passo concreto: Davi decidir hardening dos riscos SEC-15/17/32 e fornecer endpoint HTTPS, G2, conta Google fictícia e 20 falas humanas para medir voz, escritas e Undo ao vivo.
+
+## Sessão 28/11/2026 14:18 BRT — revalidação N3
+
+- ALT_FEITO: D1–D5 continuam concluídos; segui `plano-forja_EvenRealities.md` e a ordem de `PLANO.md`. O arquivo prioritário literal `plano-forja_DoraHacks_EvenRealities.md` não existe. Mantive congelamento funcional: SEC-15/17/32 seguem aguardando decisão do Davi.
+- Evidência: `OMP_NUM_THREADS=4 TMPDIR="$PWD/.tmp" make test` — 44/44 (2 gate, 8 STT, 31 Node, 3 regressões); `make lint` — build OK; `python3 scripts/gate_check.py --full` — N3, 0 falhas/0 avisos; `make security` — Gitleaks sem vazamentos em 198 commits, `npm audit` 0 vulnerabilidades, Semgrep sem achados; `timeout 180s env OMP_NUM_THREADS=4 TMPDIR="$PWD/.tmp" npm --prefix app run smoke` — PASSOU 14/14.
+- Revalidação repetiu a QA local, sem ganho mensurável de rubrica. Não mede OAuth/escrita Google real, voz humana, Undo em G2 ou nota do júri; endpoint HTTPS, G2, conta fictícia e 20 falas humanas continuam ausentes. Nenhum score externo foi inferido.
+- Smoke atualizou `sim_shots/REPORT.md`; vou restaurá-lo ao conteúdo versionado e remover bytecodes gerados. Sem inscrição, login, aceite, envio, publicação, submissão, commit ou push.
+- Próximo passo concreto: Davi decidir hardening SEC-15/17/32 e fornecer os insumos de endpoint, G2, conta fictícia e 20 falas para avaliação ao vivo.
