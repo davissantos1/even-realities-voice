@@ -1,4 +1,4 @@
-MELHOR_SCORE: QA local em 28/11/2026 22:11 BRT — smoke 14/14; sem medida de júri/uso real
+MELHOR_SCORE: QA local em 29/11/2026 01:43 UTC — smoke 14/14 (última evidência 28/11 22:11 BRT); sem medida de júri/uso real
 PROXIMO_PASSO: Davi decidir hardening SEC-15/17/32 e fornecer G2, endpoint HTTPS, conta fictícia e 20 falas humanas
 
 ## Sessão 28/11/2026 21:05 BRT — smoke final disponível
@@ -1630,3 +1630,11 @@ Após incluir bloqueio para frases corrigidas em português, repeti a suíte: 27
 - Tentativa sem ganho mensurável: a rodada confirma apenas a demo no simulador; não mede júri, voz humana, OAuth/escrita Google real nem Undo no G2. Nenhum score externo ou ganho de rubrica foi inferido. G2, endpoint HTTPS, conta fictícia e 20 falas humanas seguem pendentes; SEC-15/17/32 aguardam decisão do Davi.
 - Smoke encerrado; nenhuma feature refeita ou alterada. Sem inscrição, login, aceite, envio, publicação, submissão, commit ou push.
 - Próximo passo concreto: Davi decidir hardening SEC-15/17/32 e fornecer os insumos ao vivo listados em `DAVI_ACAO.md`.
+
+
+## Sessão 28/11/2026 22:43 BRT — conferência de continuidade
+
+- ALT_FEITO: D1–D5 seguem concluídos; conferi `STATUS_COMP.md`, `PLANO.md`, `plano-forja_EvenRealities.md` e o diário `DoraHacks_EvenRealities.md`. O arquivo literal `plano-forja_DoraHacks_EvenRealities.md` não existe.
+- Estado local: árvore de trabalho limpa e `git diff --check` sem saída. Não rodei smoke porque a última execução passou 14/14 às 22:11 BRT e não houve mudança funcional.
+- Sem ganho mensurável nesta sessão; smoke demo não mede voz humana, Google real, G2 ou nota do júri. Mantido congelamento funcional. Não houve inscrição, login, aceite, envio, publicação, submissão, commit ou push.
+- Próximo passo concreto: Davi decidir hardening SEC-15/17/32 e fornecer os insumos listados em `DAVI_ACAO.md`.
