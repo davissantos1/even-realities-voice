@@ -1,5 +1,5 @@
 MELHOR_SCORE: QA local em 29/11/2026 02:35 BRT — smoke 14/14; sem medição de júri/uso real
-PROXIMO_PASSO: Davi decidir hardening SEC-15/17/32 e fornecer G2, endpoint HTTPS, conta fictícia e 20 falas humanas
+PROXIMO_PASSO: Aguardar decisão de hardening SEC-15/17/32 e insumos ao vivo do Davi; sem eles, nenhuma métrica adicional é medível
 
 ## Sessão 28/11/2026 23:16 BRT — QA final
 
@@ -1670,3 +1670,9 @@ Após incluir bloqueio para frases corrigidas em português, repeti a suíte: 27
 - A rodada mede apenas a demo no simulador; não mede nota do júri, OAuth/escritas Google reais, voz humana ou Undo no G2. Nenhum ganho de rubrica ou score externo foi inferido. SEC-15/17/32 aguardam decisão do Davi; G2, endpoint HTTPS, conta de teste e 20 falas humanas continuam pendentes.
 - Nenhuma inscrição, conta, login, aceite, envio, publicação, submissão, commit ou push ocorreu. Smoke encerrado; nenhum processo da aplicação foi deixado ativo.
 - Próximo passo concreto: Davi decidir hardening SEC-15/17/32 e fornecer os insumos ao vivo já listados em `DAVI_ACAO.md`.
+## Sessão 29/11/2026 03:07 BRT — continuidade e checagem de pendências
+
+- ALT_FEITO: D1–D5 seguem concluídos; li `PLANO.md`, `plano-forja_EvenRealities.md`, este status, `DAVI_ACAO.md` e o diário `DoraHacks_EvenRealities.md`. O plano solicitado `plano-forja_DoraHacks_EvenRealities.md` não existe; usei o plano Forja disponível. Nenhuma etapa concluída foi refeita.
+- Sem novo ganho medido: não chegou decisão de hardening nem G2, endpoint HTTPS, conta Google fictícia ou 20 falas humanas. A última evidência local continua sendo smoke 14/14 em 02:35 BRT; ela mede apenas a demo do simulador, não a rubrica/júri, OAuth/escritas reais, voz humana ou Undo no G2. Não repeti smoke nem inventei score.
+- Evidência de estado: `DAVI_ACAO.md` ainda lista as decisões/insumos como pendentes; a árvore estava limpa ao iniciar esta checagem. Não houve alteração de produto ou processo iniciado.
+- Próximo passo concreto: Davi decidir o hardening SEC-15/17/32 e fornecer os insumos ao vivo listados em `DAVI_ACAO.md`; então executar as regressões antes de qualquer correção e medir as lacunas da rubrica. Sem inscrição, login, aceite, envio, publicação, submissão, commit ou push.
