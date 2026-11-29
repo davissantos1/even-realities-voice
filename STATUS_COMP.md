@@ -1,5 +1,5 @@
-MELHOR_SCORE: QA local 29/11/2026 00:23 BRT — testes 44/44, build OK, gates N3 0/0, segurança sem achados; smoke 14/14; pacote .ehpk gerado 29/11 00:57 BRT com endpoint placeholder (não distribuível); sem medida de júri/uso real
-PROXIMO_PASSO: Davi fornecer endpoint HTTPS, G2, conta fictícia e 20 falas; decidir hardening SEC-15/17/32
+MELHOR_SCORE: QA local em 29/11/2026 01:31 BRT — smoke 14/14; sem medição de júri/uso real
+PROXIMO_PASSO: Davi decidir hardening SEC-15/17/32 e fornecer insumos de validação ao vivo de DAVI_ACAO.md
 
 ## Sessão 28/11/2026 23:16 BRT — QA final
 
@@ -1654,3 +1654,11 @@ Após incluir bloqueio para frases corrigidas em português, repeti a suíte: 27
 - Resultado: repetição da linha de base da demo; não mede nota do júri, OAuth/escrita Google real, voz humana ou Undo no G2. Nenhum ganho de rubrica/score externo inferido. SEC-15/17/32 aguardam decisão do Davi; G2, endpoint HTTPS, conta Google fictícia e 20 falas humanas continuam pendentes.
 - Sem inscrição, conta, login, aceite, envio, publicação, submissão, commit ou push.
 - Próximo passo: Davi decidir hardening e fornecer os insumos ao vivo listados em `DAVI_ACAO.md`.
+
+## Sessão 29/11/2026 01:31 BRT — smoke de continuidade
+
+- ALT_FEITO: D1–D5 permanecem concluídos conforme `PLANO.md`; segui `plano-forja_EvenRealities.md` e o diário de validação.
+- Evidência: `timeout 180s env OMP_NUM_THREADS=4 TMPDIR="$PWD/.tmp" npm --prefix app run smoke` — PASSOU 14/14. `git diff --check` — limpo após restaurar o relatório gerado ao HEAD.
+- A repetição confirma apenas a demo no simulador; não mede nota do júri, OAuth/escrita real, voz humana ou Undo no G2. Nenhum ganho foi inferido. SEC-15/17/32 aguardam decisão do Davi; G2, endpoint HTTPS, conta fictícia e 20 falas seguem pendentes.
+- Nenhum processo do smoke/app/simulador/backend permaneceu ativo. Sem inscrição, login, aceite, envio, publicação, submissão, commit ou push.
+- Próximo passo: Davi decidir o hardening e fornecer os insumos ao vivo listados em `DAVI_ACAO.md`.
