@@ -24,6 +24,6 @@ NextUp mostra no Even G2 um cartão com a próxima reunião e um brief curto, ou
 - Captura de voz e STT local estão implementados, mas não há ainda avaliação com 20 falas reais nem métrica de precisão/latência.
 - Validado no simulador, sem teste em hardware G2 físico.
 
-**Código:** [DAVI]  
-**Vídeo (≤3 min):** [DAVI]  
+**Código:** https://github.com/davissantos1/even-realities-voice  
+**Vídeo (≤3 min):** arquivo `demo/NextUp_demo.mp4` (1m35s, no repo); subir no YouTube como não listado e colar o link  
 **Feature requests:** ver `app/README.md` (cinco itens).
