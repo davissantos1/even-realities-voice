@@ -278,6 +278,7 @@ async function endVoice() {
     if (intent.type === 'late') await confirm(`Voice heard: "${clip(response.text, 38)}"\nTell ${st.next?.people.length || 0} people you are ${intent.minutes} min late?`, intent)
     else if (intent.type === 'move') await confirm(`Voice heard: "${clip(response.text, 38)}"\nMove meeting to ${intent.targetTime}?`, intent)
     else if (intent.type === 'reply') await confirm(`Voice heard: "${clip(response.text, 38)}"\nReply to ${st.inbox[mailIdx]?.from.split(' ')[0]}:\n"${intent.text}"`, intent)
+    else if (intent.type === 'archive') await confirm(`Voice heard: "${clip(response.text, 38)}"\nArchive "${clip(st.inbox[mailIdx]?.subject || 'this email', 32)}"?`, intent)
     console.log('[nextup] voice confirm visible', {
       releaseToConfirmMs: Math.round(performance.now() - releasedAt),
       intentType: intent.type,

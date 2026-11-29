@@ -1,4 +1,4 @@
-MELHOR_SCORE: QA local em 29/11/2026 02:35 BRT — smoke 14/14; sem medição de júri/uso real
+MELHOR_SCORE: QA local em 29/11/2026 03:44 BRT — make test 46/46, build OK, smoke 14/14; sem medição de júri/uso real
 PROXIMO_PASSO: Aguardar decisão de hardening SEC-15/17/32 e insumos ao vivo do Davi; sem eles, nenhuma métrica adicional é medível
 
 ## Sessão 28/11/2026 23:16 BRT — QA final
@@ -1676,3 +1676,14 @@ Após incluir bloqueio para frases corrigidas em português, repeti a suíte: 27
 - Sem novo ganho medido: não chegou decisão de hardening nem G2, endpoint HTTPS, conta Google fictícia ou 20 falas humanas. A última evidência local continua sendo smoke 14/14 em 02:35 BRT; ela mede apenas a demo do simulador, não a rubrica/júri, OAuth/escritas reais, voz humana ou Undo no G2. Não repeti smoke nem inventei score.
 - Evidência de estado: `DAVI_ACAO.md` ainda lista as decisões/insumos como pendentes; a árvore estava limpa ao iniciar esta checagem. Não houve alteração de produto ou processo iniciado.
 - Próximo passo concreto: Davi decidir o hardening SEC-15/17/32 e fornecer os insumos ao vivo listados em `DAVI_ACAO.md`; então executar as regressões antes de qualquer correção e medir as lacunas da rubrica. Sem inscrição, login, aceite, envio, publicação, submissão, commit ou push.
+
+## Sessão 29/11/2026 03:44 BRT — A1 e A4 (robustez)
+
+- ALT_FEITO: A1 — parser de voz em inglês mapeia `archive` para ação confirmável vinculada ao e-mail atual; sem `mailId` falha fechado. UI apresenta confirmação antes da ação. Teste regressivo em `server/test/google.test.mjs`.
+- ALT_FEITO: A2 — já entregue em D4; README e FEATURE_REQUESTS presentes, e empacotamento `.ehpk` já registrado em 29/11 00:57 BRT. Não refiz a etapa.
+- ALT_FEITO: A3 — já entregue em D5; `VIDEO_ROTEIRO.md` e `SUBMISSAO.md` presentes. Não refiz a etapa.
+- ALT_FEITO: A4 — mapeamento tolera listas malformadas do Google e payload de thread ausente, produzindo agenda vazia/cartão seguro. Teste regressivo adicionado; teste vermelho confirmado antes da correção.
+- ALT_ESGOTADO: 29/11/2026 — A1–A4 concluídos.
+- Evidência: `OMP_NUM_THREADS=4 TMPDIR="$PWD/.tmp" make test` — 46/46; `make lint` — build TypeScript/Vite OK; `timeout 180s env OMP_NUM_THREADS=4 TMPDIR="$PWD/.tmp" npm --prefix app run smoke` — PASSOU 14/14; `python3 scripts/gate_check.py --full` — N3, 0 falhas/0 avisos; `make security` — Gitleaks limpo (222 commits), npm audit 0 vulnerabilidades, Semgrep sem falhas; `git diff --check` — limpo. Smoke report gerado foi restaurado ao HEAD e caches de teste removidos.
+- QA local apenas; sem nova medição da rubrica, voz humana, Google real ou G2. Nenhuma inscrição, conta, login, aceite, envio, publicação, submissão, commit ou push.
+- Próximo passo concreto: aguardar decisão SEC-15/17/32 e insumos do `DAVI_ACAO.md` para validação ao vivo.

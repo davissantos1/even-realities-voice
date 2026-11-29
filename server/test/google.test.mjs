@@ -145,6 +145,11 @@ test('voice reply preserves negative wording in the message body', () => {
   assert.deepEqual(parseVoiceIntent("reply: I don't agree with that change", { mailId: 'm1' }), { type: 'reply', id: 'm1', text: "I don't agree with that change" })
 })
 
+test('voice archive maps to a confirmable action for the current email', () => {
+  assert.deepEqual(parseVoiceIntent('archive', { mailId: 'thread-1' }), { type: 'archive', id: 'thread-1' })
+  assert.equal(parseVoiceIntent('archive', {}), null)
+})
+
 test('voice parser accepts Portuguese late, move, and reply phrases', () => {
   assert.deepEqual(parseVoiceIntent('vou chegar quinze minutos atrasado', { eventId: 'evt-1' }), { type: 'late', eventId: 'evt-1', minutes: 15 })
   assert.deepEqual(parseVoiceIntent('mover a reunião para 15h30', { eventId: 'evt-1', eventTime: '14:30' }), { type: 'move', eventId: 'evt-1', deltaMin: 60, targetTime: '15:30' })
@@ -258,4 +263,14 @@ test('maps official Calendar events.list and Gmail messages.list/thread response
 
 test('returns empty agenda and inbox for empty official list responses', () => {
   assert.deepEqual(mapGoogleState({ items: [] }, { messages: [] }), { provider: 'google', next: null, inbox: [] })
+})
+
+test('malformed Google list and thread payloads degrade to empty or safe cards', () => {
+  assert.deepEqual(mapGoogleState({ items: {} }, { messages: {} }), { provider: 'google', next: null, inbox: [] })
+  const state = mapGoogleState({ items: null }, { messages: [{ id: 'm1' }] }, { m1: { payload: null } })
+  assert.equal(state.next, null)
+  assert.deepEqual(state.inbox[0], { id: 'm1', from: 'Unknown sender', subject: '(no subject)', gist: '', drafts: ['Thanks, I will take a look.', 'That works for me.', 'Could you share a little more detail?'] })
+  const nested = mapGoogleState({ items: [{ id: 'evt-1', start: { dateTime: '2026-11-24T10:00:00Z' }, attendees: {} }] }, { messages: [{ id: 'm2' }] }, { m2: { payload: { headers: {} } } })
+  assert.deepEqual(nested.next.people, [])
+  assert.equal(nested.inbox[0].from, 'Unknown sender')
 })

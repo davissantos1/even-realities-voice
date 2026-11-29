@@ -110,7 +110,10 @@ async function state() {
 
 // Keep API decoding pure so official-shaped fixtures exercise the same mapping as live responses.
 export function mapGoogleState(eventsResponse, messagesResponse, threadsById = {}) {
-  const event = (eventsResponse.items || []).find(e => e.status !== 'cancelled')
+  const events = Array.isArray(eventsResponse?.items) ? eventsResponse.items : []
+  const messages = Array.isArray(messagesResponse?.messages) ? messagesResponse.messages : []
+  const threads = threadsById && typeof threadsById === 'object' ? threadsById : {}
+  const event = events.find(e => e && typeof e === 'object' && e.status !== 'cancelled')
   const next = event ? {
     id: event.id,
     title: event.summary || '(untitled event)',
@@ -119,12 +122,12 @@ export function mapGoogleState(eventsResponse, messagesResponse, threadsById = {
     allDay: Boolean(event.start?.date && !event.start?.dateTime),
     location: event.location || '',
     joinUrl: event.hangoutLink || event.conferenceData?.entryPoints?.find(p => p.entryPointType === 'video')?.uri || '',
-    people: (event.attendees || []).map(a => (a.displayName || a.email || '').split(/[ @]/)[0]).filter(Boolean),
+    people: (Array.isArray(event.attendees) ? event.attendees : []).filter(a => a && typeof a === 'object').map(a => (a.displayName || a.email || '').split(/[ @]/)[0]).filter(Boolean),
     brief: 'Review the latest messages with meeting participants.',
   } : null
-  const inbox = (messagesResponse.messages || []).slice(0, 3).map(m => {
-    const thread = threadsById[m.id] || {}
-    const headers = thread.payload?.headers || []
+  const inbox = messages.slice(0, 3).filter(m => m && typeof m === 'object').map(m => {
+    const thread = threads[m.id] && typeof threads[m.id] === 'object' ? threads[m.id] : {}
+    const headers = Array.isArray(thread.payload?.headers) ? thread.payload.headers : []
     const header = name => headers.find(h => h.name?.toLowerCase() === name.toLowerCase())?.value || ''
     return { id: m.threadId || m.id, from: header('From') || 'Unknown sender', subject: header('Subject') || '(no subject)', gist: thread.snippet || '', drafts: ['Thanks, I will take a look.', 'That works for me.', 'Could you share a little more detail?'] }
   })
@@ -216,6 +219,7 @@ export function parseVoiceIntent(raw, { eventId, eventTime, mailId } = {}) {
   // cancellation signal when interpreting calendar actions below.
   const reply = text.match(/^\s*(?:reply|responder)(?:\s*:\s*|\s+)(.{1,65})$/i)
   if (reply && mailId && reply[1].trim()) return { type: 'reply', id: mailId, text: reply[1].trim() }
+  if (/^archive$/i.test(text) && mailId) return { type: 'archive', id: mailId }
   // Speech recognition can preserve the action words while missing a nearby
   // negation or correction. Fail closed instead of asking to confirm a stale intent.
   if (/\b(?:not|never|don't|do not|no longer|nunca|não|nao)\b/i.test(text)) return null
