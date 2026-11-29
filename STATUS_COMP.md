@@ -1,4 +1,4 @@
-MELHOR_SCORE: QA local 28/11/2026 23:16 BRT — testes 44/44, build OK, gates N3 0/0, segurança sem achados, smoke 14/14; sem medida de júri/uso real
+MELHOR_SCORE: QA local 28/11/2026 23:50 BRT — testes 44/44, build OK, gates N3 0/0, segurança sem achados; smoke 14/14; sem medida de júri/uso real
 PROXIMO_PASSO: Davi decidir hardening SEC-15/17/32 e fornecer G2, endpoint HTTPS, conta fictícia e 20 falas humanas
 
 ## Sessão 28/11/2026 23:16 BRT — QA final
@@ -1646,3 +1646,11 @@ Após incluir bloqueio para frases corrigidas em português, repeti a suíte: 27
 - Estado local: árvore de trabalho limpa e `git diff --check` sem saída. Não rodei smoke porque a última execução passou 14/14 às 22:11 BRT e não houve mudança funcional.
 - Sem ganho mensurável nesta sessão; smoke demo não mede voz humana, Google real, G2 ou nota do júri. Mantido congelamento funcional. Não houve inscrição, login, aceite, envio, publicação, submissão, commit ou push.
 - Próximo passo concreto: Davi decidir hardening SEC-15/17/32 e fornecer os insumos listados em `DAVI_ACAO.md`.
+
+## Sessão 28/11/2026 23:50 BRT — smoke de continuidade
+
+- ALT_FEITO: D1–D5 seguem concluídos; nenhuma etapa refeita e nenhuma mudança funcional. Segui `plano-forja_EvenRealities.md`, o diário de validação e a ordem de `PLANO.md`.
+- Evidência: `timeout 180s env OMP_NUM_THREADS=4 TMPDIR="$PWD/.tmp" npm --prefix app run smoke` — `SMOKE OK`, 14/14 passos, incluindo desfazer, atraso, reply, navegação e saída. `git diff --check` — limpo após restaurar `sim_shots/REPORT.md` ao conteúdo do HEAD.
+- Resultado: repetição da linha de base da demo; não mede nota do júri, OAuth/escrita Google real, voz humana ou Undo no G2. Nenhum ganho de rubrica/score externo inferido. SEC-15/17/32 aguardam decisão do Davi; G2, endpoint HTTPS, conta Google fictícia e 20 falas humanas continuam pendentes.
+- Sem inscrição, conta, login, aceite, envio, publicação, submissão, commit ou push.
+- Próximo passo: Davi decidir hardening e fornecer os insumos ao vivo listados em `DAVI_ACAO.md`.
