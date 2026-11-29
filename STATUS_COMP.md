@@ -1,4 +1,4 @@
-MELHOR_SCORE: QA local em 28/11/2026 21:39 BRT — smoke 14/14; sem medida de júri/uso real
+MELHOR_SCORE: QA local em 28/11/2026 22:11 BRT — smoke 14/14; sem medida de júri/uso real
 PROXIMO_PASSO: Davi decidir hardening SEC-15/17/32 e fornecer G2, endpoint HTTPS, conta fictícia e 20 falas humanas
 
 ## Sessão 28/11/2026 21:05 BRT — smoke final disponível
@@ -1621,3 +1621,12 @@ Após incluir bloqueio para frases corrigidas em português, repeti a suíte: 27
 - A rodada confirma somente o fluxo demo no simulador; não mede rubrica/júri, OAuth ou escrita Google real, voz humana, nem Undo no G2. Nenhum ganho de rubrica ou score externo foi inferido. SEC-15/17/32 aguardam decisão de hardening; G2, endpoint HTTPS, conta fictícia e 20 falas humanas seguem pendentes.
 - Smoke encerrado e relatório gerado restaurado. Sem inscrição, conta, login, aceite, envio, publicação, submissão, commit ou push.
 - Próximo passo concreto: Davi decidir hardening e fornecer os insumos ao vivo listados em `DAVI_ACAO.md`.
+
+
+## Sessão 28/11/2026 22:11 BRT — smoke final
+
+- ALT_FEITO: D1–D5 seguem concluídos conforme `PLANO.md`; mantive o congelamento funcional e a ordem do plano Forja. O plano literal `plano-forja_DoraHacks_EvenRealities.md` não existe; usei `plano-forja_EvenRealities.md` e o diário da validação.
+- Evidência: `timeout 180s env OMP_NUM_THREADS=4 TMPDIR="$PWD/.tmp" npm --prefix app run smoke` — PASSOU 14/14, incluindo Undo, atraso, reply, navegação e saída. `git diff --check` — limpo após restaurar `app/sim_shots/REPORT.md` ao conteúdo versionado.
+- Tentativa sem ganho mensurável: a rodada confirma apenas a demo no simulador; não mede júri, voz humana, OAuth/escrita Google real nem Undo no G2. Nenhum score externo ou ganho de rubrica foi inferido. G2, endpoint HTTPS, conta fictícia e 20 falas humanas seguem pendentes; SEC-15/17/32 aguardam decisão do Davi.
+- Smoke encerrado; nenhuma feature refeita ou alterada. Sem inscrição, login, aceite, envio, publicação, submissão, commit ou push.
+- Próximo passo concreto: Davi decidir hardening SEC-15/17/32 e fornecer os insumos ao vivo listados em `DAVI_ACAO.md`.
