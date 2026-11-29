@@ -1,5 +1,5 @@
-MELHOR_SCORE: QA local (28/11/2026 21:05 BRT) — smoke 14/14; suíte completa anterior 44/44 às 18:16; gate N3 0 falhas/0 avisos às 19:25; sem medida de júri/uso real
-PROXIMO_PASSO: Davi decidir hardening SEC-15/17/32 e fornecer G2, endpoint HTTPS, conta fictícia e 20 falas humanas para validar ações e voz
+MELHOR_SCORE: QA local em 28/11/2026 21:39 BRT — smoke 14/14; sem medida de júri/uso real
+PROXIMO_PASSO: Davi decidir hardening SEC-15/17/32 e fornecer G2, endpoint HTTPS, conta fictícia e 20 falas humanas
 
 ## Sessão 28/11/2026 21:05 BRT — smoke final disponível
 
@@ -1613,3 +1613,11 @@ Após incluir bloqueio para frases corrigidas em português, repeti a suíte: 27
 - Tentativa sem ganho mensurável: smoke repetiu a linha de base local; não mede nota do júri, voz humana, OAuth/escritas reais ou Undo no G2. Nenhum score externo ou ganho de rubrica foi inferido. SEC-15/17/32 seguem achados médios aguardando decisão do Davi. G2, endpoint HTTPS, conta Google fictícia e 20 falas humanas seguem pendentes.
 - Restaurei `app/sim_shots/REPORT.md` ao conteúdo versionado após o smoke. Nenhuma feature alterada; sem inscrição, conta, login, aceite, envio, publicação, submissão, commit ou push. O processo do smoke encerrou.
 - Próximo passo concreto: Davi decidir hardening SEC-15/17/32 e fornecer G2, endpoint HTTPS, conta fictícia e 20 falas humanas para validar ações, Undo e voz.
+
+## Sessão 28/11/2026 21:39 BRT — smoke de fechamento
+
+- ALT_FEITO: D1–D5 seguem concluídos conforme `PLANO.md`; nenhum item foi refeito e o congelamento funcional foi mantido.
+- Evidência: `timeout 180s env OMP_NUM_THREADS=4 TMPDIR="$PWD/.tmp" npm --prefix app run smoke` — PASSOU 14/14, incluindo Undo, atraso, reply, navegação e saída. `git diff --check` passou após restaurar `sim_shots/REPORT.md` ao conteúdo versionado.
+- A rodada confirma somente o fluxo demo no simulador; não mede rubrica/júri, OAuth ou escrita Google real, voz humana, nem Undo no G2. Nenhum ganho de rubrica ou score externo foi inferido. SEC-15/17/32 aguardam decisão de hardening; G2, endpoint HTTPS, conta fictícia e 20 falas humanas seguem pendentes.
+- Smoke encerrado e relatório gerado restaurado. Sem inscrição, conta, login, aceite, envio, publicação, submissão, commit ou push.
+- Próximo passo concreto: Davi decidir hardening e fornecer os insumos ao vivo listados em `DAVI_ACAO.md`.
