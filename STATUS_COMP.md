@@ -1,4 +1,4 @@
-MELHOR_SCORE: QA local 28/11/2026 23:50 BRT — testes 44/44, build OK, gates N3 0/0, segurança sem achados; smoke 14/14; sem medida de júri/uso real
+MELHOR_SCORE: QA local 29/11/2026 00:23 BRT — testes 44/44, build OK, gates N3 0/0, segurança sem achados; smoke 14/14; sem medida de júri/uso real
 PROXIMO_PASSO: Davi decidir hardening SEC-15/17/32 e fornecer G2, endpoint HTTPS, conta fictícia e 20 falas humanas
 
 ## Sessão 28/11/2026 23:16 BRT — QA final
