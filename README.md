@@ -19,3 +19,6 @@ Controls: up/down to move, tap to select, double tap to go back (exit dialog on 
 
 ## Prior work
 Started on Nov 23, 2026 from the official `even-realities/evenhub-templates/minimal` template (MIT). Everything else was written during the hackathon.
+
+## Demo video
+`demo/NextUp_demo.mp4` (1m35s) was produced with our own tooling: `app/scripts/record_demo.mjs` drives the official simulator through the demo flow (including a live Undo inside the 5-second window) and captures frames; `demo/narrate.py` renders the English narration locally with Kokoro-82M; ffmpeg assembles them. Fictional data only.
