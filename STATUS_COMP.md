@@ -1687,3 +1687,5 @@ Após incluir bloqueio para frases corrigidas em português, repeti a suíte: 27
 - Evidência: `OMP_NUM_THREADS=4 TMPDIR="$PWD/.tmp" make test` — 46/46; `make lint` — build TypeScript/Vite OK; `timeout 180s env OMP_NUM_THREADS=4 TMPDIR="$PWD/.tmp" npm --prefix app run smoke` — PASSOU 14/14; `python3 scripts/gate_check.py --full` — N3, 0 falhas/0 avisos; `make security` — Gitleaks limpo (222 commits), npm audit 0 vulnerabilidades, Semgrep sem falhas; `git diff --check` — limpo. Smoke report gerado foi restaurado ao HEAD e caches de teste removidos.
 - QA local apenas; sem nova medição da rubrica, voz humana, Google real ou G2. Nenhuma inscrição, conta, login, aceite, envio, publicação, submissão, commit ou push.
 - Próximo passo concreto: aguardar decisão SEC-15/17/32 e insumos do `DAVI_ACAO.md` para validação ao vivo.
+
+ALT_ESGOTADO: 2026-11-29 — A1–A4 já constavam concluídos antes desta sessão; sem trabalho alternativo pendente.
