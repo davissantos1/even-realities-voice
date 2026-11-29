@@ -1,4 +1,4 @@
-MELHOR_SCORE: QA local em 29/11/2026 01:31 BRT — smoke 14/14; sem medição de júri/uso real
+MELHOR_SCORE: QA local em 29/11/2026 02:03 BRT — smoke 14/14; sem medição de júri/uso real
 PROXIMO_PASSO: Davi decidir hardening SEC-15/17/32 e fornecer insumos de validação ao vivo de DAVI_ACAO.md
 
 ## Sessão 28/11/2026 23:16 BRT — QA final
@@ -1662,3 +1662,11 @@ Após incluir bloqueio para frases corrigidas em português, repeti a suíte: 27
 - A repetição confirma apenas a demo no simulador; não mede nota do júri, OAuth/escrita real, voz humana ou Undo no G2. Nenhum ganho foi inferido. SEC-15/17/32 aguardam decisão do Davi; G2, endpoint HTTPS, conta fictícia e 20 falas seguem pendentes.
 - Nenhum processo do smoke/app/simulador/backend permaneceu ativo. Sem inscrição, login, aceite, envio, publicação, submissão, commit ou push.
 - Próximo passo: Davi decidir o hardening e fornecer os insumos ao vivo listados em `DAVI_ACAO.md`.
+
+## Sessão 29/11/2026 02:03 BRT — smoke final de continuidade
+
+- ALT_FEITO: D1–D5 permanecem concluídos conforme `PLANO.md`; nenhuma etapa foi refeita. Segui o plano Forja e o diário de validação.
+- Evidência: `timeout 180s env OMP_NUM_THREADS=4 TMPDIR="$PWD/.tmp" npm --prefix app run smoke` — PASSOU 14/14. `git diff --check` — limpo. Restaurei `sim_shots/REPORT.md` ao conteúdo do HEAD.
+- A rodada mede apenas a demo no simulador; não mede nota do júri, OAuth/escritas Google reais, voz humana ou Undo no G2. Nenhum ganho de rubrica ou score externo foi inferido. SEC-15/17/32 aguardam decisão do Davi; G2, endpoint HTTPS, conta de teste e 20 falas humanas continuam pendentes.
+- Nenhuma inscrição, conta, login, aceite, envio, publicação, submissão, commit ou push ocorreu. Smoke encerrado; nenhum processo da aplicação foi deixado ativo.
+- Próximo passo concreto: Davi decidir hardening SEC-15/17/32 e fornecer os insumos ao vivo já listados em `DAVI_ACAO.md`.
