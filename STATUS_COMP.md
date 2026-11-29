@@ -1,5 +1,13 @@
-MELHOR_SCORE: QA local em 29/11/2026 01:43 UTC — smoke 14/14 (última evidência 28/11 22:11 BRT); sem medida de júri/uso real
+MELHOR_SCORE: QA local 28/11/2026 23:16 BRT — testes 44/44, build OK, gates N3 0/0, segurança sem achados, smoke 14/14; sem medida de júri/uso real
 PROXIMO_PASSO: Davi decidir hardening SEC-15/17/32 e fornecer G2, endpoint HTTPS, conta fictícia e 20 falas humanas
+
+## Sessão 28/11/2026 23:16 BRT — QA final
+
+- ALT_FEITO: D1–D5 seguem concluídos conforme `PLANO.md`; mantive congelamento funcional e segui `plano-forja_EvenRealities.md` + diário de validação. O nome literal `plano-forja_DoraHacks_EvenRealities.md` não existe.
+- Evidência: `OMP_NUM_THREADS=4 TMPDIR="$PWD/.tmp" make test` — 44/44; `make lint` — build OK; `python3 scripts/gate_check.py --full` — N3, 0 falhas/0 avisos; `make security` — Gitleaks sem vazamentos em 214 commits, `npm audit` 0 vulnerabilidades, Semgrep sem achados; `timeout 180s env OMP_NUM_THREADS=4 TMPDIR="$PWD/.tmp" npm --prefix app run smoke` — PASSOU 14/14; `git diff --check` — limpo.
+- A evidência é QA local/demo e não mede nota do júri, OAuth/escrita Google real, voz humana ou Undo no G2. Sem ganho externo inferido. SEC-15/17/32 aguardam decisão de hardening; G2, endpoint HTTPS, conta de teste e 20 falas humanas permanecem pendentes.
+- Smoke encerrou; relatório gerado foi restaurado ao conteúdo do HEAD e caches Python removidos. Árvore de trabalho limpa. Sem inscrição, login, aceite, envio, publicação, submissão, commit ou push.
+- Próximo passo concreto: Davi decidir hardening SEC-15/17/32 e fornecer os insumos de validação ao vivo listados em `DAVI_ACAO.md`.
 
 ## Sessão 28/11/2026 21:05 BRT — smoke final disponível
 
