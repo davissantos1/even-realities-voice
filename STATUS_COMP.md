@@ -1,5 +1,13 @@
-MELHOR_SCORE: QA local (28/11/2026 20:30 BRT) — smoke 14/14; suíte completa anterior 44/44 às 18:16; gate N3 0 falhas/0 avisos às 19:25; sem medida de júri/uso real
+MELHOR_SCORE: QA local (28/11/2026 21:05 BRT) — smoke 14/14; suíte completa anterior 44/44 às 18:16; gate N3 0 falhas/0 avisos às 19:25; sem medida de júri/uso real
 PROXIMO_PASSO: Davi decidir hardening SEC-15/17/32 e fornecer G2, endpoint HTTPS, conta fictícia e 20 falas humanas para validar ações e voz
+
+## Sessão 28/11/2026 21:05 BRT — smoke final disponível
+
+- ALT_FEITO: D1–D5 permanecem concluídos; segui `plano-forja_EvenRealities.md` e `PLANO.md`. Nenhuma etapa funcional foi refeita.
+- Evidência: `timeout 180s env OMP_NUM_THREADS=4 TMPDIR="$PWD/.tmp" npm --prefix app run smoke` — PASSOU 14/14, incluindo Undo, atraso, reply, navegação e saída. `git diff --check` passou após restaurar `sim_shots/REPORT.md` ao conteúdo versionado.
+- Esta repetição confirma só o fluxo demo no simulador; não mede rubrica/júri, OAuth/escrita Google real, voz humana ou Undo no G2. Não houve ganho mensurado nem score externo inferido. SEC-15/17/32 aguardam decisão de hardening; G2, endpoint HTTPS, conta fictícia e 20 falas humanas seguem pendentes.
+- Smoke encerrado e relatório gerado restaurado. Sem inscrição, login, aceite, envio, publicação, submissão, commit ou push.
+- Próximo passo concreto: Davi decidir hardening SEC-15/17/32 e fornecer os insumos ao vivo listados em `DAVI_ACAO.md`.
 
 ## Sessão 28/11/2026 20:30 BRT — smoke próximo ao prazo
 
