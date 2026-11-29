@@ -25,5 +25,5 @@ NextUp mostra no Even G2 um cartão com a próxima reunião e um brief curto, ou
 - Validado no simulador, sem teste em hardware G2 físico.
 
 **Código:** https://github.com/davissantos1/even-realities-voice  
-**Vídeo (≤3 min):** arquivo `demo/NextUp_demo.mp4` (1m35s, no repo); subir no YouTube como não listado e colar o link  
+**Vídeo (≤3 min):** https://drive.google.com/open?id=17_1QZkTfWSbfCFUlHD-b56XyZrUNioPx
 **Feature requests:** ver `app/README.md` (cinco itens).
